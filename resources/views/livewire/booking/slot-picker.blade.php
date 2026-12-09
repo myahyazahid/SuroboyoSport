@@ -167,6 +167,28 @@
                     @endif
                 </div>
 
+                @if (\App\Support\PaymentMethods::both())
+                    <fieldset class="mt-5">
+                        <legend class="text-sm font-semibold">Metode bayar</legend>
+                        <div class="mt-1.5 grid grid-cols-2 gap-2">
+                            @foreach (['gateway' => ['QRIS otomatis', 'Lunas otomatis dalam hitungan detik'], 'manual' => ['Transfer manual', 'Upload bukti, dicek admin']] as $value => [$title, $hint])
+                                <label @class([
+                                    'relative flex cursor-pointer flex-col gap-0.5 rounded-xl border p-3 text-left',
+                                    'border-brand bg-surface2 ring-1 ring-brand' => $method === $value,
+                                    'border-line2 bg-surface' => $method !== $value,
+                                ])>
+                                    <input type="radio" wire:model.live="method" value="{{ $value }}" class="sr-only">
+                                    @if ($value === 'gateway')
+                                        <span class="absolute -top-2 right-2 rounded-full bg-brand px-1.5 py-px font-mono text-[10px] uppercase tracking-[0.06em] text-on-brand">Disarankan</span>
+                                    @endif
+                                    <span class="text-sm font-semibold">{{ $title }}</span>
+                                    <span class="text-xs text-muted">{{ $hint }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </fieldset>
+                @endif
+
                 <dl class="mt-5 flex flex-col gap-2 rounded-xl border border-line bg-surface p-4 text-sm">
                     <div class="flex justify-between"><dt class="text-muted">Sewa lapangan {{ count($picked) }} jam</dt><dd>{{ Money::rupiah($quote['court_price']) }}</dd></div>
                     @if ($quote['discount'])
@@ -186,7 +208,7 @@
                     <span wire:loading.remove wire:target="book">Kunci slot & lanjut bayar</span>
                     <span wire:loading wire:target="book">Mengunci slot…</span>
                 </button>
-                <p class="mt-2.5 text-center text-xs text-muted">Kamu punya {{ config('booking.hold_minutes') }} menit untuk membayar sebelum slot dilepas. Nominal transfer ditambah kode unik 3 digit.</p>
+                <p class="mt-2.5 text-center text-xs text-muted">Kamu punya {{ config('booking.hold_minutes') }} menit untuk membayar sebelum slot dilepas.@if ($method === 'manual') Nominal transfer ditambah kode unik 3 digit.@else Scan QRIS pakai e-wallet atau m-banking apa saja.@endif</p>
             </form>
         </div>
     @endif

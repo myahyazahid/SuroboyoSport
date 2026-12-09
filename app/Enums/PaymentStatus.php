@@ -16,6 +16,9 @@ enum PaymentStatus: string
     /** Booking kedaluwarsa atau dibatalkan sebelum dibayar. */
     case Void = 'void';
 
+    /** Uang masuk lewat gateway, tapi booking tidak bisa dipakai (slot diambil orang / bayar dobel). */
+    case RefundDue = 'refund_due';
+
     public function label(): string
     {
         return match ($this) {
@@ -24,6 +27,7 @@ enum PaymentStatus: string
             self::Approved => 'Disetujui',
             self::Rejected => 'Ditolak',
             self::Void => 'Batal',
+            self::RefundDue => 'Perlu dikembalikan',
         };
     }
 }

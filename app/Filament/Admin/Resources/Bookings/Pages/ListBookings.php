@@ -45,6 +45,7 @@ class ListBookings extends ListRecords
     {
         $status = fn (BookingStatus ...$statuses) => fn (Builder $query) => $query->whereIn('status', $statuses);
         $waiting = Booking::where('status', BookingStatus::AwaitingVerification)->count();
+        $needsRefund = Booking::where('status', BookingStatus::NeedsRefund)->count();
 
         return [
             'verifikasi' => Tab::make('Perlu verifikasi')
@@ -54,7 +55,8 @@ class ListBookings extends ListRecords
             'lunas' => Tab::make('Lunas')->modifyQueryUsing($status(BookingStatus::Paid)),
             'ditolak' => Tab::make('Ditolak / batal')
                 ->modifyQueryUsing($status(BookingStatus::Rejected, BookingStatus::Expired, BookingStatus::Cancelled)),
-            'refund' => Tab::make('Refund')->modifyQueryUsing($status(BookingStatus::Refunded)),
+            'refund' => Tab::make('Refund')->modifyQueryUsing($status(BookingStatus::NeedsRefund, BookingStatus::Refunded))
+                ->badge($needsRefund ?: null)->badgeColor('danger'),
             'semua' => Tab::make('Semua'),
         ];
     }

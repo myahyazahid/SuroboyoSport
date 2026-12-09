@@ -42,6 +42,7 @@ class ViewBooking extends ViewRecord
                     $this->refreshFormData([]);
                 }),
             VerificationActions::refund()->after(fn () => $this->refreshFormData([])),
+            VerificationActions::resolveDuplicate()->after(fn () => $this->refreshFormData([])),
             VerificationActions::reject()->after(fn () => $this->refreshFormData([])),
             VerificationActions::approve()->after(fn () => $this->refreshFormData([])),
         ];

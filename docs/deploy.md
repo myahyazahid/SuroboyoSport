@@ -29,6 +29,7 @@ Ganti nilai contoh berikut dengan milikmu sendiri:
 13. [Backup harian](#13-backup-harian)
 14. [Troubleshooting](#14-troubleshooting)
 15. [Checklist sebelum go-live](#15-checklist-sebelum-go-live)
+16. [QRIS otomatis (Midtrans)](#16-qris-otomatis-midtrans)
 
 ---
 
@@ -716,3 +717,42 @@ Cek cepat aplikasi hidup: `curl -I https://suroboyosport.id/up` harus `200`.
 - [ ] Firewall hanya membuka 22, 80, 443
 - [ ] PWA bisa di-install dari HP Android dan iPhone
 - [ ] `/admin` dan `/mitra` bisa login, upload foto venue berhasil
+- [ ] Kalau QRIS otomatis dipakai: `PAYMENT_GATEWAY=midtrans`, **bukan** `fake`, dan langkah bagian 16 sudah dijalankan
+
+---
+
+## 16. QRIS otomatis (Midtrans)
+
+Opsi ke-2 di samping transfer manual. Pemain scan QRIS dinamis (nominal sudah terisi), Midtrans mengirim webhook, booking langsung lunas dan WA + e-tiket terkirim tanpa approve admin.
+
+### Alur
+
+1. Checkout: pemain memilih **QRIS otomatis** (disarankan) atau **Transfer manual**. Di halaman bayar pemain masih bisa pindah metode.
+2. Aplikasi membuat tagihan `payment_type=qris` lewat Core API dengan masa berlaku = sisa waktu hold (maks 15 menit). Order ID = `KODEBOOKING-idpembayaran`.
+3. Midtrans mengirim notifikasi ke `https://domain/webhooks/payment/midtrans`. Signature dicek (`sha512(order_id + status_code + gross_amount + server key)`), notifikasi ganda diabaikan.
+4. Cadangan: halaman booking yang sedang terbuka menanyakan status ke Midtrans tiap ±10 detik, jadi pembayaran tetap terdeteksi walau webhook telat.
+5. Bayar telat (slot sudah dilepas): kalau jamnya masih kosong, slot dipasang lagi dan booking lunas. Kalau sudah diambil orang lain, booking jadi **Perlu refund**, pemain dan admin dikabari lewat WA, dan admin mencatat refund dari panel (tab Refund).
+6. Bayar dobel (mis. QR lama tetap dibayar setelah pemain pindah ke transfer manual dan sudah di-approve): booking tetap lunas, pembayaran kedua ditandai **Perlu dikembalikan**, admin klik "Kembalikan bayar dobel" setelah mentransfer balik.
+
+### Langkah aktivasi
+
+1. Daftar akun Midtrans, lengkapi KYC bisnis, dan pastikan metode **QRIS** aktif (acquirer GoPay, atau ShopeePay kalau itu yang disetujui).
+2. Tanyakan ke Midtrans soal alur dana marketplace: dana pemain masuk ke rekening Suroboyo Sport lalu dibagi ke venue lewat settlement mingguan. Pastikan model ini boleh, atau apakah perlu fitur sub-akun / split payment.
+3. **Sandbox dulu.** Di dashboard sandbox: *Settings → Access Keys*, salin Server Key (`SB-Mid-server-...`). Di *Settings → Payment → Notification URL* isi `https://domain/webhooks/payment/midtrans`.
+4. Isi `.env`:
+
+   ```
+   PAYMENT_GATEWAY=midtrans
+   MIDTRANS_SERVER_KEY=SB-Mid-server-xxxx
+   MIDTRANS_PRODUCTION=false
+   MIDTRANS_QRIS_ACQUIRER=gopay
+   ```
+
+   Lalu `php artisan config:cache`.
+5. Panel admin → **Pengaturan pembayaran** → nyalakan **QRIS otomatis**. Transfer manual boleh tetap hidup sebagai cadangan.
+6. Tes di sandbox: booking, pilih QRIS, bayar pakai simulator QRIS Midtrans sandbox, pastikan booking lunas dan WA terkirim. Coba juga: biarkan QR kedaluwarsa, dan bayar setelah 15 menit.
+7. **Go-live:** ganti ke Server Key produksi, `MIDTRANS_PRODUCTION=true`, isi Notification URL di dashboard produksi, `config:cache`, lalu tes dengan satu booking kecil sungguhan.
+
+Untuk lokal tanpa akun Midtrans: `PAYMENT_GATEWAY=fake`. Halaman bayar menampilkan QR tiruan dan tombol "Simulasikan bayar". Jangan pernah dipakai di produksi (tombolnya otomatis hilang kalau `APP_ENV=production`).
+
+Kalau Midtrans gangguan saat checkout, booking tetap dibuat dengan tagihan transfer manual dan pemain diberi tahu. Matikan QRIS otomatis dari panel admin kalau gangguannya lama.
