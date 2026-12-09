@@ -51,11 +51,11 @@ Pilot dengan venue bisa dimulai setelah Tahap 7, tanpa menunggu QRIS otomatis.
 
 ## Tahap 2 — Data venue, lapangan, harga
 
-- [ ] Migrasi tabel: `venues`, `courts`, `operating_hours`, `price_rules`, `users`
-- [ ] Admin bisa tambah venue + akun staf venue
-- [ ] Venue bisa atur lapangan, jam buka, harga per jam (peak / off-peak / akhir pekan)
-- [ ] Halaman daftar venue + detail venue untuk pemain
-- [ ] Setiap venue punya link khusus (slug) untuk penanda pelanggan lama
+- [x] Migrasi tabel: `venues`, `courts`, `operating_hours`, `price_rules`, `users`
+- [x] Admin bisa tambah venue + akun staf venue
+- [x] Venue bisa atur lapangan, jam buka, harga per jam (peak / off-peak / akhir pekan)
+- [x] Halaman daftar venue + detail venue untuk pemain
+- [x] Setiap venue punya link khusus (slug) untuk penanda pelanggan lama
 
 **Selesai kalau:** data venue pilot sudah masuk dan tampil di halaman pemain.
 

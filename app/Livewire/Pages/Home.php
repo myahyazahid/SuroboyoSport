@@ -2,6 +2,8 @@
 
 namespace App\Livewire\Pages;
 
+use App\Enums\Sport;
+use App\Models\Venue;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
@@ -12,24 +14,21 @@ use Livewire\Component;
 class Home extends Component
 {
     /**
-     * Cabang olahraga yang tampil di beranda. Data venue asli masuk di Tahap 2.
+     * Cabang olahraga yang tampil di beranda. 
      *
-     * @return array<int, array{key: string, label: string}>
+     * @return list<Sport>
      */
     public function sports(): array
     {
-        return [
-            ['key' => 'futsal', 'label' => 'Futsal'],
-            ['key' => 'badminton', 'label' => 'Badminton'],
-            ['key' => 'mini-soccer', 'label' => 'Mini soccer'],
-            ['key' => 'padel', 'label' => 'Padel'],
-        ];
+        return Sport::cases();
     }
 
     public function render(): View
     {
         return view('livewire.pages.home', [
             'sports' => $this->sports(),
+            'venues' => Venue::query()->active()->whereHas('activeCourts')
+                ->with('activeCourts.priceRules')->orderBy('name')->limit(6)->get(),
         ]);
     }
 }

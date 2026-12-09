@@ -24,5 +24,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Staf Venue Contoh',
             'email' => 'mitra@suroboyosport.test',
         ]);
+
+        $this->call(DemoVenueSeeder::class);
     }
 }

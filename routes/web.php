@@ -1,6 +1,12 @@
 <?php
 
+use App\Http\Controllers\VenueReferralController;
 use App\Livewire\Pages\Home;
+use App\Livewire\Pages\VenueDetail;
+use App\Livewire\Pages\VenueList;
 use Illuminate\Support\Facades\Route;
 
 Route::livewire('/', Home::class)->name('home');
+Route::livewire('/venue', VenueList::class)->name('venues.index');
+Route::livewire('/venue/{venue:slug}', VenueDetail::class)->name('venues.show');
+Route::get('/v/{venue:slug}', VenueReferralController::class)->name('venues.referral');
