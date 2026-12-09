@@ -30,6 +30,7 @@ Ganti nilai contoh berikut dengan milikmu sendiri:
 14. [Troubleshooting](#14-troubleshooting)
 15. [Checklist sebelum go-live](#15-checklist-sebelum-go-live)
 16. [QRIS otomatis (Midtrans)](#16-qris-otomatis-midtrans)
+17. [Login pemain dengan Google](#17-login-pemain-dengan-google)
 
 ---
 
@@ -718,6 +719,7 @@ Cek cepat aplikasi hidup: `curl -I https://suroboyosport.id/up` harus `200`.
 - [ ] PWA bisa di-install dari HP Android dan iPhone
 - [ ] `/admin` dan `/mitra` bisa login, upload foto venue berhasil
 - [ ] Kalau QRIS otomatis dipakai: `PAYMENT_GATEWAY=midtrans`, **bukan** `fake`, dan langkah bagian 16 sudah dijalankan
+- [ ] Login Google: OAuth consent screen sudah **In production** (bukan Testing), redirect URI persis sama dengan `GOOGLE_REDIRECT_URI` (bagian 17)
 
 ---
 
@@ -756,3 +758,62 @@ Opsi ke-2 di samping transfer manual. Pemain scan QRIS dinamis (nominal sudah te
 Untuk lokal tanpa akun Midtrans: `PAYMENT_GATEWAY=fake`. Halaman bayar menampilkan QR tiruan dan tombol "Simulasikan bayar". Jangan pernah dipakai di produksi (tombolnya otomatis hilang kalau `APP_ENV=production`).
 
 Kalau Midtrans gangguan saat checkout, booking tetap dibuat dengan tagihan transfer manual dan pemain diberi tahu. Matikan QRIS otomatis dari panel admin kalau gangguannya lama.
+
+---
+
+## 17. Login pemain dengan Google
+
+Pemain boleh tetap booking tanpa akun. Login Google bersifat opsional, gunanya supaya riwayat booking dan e-tiket tersimpan di akun dan tidak hilang kalau ganti HP. Akun pemain (`users.role = player`) **tidak bisa** masuk `/admin` maupun `/mitra`.
+
+### Alur
+
+1. Pemain buka tab **Saya** (`/akun`) atau banner di **Booking saya**, lalu klik **Masuk dengan Google** (`/auth/google` → Google → `/auth/google/callback`).
+2. Login pertama membuat akun pemain dari nama, email, dan foto Google. Booking yang pernah dibuat dari browser itu langsung masuk ke akun.
+3. Setelah login, pemain diminta nomor WhatsApp. Aplikasi mengirim **kode OTP 6 angka lewat WA** (GOWA, bagian 5). Nomor baru disimpan setelah kodenya benar, lalu semua booking lama dengan nomor itu ikut tertaut ke akun. OTP wajib supaya orang tidak bisa mengklaim booking orang lain hanya dengan mengetik nomornya.
+4. Booking berikutnya otomatis terikat ke akun, nama dan nomor WA terisi sendiri di checkout.
+5. Email yang sudah dipakai akun mitra/admin ditolak untuk login pemain (pakai akun Google lain untuk booking).
+
+Batas OTP: berlaku 10 menit, maksimal 5 kali salah, maksimal 3 kali kirim per 15 menit per akun. OTP dikirim lewat queue, jadi queue worker (bagian 10) wajib hidup. Selama `WA_DRIVER=log`, kodenya hanya muncul di `storage/logs/laravel.log`.
+
+### Bikin kredensial di Google Cloud Console
+
+1. Buka <https://console.cloud.google.com/>, login pakai akun Google milik Suroboyo Sport (jangan akun pribadi kalau nanti dipegang tim).
+2. Pojok kiri atas → **Select a project → New project**, beri nama mis. `Suroboyo Sport`, lalu **Create** dan pilih project itu.
+3. Menu **APIs & Services → OAuth consent screen** (di konsol baru namanya **Google Auth Platform → Branding**). Klik **Get started**:
+   - App name: `Suroboyo Sport`, user support email: email kamu.
+   - Audience: **External**.
+   - Contact information: email kamu, centang setuju, **Create**.
+4. Masih di Google Auth Platform → **Branding**: isi logo (opsional), *Application home page* `https://sbysport.whitescaleapps.com`, dan *Authorized domains* tambahkan `whitescaleapps.com`. Simpan.
+5. **Data Access → Add or remove scopes**: cukup `openid`, `.../auth/userinfo.email`, `.../auth/userinfo.profile` (scope dasar, tidak perlu verifikasi Google). Simpan.
+6. **Clients → Create client** (konsol lama: *Credentials → Create credentials → OAuth client ID*):
+   - Application type: **Web application**, name: `Suroboyo Sport Web`.
+   - *Authorized JavaScript origins*: `https://sbysport.whitescaleapps.com`
+   - *Authorized redirect URIs*: `https://sbysport.whitescaleapps.com/auth/google/callback`
+   - Untuk tes lokal tambahkan juga `http://localhost:8000/auth/google/callback`.
+   - **Create**, lalu salin **Client ID** dan **Client secret** (secret hanya tampil sekali, simpan di password manager).
+7. **Audience → Publish app** supaya status jadi **In production**. Selama masih *Testing*, hanya akun yang dimasukkan di daftar *Test users* yang bisa login.
+
+### Isi .env di server
+
+```sh
+cd /var/www/SuroboyoSport
+nano .env
+```
+
+```dotenv
+GOOGLE_CLIENT_ID=1234567890-xxxxxxxx.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=GOCSPX-xxxxxxxxxxxxxxxx
+GOOGLE_REDIRECT_URI=https://sbysport.whitescaleapps.com/auth/google/callback
+```
+
+Lalu deploy seperti biasa (bagian 12). Rilis ini menambah paket `laravel/socialite` dan migrasi baru (`composer install --no-dev` dan `php artisan migrate --force` sudah ada di skrip deploy), setelah itu `php artisan config:cache`.
+
+Selama `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` kosong, tombol login disembunyikan dan `/auth/google` menjawab 404, jadi aman di-deploy sebelum kredensial siap.
+
+### Kalau login gagal
+
+- **Error 400: redirect_uri_mismatch**: URI di Google Console harus sama persis dengan `GOOGLE_REDIRECT_URI` (https, tanpa garis miring di akhir). Jangan lupa `php artisan config:cache` setelah ubah `.env`.
+- **"Access blocked: app has not completed verification"** atau hanya akunmu yang bisa login: app masih *Testing*, publish dulu (langkah 7).
+- Balik ke halaman Saya dengan pesan **"Login Google gagal"**: biasanya sesi hilang di tengah jalan (state tidak cocok). Pastikan `APP_URL` dan domain yang dibuka sama persis, `SESSION_SECURE_COOKIE=true` hanya kalau sudah https, lalu cek `storage/logs/laravel.log` (dicatat sebagai `Login Google gagal: ...`).
+- OTP tidak masuk: cek worker queue (`sudo supervisorctl status`), dashboard GOWA (nomor masih login?), dan pesan error terakhir: `php artisan tinker --execute="App\\Models\\WaMessage::where('type','phone_otp')->latest()->first(['recipient','status','error'])"`.
+

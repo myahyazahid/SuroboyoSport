@@ -12,6 +12,7 @@ enum WaMessageType: string
     case ErrorAlert = 'error_alert';
     case LatePayment = 'late_payment';
     case AdminRefundDue = 'admin_refund_due';
+    case PhoneOtp = 'phone_otp';
 
     public function label(): string
     {
@@ -24,6 +25,7 @@ enum WaMessageType: string
             self::ErrorAlert => 'Admin · error aplikasi',
             self::LatePayment => 'Pemain · bayar telat, refund',
             self::AdminRefundDue => 'Admin · pembayaran perlu dikembalikan',
+            self::PhoneOtp => 'Pemain · kode verifikasi nomor',
         };
     }
 }

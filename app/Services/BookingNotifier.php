@@ -137,6 +137,12 @@ class BookingNotifier
     }
 
     /** Kirim ulang pesan yang gagal (dipakai tombol di panel admin). */
+    /** Kode OTP untuk membuktikan nomor WA milik pemain yang sedang login. */
+    public function phoneOtp(string $phone, string $code, int $minutes): void
+    {
+        $this->queueTo(null, WaMessageType::PhoneOtp, $phone, "Kode verifikasi Suroboyo Sport: *{$code}*\n\nBerlaku {$minutes} menit. Jangan berikan kode ini ke siapa pun, termasuk yang mengaku dari Suroboyo Sport.");
+    }
+
     public function retry(WaMessage $message): void
     {
         $message->update(['status' => WaMessageStatus::Queued, 'error' => null]);

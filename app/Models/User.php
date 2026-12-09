@@ -10,11 +10,12 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'role', 'venue_id'])]
-#[Hidden(['password', 'remember_token'])]
+#[Fillable(['name', 'email', 'password', 'role', 'venue_id', 'google_id', 'avatar_url', 'phone', 'phone_verified_at'])]
+#[Hidden(['password', 'remember_token', 'google_id'])]
 class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */
@@ -29,6 +30,7 @@ class User extends Authenticatable implements FilamentUser
     {
         return [
             'email_verified_at' => 'datetime',
+            'phone_verified_at' => 'datetime',
             'password' => 'hashed',
             'role' => UserRole::class,
         ];
@@ -38,6 +40,22 @@ class User extends Authenticatable implements FilamentUser
     public function venue(): BelongsTo
     {
         return $this->belongsTo(Venue::class);
+    }
+
+    /** Booking milik akun pemain. @return HasMany<Booking, $this> */
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    public function isPlayer(): bool
+    {
+        return $this->role === UserRole::Player;
+    }
+
+    public function hasVerifiedPhone(): bool
+    {
+        return $this->phone !== null && $this->phone_verified_at !== null;
     }
 
     public function isAdmin(): bool
@@ -52,6 +70,7 @@ class User extends Authenticatable implements FilamentUser
 
     /**
      * Panel /admin hanya untuk admin. Panel /mitra untuk staf venue, admin juga boleh masuk untuk membantu.
+     * Pemain (login Google) tidak pernah bisa masuk panel mana pun.
      */
     public function canAccessPanel(Panel $panel): bool
     {

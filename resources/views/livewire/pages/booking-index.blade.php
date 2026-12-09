@@ -9,6 +9,16 @@
     </header>
 
     <section class="flex flex-col gap-2.5 px-5 pb-6 pt-5">
+        @if (! $player && $googleEnabled && ! auth()->check())
+            <div class="card flex flex-col gap-3 p-4">
+                <div>
+                    <p class="font-semibold">Biar riwayat nggak hilang</p>
+                    <p class="mt-0.5 text-sm text-muted">Masuk pakai Google supaya booking tersimpan di akun, bisa dibuka dari HP mana pun.</p>
+                </div>
+                <x-google-button :back="route('bookings.index', absolute: false)" />
+            </div>
+        @endif
+
         @forelse ($bookings as $b)
             <a href="{{ route('bookings.show', $b) }}" wire:navigate wire:key="b-{{ $b->id }}" class="card block p-4">
                 <div class="flex items-start justify-between gap-3">
@@ -23,7 +33,7 @@
         @empty
             <div class="card p-5 text-center">
                 <p class="font-semibold">Belum ada booking</p>
-                <p class="mt-1 text-sm text-muted">Booking yang kamu buat dari perangkat ini akan muncul di sini.</p>
+                <p class="mt-1 text-sm text-muted">{{ $player ? 'Booking yang kamu buat akan muncul di sini.' : 'Booking yang kamu buat dari perangkat ini akan muncul di sini.' }}</p>
                 <a href="{{ route('venues.index') }}" wire:navigate class="btn-primary mt-4 h-11 px-5">Cari lapangan</a>
             </div>
         @endforelse

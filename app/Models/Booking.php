@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 #[Fillable([
-    'code', 'ticket_token', 'venue_id', 'court_id', 'date', 'start_hour', 'end_hour', 'customer_name', 'customer_phone', 'note', 'created_by',
+    'code', 'ticket_token', 'venue_id', 'court_id', 'user_id', 'date', 'start_hour', 'end_hour', 'customer_name', 'customer_phone', 'note', 'created_by',
     'source', 'status', 'court_price', 'discount', 'promo_code_id', 'code_discount', 'service_fee', 'total', 'commission', 'settlement_id',
     'expires_at', 'paid_at', 'cancelled_at', 'checked_in_at', 'refunded_at', 'refund_amount', 'refund_note', 'refunded_by',
 ])]
@@ -62,6 +62,12 @@ class Booking extends Model
     public function getRouteKeyName(): string
     {
         return 'code';
+    }
+
+    /** Akun pemain pemilik booking (null = booking tamu tanpa login). @return BelongsTo<User, $this> */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     /** @return BelongsTo<Venue, $this> */

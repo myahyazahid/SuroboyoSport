@@ -145,7 +145,7 @@
                         <label for="phone" class="text-sm font-semibold">Nomor WhatsApp</label>
                         <input id="phone" type="tel" inputmode="tel" wire:model="phone" autocomplete="tel" placeholder="0812 3456 7890"
                             class="mt-1.5 h-12 w-full rounded-xl border border-line2 bg-surface px-3.5 text-[15px] outline-none focus:border-brand">
-                        <p class="mt-1 text-xs text-muted">Konfirmasi booking dikirim ke nomor ini. Tidak perlu daftar akun.</p>
+                        <p class="mt-1 text-xs text-muted">Konfirmasi booking dikirim ke nomor ini. {{ $player ? 'Booking otomatis tersimpan di akunmu.' : 'Tidak perlu daftar akun.' }}</p>
                         @error('phone') <p class="mt-1 text-xs text-danger">{{ $message }}</p> @enderror
                     </div>
                 </div>
