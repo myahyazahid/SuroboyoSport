@@ -293,16 +293,29 @@ php artisan migrate --force
 php artisan storage:link          # foto venue di storage/app/public bisa diakses via /storage
 ```
 
-> **Jangan jalankan `php artisan db:seed` di produksi.** Seeder membuat akun contoh dengan password `password` dan venue demo.
+> **Jangan jalankan `php artisan db:seed` (tanpa `--class`) di produksi.** `DatabaseSeeder` membuat akun contoh `*@suroboyosport.test` dan venue demo fiktif.
 
 ### Buat akun admin pertama
 
+Pakai `AccountSeeder`. Seeder ini tidak mengecek `APP_ENV`, jadi sama saja di local, staging, dan produksi:
+
 ```sh
-php artisan make:filament-user    # isi nama, email, password
-php artisan tinker --execute="App\Models\User::where('email', 'email-admin@kamu.com')->update(['role' => 'admin'])"
+php artisan db:seed --class=AccountSeeder --force
 ```
 
-Kolom `role` default-nya `partner`, jadi baris kedua mengubah akun itu menjadi admin supaya bisa masuk `/admin`. Akun staf venue dibuat dari panel admin.
+Hasilnya dua akun:
+
+| Username | Password | Role | Panel |
+|---|---|---|---|
+| `superadmin` | `password` | admin platform | `/admin` (juga bisa buka `/mitra`) |
+| `vendor` | `password` | admin venue (partner) | `/mitra` |
+
+- Login di form panel boleh pakai username (`superadmin`) atau email (`superadmin@suroboyosport.id`, `vendor@suroboyosport.id`).
+- `vendor` otomatis dihubungkan ke venue pertama di database. Kalau belum ada venue, akunnya tetap dibuat tanpa venue; pasangkan venue dari panel admin setelah venue dibuat.
+- Aman dijalankan berulang. Password `password` hanya dipasang saat akun pertama kali dibuat, jadi kalau password sudah diganti, menjalankan ulang seeder tidak menimpanya.
+- Di produksi, ganti password kedua akun dari menu profil setelah login pertama.
+
+Akun staf venue lainnya dibuat dari panel admin.
 
 ### Impor data venue pilot (opsional)
 
@@ -707,8 +720,8 @@ Cek cepat aplikasi hidup: `curl -I https://suroboyosport.id/up` harus `200`.
 
 - [ ] `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` pakai `https://`
 - [ ] `APP_KEY` terisi dan sudah disimpan di tempat aman (hilang = semua session dan data terenkripsi tidak bisa dibuka)
-- [ ] Seeder demo **tidak** dijalankan, akun `*@suroboyosport.test` tidak ada
-- [ ] Akun admin pakai password kuat
+- [ ] Seeder demo (`DatabaseSeeder`) **tidak** dijalankan, akun `*@suroboyosport.test` tidak ada
+- [ ] `AccountSeeder` sudah dijalankan dan password `superadmin` & `vendor` sudah diganti dari `password`
 - [ ] SSL aktif, `http://` redirect ke `https://`, `certbot renew --dry-run` lulus
 - [ ] `supervisorctl status` menunjukkan worker RUNNING
 - [ ] `WA_ADMIN_TARGET` terisi dan WA tes masuk (mis. upload bukti transfer dari booking percobaan)

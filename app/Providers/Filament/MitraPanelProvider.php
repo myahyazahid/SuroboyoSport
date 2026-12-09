@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Mitra\Pages\Dashboard;
 use App\Filament\Mitra\Pages\VenueSettings;
+use App\Filament\Support\Auth\Login;
 use App\Providers\Filament\Concerns\AppliesSuroboyoTheme;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
@@ -28,7 +29,7 @@ class MitraPanelProvider extends PanelProvider
         return $this->applySuroboyoTheme($panel, label: 'Mitra')
             ->id('mitra')
             ->path('mitra')
-            ->login()
+            ->login(Login::class)
             ->profile()
             // Menu samping dibatasi ke pekerjaan harian; profil venue ada di menu akun.
             ->userMenuItems([

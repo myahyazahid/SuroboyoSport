@@ -2,8 +2,8 @@
 
 namespace App\Providers\Filament\Concerns;
 
+use App\Filament\Support\Auth\Login;
 use App\Filament\Support\InitialsAvatarProvider;
-use Filament\Auth\Pages\Login;
 use Filament\Enums\ThemeMode;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Panel;
