@@ -21,7 +21,7 @@ trait AppliesSuroboyoTheme
     {
         return $panel
             ->colors([
-                'primary' => Color::hex('#7C3AED'),
+                'primary' => Color::hex('#836EF9'),
                 'gray' => self::violetGray(),
                 'warning' => Color::hex('#FFB347'),
                 'success' => Color::hex('#137A43'),

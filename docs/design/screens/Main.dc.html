@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
-.th-light{--bg:#F7F5FF;--surface:#FFFFFF;--bar:#FFFFFF;--surface2:#EDE9FE;--line:#E4DFF5;--line2:#D3CCEB;--text:#140E2E;--muted:#5E5682;--muted2:#8A82AD;--soft:#5B21B6;--label:#6D28D9;--off:#EEEBF6;--freeBg:#E6F7FC;--freeLine:#6CC3DB;--freeText:#0B5C73;--cyan:#08708C;--promoBg:#FFF1DD;--promoLine:#F2C48A;--promoText:#8A4B00;--promo:#B35F00;--ok:#137A43;--okBg:#DDF5E6;--waBg:#E9F8EE;--waLine:#A8DDBC;--bubble:#FFFFFF;--bubbleText:#1E3328;--bubbleMeta:#5E8A70;--manual:#B9B0DB;--manualText:#1E1840;--star:#A86F00;--nav:rgba(255,255,255,0.94);--glow:rgba(106,77,255,0.18)}
-.th-dark{--bg:#0E0A1F;--surface:#19132F;--bar:#140F2A;--surface2:#231B42;--line:#2C2450;--line2:#3A3166;--text:#F5F3FF;--muted:#A79FC9;--muted2:#8F87B5;--soft:#DDD6FE;--label:#C4B5FD;--off:#1C1736;--freeBg:#12202A;--freeLine:#2E6275;--freeText:#BFEFFF;--cyan:#7FE0FF;--promoBg:#2A1F0E;--promoLine:#5A4220;--promoText:#FFD9A0;--promo:#FFB347;--ok:#8DF0B4;--okBg:#10301F;--waBg:#0F2A1E;--waLine:#1D4D36;--bubble:#1B3A2C;--bubbleText:#E2F7EA;--bubbleMeta:#9CC9AF;--manual:#4A4170;--manualText:#E4E0FF;--star:#FFD27A;--nav:rgba(25,19,47,0.92);--glow:rgba(106,77,255,0.45)}
+.th-light{--bg:#F7F5FF;--surface:#FFFFFF;--bar:#FFFFFF;--surface2:#ECE8FF;--line:#E4DFF5;--line2:#D3CCEB;--text:#140E2E;--muted:#5E5682;--muted2:#8A82AD;--soft:#4C3BB0;--label:#6A55E8;--off:#EEEBF6;--freeBg:#E6F7FC;--freeLine:#6CC3DB;--freeText:#0B5C73;--cyan:#08708C;--promoBg:#FFF1DD;--promoLine:#F2C48A;--promoText:#8A4B00;--promo:#B35F00;--ok:#137A43;--okBg:#DDF5E6;--waBg:#E9F8EE;--waLine:#A8DDBC;--bubble:#FFFFFF;--bubbleText:#1E3328;--bubbleMeta:#5E8A70;--manual:#B9B0DB;--manualText:#1E1840;--star:#A86F00;--nav:rgba(255,255,255,0.94);--glow:rgba(106,77,255,0.18)}
+.th-dark{--bg:#0E0A1F;--surface:#19132F;--bar:#140F2A;--surface2:#231B42;--line:#2C2450;--line2:#3A3166;--text:#F5F3FF;--muted:#A79FC9;--muted2:#8F87B5;--soft:#DCD5FF;--label:#B7ADFF;--off:#1C1736;--freeBg:#12202A;--freeLine:#2E6275;--freeText:#BFEFFF;--cyan:#7FE0FF;--promoBg:#2A1F0E;--promoLine:#5A4220;--promoText:#FFD9A0;--promo:#FFB347;--ok:#8DF0B4;--okBg:#10301F;--waBg:#0F2A1E;--waLine:#1D4D36;--bubble:#1B3A2C;--bubbleText:#E2F7EA;--bubbleMeta:#9CC9AF;--manual:#4A4170;--manualText:#E4E0FF;--star:#FFD27A;--nav:rgba(25,19,47,0.92);--glow:rgba(106,77,255,0.45)}
 a{color:var(--soft)}a:hover{color:var(--text)}
 input::placeholder{color:rgba(20,14,46,0.55)}
 .hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
@@ -20,10 +20,10 @@ input::placeholder{color:rgba(20,14,46,0.55)}
 </helmet>
 <div class="{{ themeClass }}" style="width: 390px; height: 1440px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, sans-serif; position: relative; overflow: hidden">
 
-  <header style="background: #7C3AED; padding: 16px 16px 14px; color: #FFFFFF">
+  <header style="background: #836EF9; padding: 16px 16px 14px; color: #FFFFFF">
     <div style="display: flex; align-items: center; gap: 8px">
       <label style="flex: 1; min-width: 0; height: 42px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; gap: 8px; padding: 0 12px">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#836EF9" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <input aria-label="Cari lapangan" placeholder="Cari futsal, padel, nama venue…" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #140E2E; font: 500 14px Inter, sans-serif">
       </label>
       <button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="width: 42px; height: 42px; border-radius: 12px; border: 0; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
@@ -114,14 +114,14 @@ input::placeholder{color:rgba(20,14,46,0.55)}
           <div style="font-size: 13px; font-weight: 700">Hemat Rp10rb</div>
           <div style="margin-top: 2px; font-size: 11px; color: var(--muted)">Kode komunitas</div>
         </div>
-        <button style="width: 56px; border: 0; background: #7C3AED; color: #FFFFFF; font: 700 12px Inter, sans-serif">Klaim</button>
+        <button style="width: 56px; border: 0; background: #836EF9; color: #FFFFFF; font: 700 12px Inter, sans-serif">Klaim</button>
       </div>
       <div style="flex: 1; display: flex; border-radius: 12px; background: var(--surface); border: 1px dashed var(--label); overflow: hidden">
         <div style="flex: 1; padding: 10px 12px">
           <div style="font-size: 13px; font-weight: 700">Booking ke-1</div>
           <div style="margin-top: 2px; font-size: 11px; color: var(--muted)">Potongan rujukan</div>
         </div>
-        <button style="width: 56px; border: 0; background: #7C3AED; color: #FFFFFF; font: 700 12px Inter, sans-serif">Klaim</button>
+        <button style="width: 56px; border: 0; background: #836EF9; color: #FFFFFF; font: 700 12px Inter, sans-serif">Klaim</button>
       </div>
     </div>
   </section>
@@ -152,7 +152,7 @@ input::placeholder{color:rgba(20,14,46,0.55)}
   </section>
 
   <nav aria-label="Navigasi utama" style="position: absolute; left: 0; right: 0; bottom: 0; height: 68px; padding-bottom: 6px; background: var(--bar); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
-    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #7C3AED; text-decoration: none; font-size: 10px; font-weight: 700">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #836EF9; text-decoration: none; font-size: 10px; font-weight: 700">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
     <a href="Venues.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); text-decoration: none; font-size: 10px">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Promo</a>
@@ -175,7 +175,7 @@ class Component extends DCLogic {
     const isDark = (st.theme ?? (this.props.tema ?? 'terang')) === 'gelap';
     const themeVals = { isDark, isLight: !isDark, themeClass: isDark ? 'th-dark' : 'th-light', themeLabel: isDark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap', toggleTheme: () => this.setState({ theme: isDark ? 'terang' : 'gelap' }) };
     const banners = [
-      { kicker: 'Promo jam sepi', title: 'Main siang, hemat sampai 30%', cta: 'Cek slot', bg: '#7C3AED' },
+      { kicker: 'Promo jam sepi', title: 'Main siang, hemat sampai 30%', cta: 'Cek slot', bg: '#836EF9' },
       { kicker: 'Baru di Suroboyo Sport', title: 'Padel kini bisa dibooking', cta: 'Lihat venue', bg: '#0A7F9F' },
       { kicker: 'Kode rujukan', title: 'Ajak teman, sama-sama hemat', cta: 'Bagikan', bg: '#C2410C' }
     ];
@@ -183,7 +183,7 @@ class Component extends DCLogic {
     const banner = Object.assign({}, b, { style: 'position: relative; height: 150px; border-radius: 16px; overflow: hidden; padding: 18px; box-sizing: border-box; color: #FFFFFF; background: ' + b.bg });
     const dots = banners.map((x, i) => ({
       label: 'Banner ' + (i + 1), pick: () => this.setState({ slide: i }),
-      style: 'height: 8px; border: 0; padding: 0; border-radius: 999px; cursor: pointer; ' + (i === st.slide ? 'width: 22px; background: #7C3AED' : 'width: 8px; background: var(--line2)')
+      style: 'height: 8px; border: 0; padding: 0; border-radius: 999px; cursor: pointer; ' + (i === st.slide ? 'width: 22px; background: #836EF9' : 'width: 8px; background: var(--line2)')
     }));
     const ic = {
       ball: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7l4 3-1.5 4.5h-5L8 10z',
@@ -221,7 +221,7 @@ class Component extends DCLogic {
     const tabNames = ['Rekomendasi', 'Terdekat', 'Malam ini'];
     const tabs = tabNames.map((label, i) => ({
       label, pick: () => this.setState({ tab: i }),
-      style: 'height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; font: 600 14px Inter, sans-serif; ' + (i === st.tab ? 'color: var(--text); box-shadow: inset 0 -2px 0 #7C3AED' : 'color: var(--muted)')
+      style: 'height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; font: 600 14px Inter, sans-serif; ' + (i === st.tab ? 'color: var(--text); box-shadow: inset 0 -2px 0 #836EF9' : 'color: var(--muted)')
     }));
     const recs = [
       ['Arena Futsal Gubeng', 'Futsal', 'Rp120rb', '19:00 kosong', '4,8', 'Gubeng', '#1F7A5A'],

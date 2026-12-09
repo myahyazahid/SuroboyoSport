@@ -17,11 +17,11 @@ Token desain untuk PWA pemain dan dashboard mitra venue. Sumber visual: canvas d
 
 | Token | Hex | Pakai untuk |
 |---|---|---|
-| `--brand` | `#7C3AED` | Tombol utama, tab aktif, header beranda, toggle aktif, slot dipilih |
-| `--brand-hover` | `#6D28D9` | Hover/pressed tombol utama |
-| `--brand-border` | `#A78BFA` | Border slot yang dipilih |
+| `--brand` | `#836EF9` | Tombol utama, tab aktif, header beranda, toggle aktif, slot dipilih |
+| `--brand-hover` | `#6A55E8` | Hover/pressed tombol utama |
+| `--brand-border` | `#B4A6FC` | Border slot yang dipilih |
 | `--on-brand` | `#FFFFFF` | Teks/ikon di atas `--brand` |
-| `--lavender` | `#DDD6FE` | Kartu highlight (rujukan, paket promo mitra) |
+| `--lavender` | `#DCD5FF` | Kartu highlight (rujukan, paket promo mitra) |
 | `--on-lavender` | `#140E2E` | Teks di atas `--lavender` |
 | `--badge-promo` | `#FFB347` | Badge diskon (`-30%`), titik notifikasi |
 | `--on-badge-promo` | `#1A1206` | Teks di atas `--badge-promo` |
@@ -33,14 +33,14 @@ Token desain untuk PWA pemain dan dashboard mitra venue. Sumber visual: canvas d
 | `--bg` | `#F7F5FF` | `#0E0A1F` | Latar halaman |
 | `--surface` | `#FFFFFF` | `#19132F` | Kartu, input |
 | `--bar` | `#FFFFFF` | `#140F2A` | Header, bottom bar, bottom nav |
-| `--surface2` | `#EDE9FE` | `#231B42` | Menu aktif, info box ringan |
+| `--surface2` | `#ECE8FF` | `#231B42` | Menu aktif, info box ringan |
 | `--line` | `#E4DFF5` | `#2C2450` | Border kartu, divider |
 | `--line2` | `#D3CCEB` | `#3A3166` | Border tombol sekunder, garis putus-putus |
 | `--text` | `#140E2E` | `#F5F3FF` | Teks utama |
 | `--muted` | `#5E5682` | `#A79FC9` | Teks sekunder, label |
 | `--muted2` | `#8A82AD` | `#8F87B5` | Placeholder, harga dicoret, slot terisi |
-| `--soft` | `#5B21B6` | `#DDD6FE` | Link, chip tidak aktif |
-| `--label` | `#6D28D9` | `#C4B5FD` | Eyebrow label mono, ikon aksen, harga |
+| `--soft` | `#4C3BB0` | `#DCD5FF` | Link, chip tidak aktif |
+| `--label` | `#6A55E8` | `#B7ADFF` | Eyebrow label mono, ikon aksen, harga |
 | `--off` | `#EEEBF6` | `#1C1736` | Latar slot terisi |
 | `--star` | `#A86F00` | `#FFD27A` | Rating |
 
@@ -130,11 +130,11 @@ Hindari shadow tebal; elevasi cukup lewat border + `--surface`.
 
 ```css
 :root, .th-light {
-  --brand:#7C3AED; --brand-hover:#6D28D9; --brand-border:#A78BFA; --on-brand:#FFFFFF;
-  --lavender:#DDD6FE; --on-lavender:#140E2E; --badge-promo:#FFB347; --on-badge-promo:#1A1206;
-  --bg:#F7F5FF; --surface:#FFFFFF; --bar:#FFFFFF; --surface2:#EDE9FE;
+  --brand:#836EF9; --brand-hover:#6A55E8; --brand-border:#B4A6FC; --on-brand:#FFFFFF;
+  --lavender:#DCD5FF; --on-lavender:#140E2E; --badge-promo:#FFB347; --on-badge-promo:#1A1206;
+  --bg:#F7F5FF; --surface:#FFFFFF; --bar:#FFFFFF; --surface2:#ECE8FF;
   --line:#E4DFF5; --line2:#D3CCEB;
-  --text:#140E2E; --muted:#5E5682; --muted2:#8A82AD; --soft:#5B21B6; --label:#6D28D9; --off:#EEEBF6;
+  --text:#140E2E; --muted:#5E5682; --muted2:#8A82AD; --soft:#4C3BB0; --label:#6A55E8; --off:#EEEBF6;
   --freeBg:#E6F7FC; --freeLine:#6CC3DB; --freeText:#0B5C73; --cyan:#08708C;
   --promoBg:#FFF1DD; --promoLine:#F2C48A; --promoText:#8A4B00; --promo:#B35F00;
   --ok:#137A43; --okBg:#DDF5E6; --waBg:#E9F8EE; --waLine:#A8DDBC;
@@ -143,7 +143,7 @@ Hindari shadow tebal; elevasi cukup lewat border + `--surface`.
 .th-dark {
   --bg:#0E0A1F; --surface:#19132F; --bar:#140F2A; --surface2:#231B42;
   --line:#2C2450; --line2:#3A3166;
-  --text:#F5F3FF; --muted:#A79FC9; --muted2:#8F87B5; --soft:#DDD6FE; --label:#C4B5FD; --off:#1C1736;
+  --text:#F5F3FF; --muted:#A79FC9; --muted2:#8F87B5; --soft:#DCD5FF; --label:#B7ADFF; --off:#1C1736;
   --freeBg:#12202A; --freeLine:#2E6275; --freeText:#BFEFFF; --cyan:#7FE0FF;
   --promoBg:#2A1F0E; --promoLine:#5A4220; --promoText:#FFD9A0; --promo:#FFB347;
   --ok:#8DF0B4; --okBg:#10301F; --waBg:#0F2A1E; --waLine:#1D4D36;

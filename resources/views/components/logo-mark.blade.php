@@ -1,5 +1,5 @@
 <svg {{ $attributes->merge(['viewBox' => '0 0 32 32', 'width' => 32, 'height' => 32]) }} aria-hidden="true">
-    <rect width="32" height="32" rx="9" fill="#7C3AED"/>
+    <rect width="32" height="32" rx="9" fill="#836EF9"/>
     <circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="2"/>
     <path d="M8 16h16M16 8c-3 3-3 13 0 16M16 8c3 3 3 13 0 16" fill="none" stroke="#fff" stroke-width="1.5"/>
 </svg>
