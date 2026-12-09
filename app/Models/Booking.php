@@ -1,0 +1,91 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\BookingSource;
+use App\Enums\BookingStatus;
+use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
+
+#[Fillable([
+    'code', 'venue_id', 'court_id', 'date', 'start_hour', 'end_hour', 'customer_name', 'customer_phone',
+    'source', 'status', 'court_price', 'discount', 'service_fee', 'total', 'commission',
+    'expires_at', 'paid_at', 'cancelled_at',
+])]
+class Booking extends Model
+{
+    use HasFactory;
+
+    protected function casts(): array
+    {
+        return [
+            'source' => BookingSource::class,
+            'status' => BookingStatus::class,
+            'expires_at' => 'immutable_datetime',
+            'paid_at' => 'immutable_datetime',
+            'cancelled_at' => 'immutable_datetime',
+        ];
+    }
+
+    /** Kode booking pendek yang gampang dibacakan, tanpa huruf mirip (0/O, 1/I). */
+    public static function newCode(): string
+    {
+        do {
+            $code = 'SS'.collect(range(1, 7))->map(fn () => Str::of('ABCDEFGHJKLMNPQRSTUVWXYZ23456789')->charAt(random_int(0, 31)))->implode('');
+        } while (static::where('code', $code)->exists());
+
+        return $code;
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'code';
+    }
+
+    /** @return BelongsTo<Venue, $this> */
+    public function venue(): BelongsTo
+    {
+        return $this->belongsTo(Venue::class);
+    }
+
+    /** @return BelongsTo<Court, $this> */
+    public function court(): BelongsTo
+    {
+        return $this->belongsTo(Court::class);
+    }
+
+    /** @return HasMany<BookingSlot, $this> */
+    public function slots(): HasMany
+    {
+        return $this->hasMany(BookingSlot::class)->orderBy('start_hour');
+    }
+
+    /**
+     * Tanggal main. Kolom `date` sengaja tidak di-cast supaya selalu tersimpan sebagai
+     * Y-m-d (unique key booking_slots bergantung pada format ini di semua database).
+     */
+    public function day(): CarbonImmutable
+    {
+        return CarbonImmutable::parse($this->date);
+    }
+
+    public function hours(): int
+    {
+        return $this->end_hour - $this->start_hour;
+    }
+
+    public function timeLabel(): string
+    {
+        return sprintf('%02d:00–%02d:00', $this->start_hour, $this->end_hour);
+    }
+
+    public function isHoldActive(): bool
+    {
+        return $this->status === BookingStatus::AwaitingPayment && $this->expires_at?->isFuture();
+    }
+}
