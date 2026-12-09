@@ -6,6 +6,7 @@ use App\Enums\BookingSource;
 use App\Exceptions\SlotUnavailableException;
 use App\Http\Controllers\VenueReferralController;
 use App\Models\Court;
+use App\Models\Promo;
 use App\Models\Venue;
 use App\Services\BookingService;
 use App\Support\Phone;
@@ -86,9 +87,9 @@ class SlotPicker extends Component
     }
 
     /**
-     * Status setiap jam: free, taken, past.
+     * Status setiap jam: free, taken, past, plus diskon promo jam sepi kalau ada.
      *
-     * @return list<array{hour: int, state: string, price: int}>
+     * @return list<array{hour: int, state: string, price: int, promo: int|null, final: int}>
      */
     #[Computed]
     public function grid(): array
@@ -102,12 +103,20 @@ class SlotPicker extends Component
         $service->releaseExpiredHolds();
         $day = $this->day();
         $taken = $service->takenHours($court, $day)->all();
+        $promos = $service->promosOn($court, $day);
 
-        return collect($court->slotHoursOn($day))->map(fn (int $h) => [
-            'hour' => $h,
-            'state' => in_array($h, $taken, true) ? 'taken' : ($service->isPast($day, $h) ? 'past' : 'free'),
-            'price' => $court->priceAt($day, $h),
-        ])->all();
+        return collect($court->slotHoursOn($day))->map(function (int $h) use ($court, $day, $taken, $service, $promos) {
+            $price = $court->priceAt($day, $h);
+            $promo = Promo::bestFor($promos, $court->id, $day, $h);
+
+            return [
+                'hour' => $h,
+                'state' => in_array($h, $taken, true) ? 'taken' : ($service->isPast($day, $h) ? 'past' : 'free'),
+                'price' => $price,
+                'promo' => $promo?->discount_percent,
+                'final' => $price - ($promo?->discountFor($price) ?? 0),
+            ];
+        })->all();
     }
 
     public function selectCourt(int $id): void

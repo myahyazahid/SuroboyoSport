@@ -14,9 +14,9 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 #[Fillable([
-    'code', 'ticket_token', 'venue_id', 'court_id', 'date', 'start_hour', 'end_hour', 'customer_name', 'customer_phone',
+    'code', 'ticket_token', 'venue_id', 'court_id', 'date', 'start_hour', 'end_hour', 'customer_name', 'customer_phone', 'note', 'created_by',
     'source', 'status', 'court_price', 'discount', 'service_fee', 'total', 'commission',
-    'expires_at', 'paid_at', 'cancelled_at',
+    'expires_at', 'paid_at', 'cancelled_at', 'checked_in_at',
 ])]
 class Booking extends Model
 {
@@ -30,6 +30,7 @@ class Booking extends Model
             'expires_at' => 'immutable_datetime',
             'paid_at' => 'immutable_datetime',
             'cancelled_at' => 'immutable_datetime',
+            'checked_in_at' => 'immutable_datetime',
         ];
     }
 
@@ -120,6 +121,23 @@ class Booking extends Model
     public function timeLabel(): string
     {
         return sprintf('%02d:00–%02d:00', $this->start_hour, $this->end_hour);
+    }
+
+    /** Booking lunas yang bisa ditandai "sudah datang" oleh penjaga venue. */
+    public function canCheckIn(): bool
+    {
+        return $this->status === BookingStatus::Paid && $this->checked_in_at === null;
+    }
+
+    public function isBlock(): bool
+    {
+        return $this->status === BookingStatus::Blocked;
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
     }
 
     public function isHoldActive(): bool

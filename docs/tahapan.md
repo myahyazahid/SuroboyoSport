@@ -100,14 +100,14 @@ Opsi pembayaran pertama, dipakai saat pilot.
 
 ## Tahap 6 — Dashboard venue custom & promo jam sepi
 
-- [ ] Halaman **Jadwal** custom (papan jadwal per lapangan), bukan tabel CRUD bawaan
-- [ ] Klik slot kosong → input booking offline atau blokir slot
-- [ ] Cek / scan kode booking, tandai "sudah datang"
-- [ ] Beranda venue: kartu hari ini, grafik okupansi 7 hari, estimasi settlement
-- [ ] Menu dibatasi: Jadwal, Booking, Promo, Lapangan & Harga, Settlement
-- [ ] Promo jam sepi: venue atur hari, jam, lapangan, diskon, periode; tampil oranye di grid pemain
-- [ ] Section "Promo jam sepi hari ini" di beranda pemain
-- [ ] Cek tampilan dashboard di HP dan di kedua tema
+- [x] Halaman **Jadwal** custom (papan jadwal per lapangan), bukan tabel CRUD bawaan
+- [x] Klik slot kosong → input booking offline atau blokir slot (bisa juga batalkan booking offline / buka blokir)
+- [x] Cek kode booking (ketik kode atau tempel link e-tiket), tandai "sudah datang". Scan QR e-tiket pakai kamera HP membuka halaman tiket; kalau penjaga venue sedang login, ada tombol "Tandai sudah datang"
+- [x] Beranda venue: kartu hari ini, grafik okupansi 7 hari, estimasi settlement
+- [x] Menu dibatasi: Jadwal, Booking, Promo, Lapangan & Harga, Settlement (Pengaturan venue pindah ke menu akun)
+- [x] Promo jam sepi: venue atur hari, jam, lapangan, diskon %, periode; tampil oranye di grid pemain. Diskon ditanggung venue, komisi dihitung setelah diskon, tidak berlaku untuk booking offline
+- [x] Section "Promo jam sepi hari ini" di beranda pemain
+- [x] Cek tampilan dashboard di HP dan di kedua tema
 
 **Selesai kalau:** penjaga venue pilot bisa mengelola semua booking harian hanya dari dashboard.
 

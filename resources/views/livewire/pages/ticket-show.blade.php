@@ -56,6 +56,23 @@
                 </div>
             </article>
 
+            @if ($this->isVenueStaff())
+                <div class="card mt-4 border-brand p-4">
+                    <p class="eyebrow">Mode penjaga venue</p>
+                    @if ($b->checked_in_at)
+                        <p class="mt-1.5 font-semibold text-ok">Sudah datang jam {{ $b->checked_in_at->format('H:i') }}</p>
+                    @else
+                        <p class="mt-1.5 text-sm text-muted">Cocokkan nama & jadwal, lalu tandai pemain sudah datang.</p>
+                        <button type="button" wire:click="checkIn" class="btn-primary mt-3 h-12 w-full" wire:loading.attr="disabled">Tandai sudah datang</button>
+                    @endif
+                    @if ($staffMessage)
+                        <p class="mt-2 text-sm text-danger">{{ $staffMessage }}</p>
+                    @endif
+                </div>
+            @elseif ($b->checked_in_at)
+                <p class="mt-4 text-center text-sm font-semibold text-ok">Sudah check-in jam {{ $b->checked_in_at->format('H:i') }}</p>
+            @endif
+
             <p class="mt-4 text-center text-sm text-muted">
                 @if ($finished)
                     Jadwal main untuk tiket ini sudah lewat.

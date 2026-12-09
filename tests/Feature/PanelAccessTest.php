@@ -34,7 +34,7 @@ class PanelAccessTest extends TestCase
     {
         $partner = User::factory()->partner()->create();
 
-        $this->actingAs($partner)->get('/mitra')->assertOk()->assertSee('Booking hari ini');
+        $this->actingAs($partner)->get('/mitra')->assertOk()->assertSee('Akun belum terhubung ke venue');
         $this->actingAs($partner)->get('/admin')->assertForbidden();
     }
 }

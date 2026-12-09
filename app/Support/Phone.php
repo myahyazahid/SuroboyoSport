@@ -19,8 +19,12 @@ class Phone
     }
 
     /** Tampilkan 6281234567890 sebagai 0812-3456-7890. */
-    public static function display(string $normalized): string
+    public static function display(?string $normalized): string
     {
+        if (blank($normalized)) {
+            return '–';
+        }
+
         $local = '0'.substr($normalized, 2);
 
         return trim(implode('-', [substr($local, 0, 4), substr($local, 4, 4), substr($local, 8)]), '-');

@@ -11,6 +11,9 @@ enum BookingStatus: string
     case Expired = 'expired';
     case Cancelled = 'cancelled';
 
+    /** Slot ditutup staf venue (perawatan, acara, dll.). Bukan booking pemain. */
+    case Blocked = 'blocked';
+
     public function label(): string
     {
         return match ($this) {
@@ -20,13 +23,14 @@ enum BookingStatus: string
             self::Rejected => 'Ditolak',
             self::Expired => 'Kedaluwarsa',
             self::Cancelled => 'Dibatalkan',
+            self::Blocked => 'Diblokir',
         };
     }
 
     /** Status yang masih memegang slot (slot tidak bisa dibooking orang lain). */
     public function holdsSlots(): bool
     {
-        return in_array($this, [self::AwaitingPayment, self::AwaitingVerification, self::Paid], true);
+        return in_array($this, [self::AwaitingPayment, self::AwaitingVerification, self::Paid, self::Blocked], true);
     }
 
     /** @return array<string, string> */
