@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Beranda Suroboyo Sport</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.th-light{--bg:#F7F5FF;--surface:#FFFFFF;--bar:#FFFFFF;--surface2:#ECE8FF;--line:#E4DFF5;--line2:#D3CCEB;--text:#140E2E;--muted:#5E5682;--muted2:#8A82AD;--soft:#4A3AA8;--label:#5B45E0;--off:#EEEBF6;--freeBg:#E6F7FC;--freeLine:#6CC3DB;--freeText:#0B5C73;--cyan:#08708C;--promoBg:#FFF1DD;--promoLine:#F2C48A;--promoText:#8A4B00;--promo:#B35F00;--ok:#137A43;--okBg:#DDF5E6;--waBg:#E9F8EE;--waLine:#A8DDBC;--bubble:#FFFFFF;--bubbleText:#1E3328;--bubbleMeta:#5E8A70;--manual:#B9B0DB;--manualText:#1E1840;--star:#A86F00;--nav:rgba(255,255,255,0.94);--glow:rgba(106,77,255,0.18)}
+.th-dark{--bg:#0E0A1F;--surface:#19132F;--bar:#140F2A;--surface2:#231B42;--line:#2C2450;--line2:#3A3166;--text:#F5F3FF;--muted:#A79FC9;--muted2:#8F87B5;--soft:#DCD5FF;--label:#B7ADFF;--off:#1C1736;--freeBg:#12202A;--freeLine:#2E6275;--freeText:#BFEFFF;--cyan:#7FE0FF;--promoBg:#2A1F0E;--promoLine:#5A4220;--promoText:#FFD9A0;--promo:#FFB347;--ok:#8DF0B4;--okBg:#10301F;--waBg:#0F2A1E;--waLine:#1D4D36;--bubble:#1B3A2C;--bubbleText:#E2F7EA;--bubbleMeta:#9CC9AF;--manual:#4A4170;--manualText:#E4E0FF;--star:#FFD27A;--nav:rgba(25,19,47,0.92);--glow:rgba(106,77,255,0.45)}
+a{color:var(--soft)}a:hover{color:var(--text)}
+input::placeholder{color:rgba(20,14,46,0.55)}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div class="{{ themeClass }}" style="width: 390px; height: 1440px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, sans-serif; position: relative; overflow: hidden">
+
+  <header style="background: #6A4DFF; padding: 16px 16px 14px; color: #FFFFFF">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <label style="flex: 1; min-width: 0; height: 42px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; gap: 8px; padding: 0 12px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A4DFF" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input aria-label="Cari lapangan" placeholder="Cari futsal, padel, nama venue…" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #140E2E; font: 500 14px Inter, sans-serif">
+      </label>
+      <button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="width: 42px; height: 42px; border-radius: 12px; border: 0; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></sc-if>
+        <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></sc-if>
+      </button>
+      <a href="Confirm.dc.html" aria-label="Chat venue" style="width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.16); color: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+        <span style="position: absolute; top: 5px; right: 5px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #FFB347; color: #1A1206; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+      </a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      Main di <b>Surabaya Timur</b>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </header>
+
+  <section style="padding: 12px 16px 0">
+    <div style="{{ banner.style }}">
+      <div style="position: relative; z-index: 1; max-width: 210px">
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85">{{ banner.kicker }}</div>
+        <div style="margin-top: 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.12; letter-spacing: -0.01em">{{ banner.title }}</div>
+        <a href="Venues.dc.html" style="display: inline-flex; align-items: center; margin-top: 10px; height: 32px; padding: 0 12px; border-radius: 999px; background: #FFFFFF; color: #140E2E; text-decoration: none; font-size: 12px; font-weight: 700">{{ banner.cta }}</a>
+      </div>
+      <div aria-hidden="true" style="position: absolute; right: -18px; top: 18px; width: 150px; height: 110px; border: 3px solid rgba(255,255,255,0.45); border-radius: 8px; transform: rotate(-8deg)"></div>
+      <div aria-hidden="true" style="position: absolute; right: 48px; top: 34px; width: 0; height: 80px; border-left: 3px solid rgba(255,255,255,0.45); transform: rotate(-8deg)"></div>
+      <div aria-hidden="true" style="position: absolute; right: 26px; top: 52px; width: 44px; height: 44px; border: 3px solid rgba(255,255,255,0.45); border-radius: 50%"></div>
+    </div>
+    <div style="display: flex; justify-content: center; gap: 6px; margin-top: 8px">
+      <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+        <button onClick="{{ d.pick }}" aria-label="{{ d.label }}" style="{{ d.style }}"></button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="margin: 10px 16px 0; padding: 10px 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))">
+    <a href="Checkout.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: var(--text); border-right: 1px solid var(--line)">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">3</span><span style="font-size: 11px; color: var(--muted)">Voucher</span></a>
+    <a href="Confirm.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: var(--text); border-right: 1px solid var(--line)">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">1</span><span style="font-size: 11px; color: var(--muted)">Booking aktif</span></a>
+    <a href="Confirm.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: var(--text)">
+      <span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; padding-top: 2px; color: var(--label)">GASKEUN-7Q2</span><span style="font-size: 11px; color: var(--muted)">Kode rujukan</span></a>
+  </section>
+
+  <section style="margin: 12px 16px 0; padding: 14px 6px 6px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 10px">
+    <sc-for list="{{ cats }}" as="c" hint-placeholder-count="10">
+      <a href="Venues.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--text); min-height: 72px">
+        <span style="{{ c.box }}">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="{{ c.icon }}"/></svg>
+          <sc-if value="{{ c.soon }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -10px; padding: 1px 5px; border-radius: 6px; background: #FFB347; color: #1A1206; font-size: 9px; font-weight: 700">Segera</span></sc-if>
+        </span>
+        <span style="font-size: 11px; line-height: 1.2; text-align: center">{{ c.label }}</span>
+      </a>
+    </sc-for>
+  </section>
+
+  <section style="margin: 12px 16px 0; padding: 14px 0 14px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line)">
+    <div style="display: flex; align-items: center; gap: 8px; padding-right: 14px">
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; color: var(--promo)">PROMO JAM SEPI</span>
+      <span style="display: flex; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+        <span style="padding: 2px 5px; border-radius: 5px; background: var(--text); color: var(--bg)">{{ hh }}</span>:<span style="padding: 2px 5px; border-radius: 5px; background: var(--text); color: var(--bg)">{{ mm }}</span>:<span style="padding: 2px 5px; border-radius: 5px; background: var(--text); color: var(--bg)">{{ ss }}</span>
+      </span>
+      <a href="Venues.dc.html" style="margin-left: auto; font-size: 12px; text-decoration: none">Semua ›</a>
+    </div>
+    <div class="hs" style="display: flex; gap: 10px; margin-top: 12px; overflow-x: auto; padding-right: 14px">
+      <sc-for list="{{ flash }}" as="f" hint-placeholder-count="4">
+        <a href="Detail.dc.html" style="flex: 0 0 120px; text-decoration: none; color: var(--text)">
+          <div aria-hidden="true" style="{{ f.thumb }}">
+            <div style="position: absolute; inset: 10px; border: 2px solid rgba(255,255,255,0.5); border-radius: 3px"></div>
+            <span style="position: absolute; top: 0; right: 0; padding: 3px 6px; border-radius: 0 10px 0 8px; background: #FFB347; color: #1A1206; font-size: 11px; font-weight: 700">{{ f.disc }}</span>
+          </div>
+          <div style="margin-top: 6px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ f.name }}</div>
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: var(--promo)">{{ f.price }}</div>
+          <div style="margin-top: 4px; height: 16px; border-radius: 999px; background: var(--promoBg); position: relative; overflow: hidden">
+            <div style="{{ f.bar }}"></div>
+            <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: var(--promoText)">{{ f.left }}</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="margin: 12px 16px 0">
+    <div style="display: flex; gap: 10px">
+      <div style="flex: 1; display: flex; border-radius: 12px; background: var(--surface); border: 1px dashed var(--label); overflow: hidden">
+        <div style="flex: 1; padding: 10px 12px">
+          <div style="font-size: 13px; font-weight: 700">Hemat Rp10rb</div>
+          <div style="margin-top: 2px; font-size: 11px; color: var(--muted)">Kode komunitas</div>
+        </div>
+        <button style="width: 56px; border: 0; background: #6A4DFF; color: #FFFFFF; font: 700 12px Inter, sans-serif">Klaim</button>
+      </div>
+      <div style="flex: 1; display: flex; border-radius: 12px; background: var(--surface); border: 1px dashed var(--label); overflow: hidden">
+        <div style="flex: 1; padding: 10px 12px">
+          <div style="font-size: 13px; font-weight: 700">Booking ke-1</div>
+          <div style="margin-top: 2px; font-size: 11px; color: var(--muted)">Potongan rujukan</div>
+        </div>
+        <button style="width: 56px; border: 0; background: #6A4DFF; color: #FFFFFF; font: 700 12px Inter, sans-serif">Klaim</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin: 16px 16px 0">
+    <div style="display: flex; gap: 18px; border-bottom: 1px solid var(--line)">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+        <button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px">
+      <sc-for list="{{ recs }}" as="r" hint-placeholder-count="4">
+        <a href="Detail.dc.html" style="border-radius: 14px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--text)">
+          <div aria-hidden="true" style="{{ r.thumb }}">
+            <div style="position: absolute; inset: 12px; border: 2px solid rgba(255,255,255,0.5); border-radius: 3px"></div>
+            <div style="position: absolute; top: 12px; bottom: 12px; left: 50%; border-left: 2px solid rgba(255,255,255,0.5)"></div>
+            <span style="position: absolute; left: 8px; bottom: 8px; padding: 3px 7px; border-radius: 6px; background: rgba(14,10,31,0.72); color: #FFFFFF; font-size: 10px; font-weight: 600">{{ r.sport }}</span>
+          </div>
+          <div style="padding: 10px">
+            <div style="font-size: 13px; font-weight: 600; line-height: 1.3; height: 34px; overflow: hidden">{{ r.name }}</div>
+            <div style="margin-top: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: var(--label)">{{ r.price }}<span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 11px; color: var(--muted)">/jam</span></div>
+            <div style="margin-top: 6px; display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--freeText)"><span style="width: 6px; height: 6px; border-radius: 50%; background: var(--cyan)"></span>{{ r.slot }}</div>
+            <div style="margin-top: 4px; font-size: 11px; color: var(--muted)">★ {{ r.rating }} · {{ r.area }}</div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <nav aria-label="Navigasi utama" style="position: absolute; left: 0; right: 0; bottom: 0; height: 68px; padding-bottom: 6px; background: var(--bar); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6A4DFF; text-decoration: none; font-size: 10px; font-weight: 700">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+    <a href="Venues.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); text-decoration: none; font-size: 10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Promo</a>
+    <a href="Confirm.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); text-decoration: none; font-size: 10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Booking</a>
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); text-decoration: none; font-size: 10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>Notifikasi</a>
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); text-decoration: none; font-size: 10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Saya</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["terang","gelap"],"default":"terang"},"$preview":{"width":390,"height":1440}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { slide: 0, tab: 0, left: 2 * 3600 + 14 * 60 + 36 }; }
+  componentDidMount() { this.timer = setInterval(() => this.setState({ left: Math.max(0, this.state.left - 1) }), 1000); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const st = this.state || {};
+    const isDark = (st.theme ?? (this.props.tema ?? 'terang')) === 'gelap';
+    const themeVals = { isDark, isLight: !isDark, themeClass: isDark ? 'th-dark' : 'th-light', themeLabel: isDark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap', toggleTheme: () => this.setState({ theme: isDark ? 'terang' : 'gelap' }) };
+    const banners = [
+      { kicker: 'Promo jam sepi', title: 'Main siang, hemat sampai 30%', cta: 'Cek slot', bg: '#6A4DFF' },
+      { kicker: 'Baru di Suroboyo Sport', title: 'Padel kini bisa dibooking', cta: 'Lihat venue', bg: '#0A7F9F' },
+      { kicker: 'Kode rujukan', title: 'Ajak teman, sama-sama hemat', cta: 'Bagikan', bg: '#C2410C' }
+    ];
+    const b = banners[st.slide];
+    const banner = Object.assign({}, b, { style: 'position: relative; height: 150px; border-radius: 16px; overflow: hidden; padding: 18px; box-sizing: border-box; color: #FFFFFF; background: ' + b.bg });
+    const dots = banners.map((x, i) => ({
+      label: 'Banner ' + (i + 1), pick: () => this.setState({ slide: i }),
+      style: 'height: 8px; border: 0; padding: 0; border-radius: 999px; cursor: pointer; ' + (i === st.slide ? 'width: 22px; background: #6A4DFF' : 'width: 8px; background: var(--line2)')
+    }));
+    const ic = {
+      ball: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7l4 3-1.5 4.5h-5L8 10z',
+      shuttle: 'M12 21l-3-9h6zM9 12L6 4M15 12l3-8M12 12V3',
+      field: 'M3 6h18v12H3zM12 6v12M3 10h3v4H3M21 10h-3v4h3',
+      padel: 'M9 3a6 6 0 0 1 6 6c0 4-4 6-6 6s-6-2-6-6a6 6 0 0 1 6-6zM10 15l2 6M17 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0',
+      clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+      people: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a2.5 2.5 0 1 0 0-5M18 15c2 .5 3 2 3 5',
+      trophy: 'M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8',
+      chat: 'M4 5h16v11H9l-5 4z',
+      ticket: 'M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 0 0-4V4H3zM14 4v16',
+      grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'
+    };
+    const tints = { v: ['var(--surface2)', 'var(--label)'], c: ['var(--freeBg)', 'var(--cyan)'], o: ['var(--promoBg)', 'var(--promo)'], g: ['var(--okBg)', 'var(--ok)'] };
+    const cats = [
+      ['Futsal', 'ball', 'v'], ['Badminton', 'shuttle', 'c'], ['Mini Soccer', 'field', 'g'], ['Padel', 'padel', 'o'], ['Jam Sepi', 'clock', 'o'],
+      ['Cari Lawan', 'people', 'v', true], ['Turnamen', 'trophy', 'c', true], ['Komunitas', 'chat', 'g'], ['Voucher', 'ticket', 'v'], ['Semua', 'grid', 'c']
+    ].map(([label, k, t, soon]) => ({
+      label, icon: ic[k], soon: !!soon,
+      box: 'position: relative; width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: ' + tints[t][0] + '; color: ' + tints[t][1]
+    }));
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const L = st.left;
+    const thumb = (c, h) => 'position: relative; height: ' + h + 'px; border-radius: 10px; background: ' + c;
+    const flash = [
+      ['Arena Futsal Gubeng', '-30%', 'Rp84rb', '#1F7A5A', 3, 8],
+      ['Kenjeran Badminton', '-25%', 'Rp45rb', '#2F5DA8', 5, 12],
+      ['Padel Club Darmo', '-20%', 'Rp240rb', '#7A4E1F', 1, 6],
+      ['Sukolilo Futsal Park', '-30%', 'Rp70rb', '#5B3FA8', 4, 10]
+    ].map(([name, disc, price, c, left, tot]) => ({
+      name, disc, price, thumb: thumb(c, 90).replace('border-radius: 10px', 'border-radius: 10px; overflow: hidden'),
+      left: 'Sisa ' + left + ' slot',
+      bar: 'position: absolute; left: 0; top: 0; bottom: 0; width: ' + Math.round((1 - left / tot) * 100) + '%; background: #FFB347; opacity: 0.55'
+    }));
+    const tabNames = ['Rekomendasi', 'Terdekat', 'Malam ini'];
+    const tabs = tabNames.map((label, i) => ({
+      label, pick: () => this.setState({ tab: i }),
+      style: 'height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; font: 600 14px Inter, sans-serif; ' + (i === st.tab ? 'color: var(--text); box-shadow: inset 0 -2px 0 #6A4DFF' : 'color: var(--muted)')
+    }));
+    const recs = [
+      ['Arena Futsal Gubeng', 'Futsal', 'Rp120rb', '19:00 kosong', '4,8', 'Gubeng', '#1F7A5A'],
+      ['Padel Club Darmo', 'Padel', 'Rp300rb', '20:00 kosong', '4,9', 'Darmo', '#7A4E1F'],
+      ['Kenjeran Badminton Hall', 'Badminton', 'Rp60rb', '18:00 kosong', '4,7', 'Kenjeran', '#2F5DA8'],
+      ['Mini Soccer Wiyung Arena', 'Mini Soccer', 'Rp450rb', '21:00 kosong', '4,6', 'Wiyung', '#2D6A8F']
+    ];
+    const order = [recs, [recs[0], recs[2], recs[1], recs[3]], [recs[3], recs[1], recs[0], recs[2]]][st.tab];
+    return Object.assign(themeVals, {
+      banner, dots, cats, flash, tabs,
+      hh: pad(Math.floor(L / 3600)), mm: pad(Math.floor(L % 3600 / 60)), ss: pad(L % 60),
+      recs: order.map(([name, sport, price, slot, rating, area, c]) => ({ name, sport, price, slot, rating, area, thumb: thumb(c, 100).replace('border-radius: 10px', 'border-radius: 0') }))
+    });
+  }
+}
+</script>
+</body>
+</html>

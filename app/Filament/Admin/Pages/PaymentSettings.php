@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Filament\Admin\Pages;
+
+use App\Models\Setting;
+use App\Support\PaymentMethods;
+use App\Support\PlatformPayment;
+use BackedEnum;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Notifications\Notification;
+use Filament\Pages\Page;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+
+/** Metode bayar aktif + rekening & QRIS statis platform yang ditampilkan di halaman bayar pemain. */
+class PaymentSettings extends Page
+{
+    protected string $view = 'filament.admin.pages.payment-settings';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCreditCard;
+
+    protected static ?string $navigationLabel = 'Pengaturan pembayaran';
+
+    protected static ?string $title = 'Pengaturan pembayaran';
+
+    protected static ?int $navigationSort = 90;
+
+    /** @var array<string, mixed>|null */
+    public ?array $data = [];
+
+    public function mount(): void
+    {
+        $this->form->fill([
+            'bank_name' => Setting::get('payment.bank_name'),
+            'account_number' => Setting::get('payment.account_number'),
+            'account_name' => Setting::get('payment.account_name'),
+            'qris_path' => Setting::get('payment.qris_path'),
+            'note' => Setting::get('payment.note'),
+            'gateway_enabled' => Setting::get('payment.gateway_enabled', '1') === '1',
+            'manual_enabled' => Setting::get('payment.manual_enabled', '1') === '1',
+        ]);
+    }
+
+    public function form(Schema $schema): Schema
+    {
+        return $schema
+            ->statePath('data')
+            ->components([
+                Section::make('Metode pembayaran')
+                    ->description('Pilihan yang muncul di checkout pemain. Kalau keduanya aktif, QRIS otomatis jadi pilihan yang disarankan.')
+                    ->columns(2)
+                    ->schema([
+                        Toggle::make('gateway_enabled')->label('QRIS otomatis')
+                            ->helperText(fn () => ($gateway = PaymentMethods::gateway())
+                                ? 'Lewat '.$gateway->label().'. Lunas otomatis dari webhook, tanpa approve admin.'
+                                : 'Belum bisa dinyalakan: isi PAYMENT_GATEWAY & kunci API di .env server (lihat docs/deploy.md).')
+                            ->disabled(fn () => ! PaymentMethods::gatewayConfigured()),
+                        Toggle::make('manual_enabled')->label('Transfer manual')
+                            ->helperText('Transfer bank / QRIS statis + upload bukti, dicek admin. Tetap dipakai sebagai cadangan kalau QRIS otomatis mati.'),
+                    ]),
+                Section::make('Rekening platform')
+                    ->description('Pemain mentransfer ke rekening ini, lalu admin mencocokkan nominal unik di mutasi.')
+                    ->columns(3)
+                    ->schema([
+                        TextInput::make('bank_name')->label('Bank')->placeholder('BCA'),
+                        TextInput::make('account_number')->label('No. rekening'),
+                        TextInput::make('account_name')->label('Atas nama'),
+                    ]),
+                Section::make('QRIS statis')
+                    ->description('Unggah gambar QRIS merchant. Pemain bisa scan dan mengetik nominal sendiri.')
+                    ->schema([
+                        FileUpload::make('qris_path')->hiddenLabel()->image()->disk('public')->directory('platform')
+                            ->maxSize(2048),
+                    ]),
+                Section::make('Catatan untuk pemain')
+                    ->schema([
+                        Textarea::make('note')->hiddenLabel()->rows(2)
+                            ->placeholder('Contoh: Verifikasi jam 08.00–23.00. Di luar jam itu dicek pagi berikutnya.'),
+                    ]),
+            ]);
+    }
+
+    public function save(): void
+    {
+        $state = $this->form->getState();
+        // Toggle QRIS yang dinonaktifkan (gateway belum dikonfigurasi) tidak ikut terkirim: pakai nilai lama.
+        $state['gateway_enabled'] ??= Setting::get('payment.gateway_enabled', '1') === '1';
+        $gatewayOn = PaymentMethods::gatewayConfigured() && ($state['gateway_enabled'] ?? false);
+
+        if (! $gatewayOn && ! ($state['manual_enabled'] ?? false)) {
+            Notification::make()->title('Minimal satu metode pembayaran harus aktif')->danger()->send();
+
+            return;
+        }
+
+        Setting::putMany([
+            'payment.gateway_enabled' => ($state['gateway_enabled'] ?? false) ? '1' : '0',
+            'payment.manual_enabled' => ($state['manual_enabled'] ?? false) ? '1' : '0',
+        ]);
+
+        Setting::putMany(collect(PlatformPayment::KEYS)
+            ->mapWithKeys(fn (string $key) => [$key => $state[str($key)->after('payment.')->toString()] ?? null])
+            ->all());
+
+        Notification::make()->title('Pengaturan pembayaran disimpan')->success()->send();
+    }
+}

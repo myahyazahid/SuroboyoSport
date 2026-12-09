@@ -1,7 +1,31 @@
 <?php
 
+use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\PaymentProofController;
+use App\Http\Controllers\PaymentWebhookController;
+use App\Http\Controllers\SettlementProofController;
+use App\Http\Controllers\VenueReferralController;
+use App\Livewire\Pages\Account;
+use App\Livewire\Pages\BookingIndex;
+use App\Livewire\Pages\BookingShow;
+use App\Livewire\Pages\Home;
+use App\Livewire\Pages\TicketShow;
+use App\Livewire\Pages\VenueDetail;
+use App\Livewire\Pages\VenueList;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::livewire('/', Home::class)->name('home');
+Route::livewire('/venue', VenueList::class)->name('venues.index');
+Route::livewire('/venue/{venue:slug}', VenueDetail::class)->name('venues.show');
+Route::get('/v/{venue:slug}', VenueReferralController::class)->name('venues.referral');
+Route::livewire('/booking', BookingIndex::class)->name('bookings.index');
+Route::livewire('/booking/{booking:code}', BookingShow::class)->name('bookings.show');
+Route::livewire('/tiket/{booking:ticket_token}', TicketShow::class)->name('tickets.show');
+Route::livewire('/akun', Account::class)->name('account');
+Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->middleware('throttle:20,1')->name('auth.google');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->middleware('throttle:20,1')->name('auth.google.callback');
+Route::post('/keluar', [GoogleAuthController::class, 'logout'])->name('logout');
+Route::post('/webhooks/payment/{gateway}', PaymentWebhookController::class)
+    ->middleware('throttle:120,1')->name('webhooks.payment');
+Route::get('/bukti-bayar/{payment}', PaymentProofController::class)->middleware('auth')->name('payments.proof');
+Route::get('/bukti-settlement/{settlement}', SettlementProofController::class)->middleware('auth')->name('settlements.proof');

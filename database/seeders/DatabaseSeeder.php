@@ -11,15 +11,20 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Akun contoh untuk development lokal. Jangan dipakai di server produksi.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        User::factory()->admin()->create([
+            'name' => 'Admin Suroboyo Sport',
+            'email' => 'admin@suroboyosport.test',
         ]);
+
+        User::factory()->partner()->create([
+            'name' => 'Staf Venue Contoh',
+            'email' => 'mitra@suroboyosport.test',
+        ]);
+
+        $this->call(DemoVenueSeeder::class);
     }
 }
