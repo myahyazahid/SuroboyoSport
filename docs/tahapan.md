@@ -61,13 +61,13 @@ Pilot dengan venue bisa dimulai setelah Tahap 7, tanpa menunggu QRIS otomatis.
 
 ## Tahap 3 — Grid slot & booking
 
-- [ ] Tabel `bookings` + `booking_slots` dengan unique key (`court_id`, `date`, `start_time`)
-- [ ] Grid slot per tanggal (14 hari ke depan), refresh otomatis ±10 detik
-- [ ] Pilih 1–4 jam berurutan, isi nama + nomor WA (tanpa akun)
-- [ ] Hold slot saat checkout; scheduler melepas hold yang kedaluwarsa
-- [ ] Catat sumber booking: `venue_link` / `platform` / `offline`
-- [ ] Hitung otomatis: harga, diskon, biaya layanan Rp3.000, komisi 5% atau 0%
-- [ ] Uji double booking: 2 browser booking slot sama di saat bersamaan, hanya 1 yang berhasil
+- [x] Tabel `bookings` + `booking_slots` dengan unique key (`court_id`, `date`, `start_time`)
+- [x] Grid slot per tanggal (14 hari ke depan), refresh otomatis ±10 detik
+- [x] Pilih 1–4 jam berurutan, isi nama + nomor WA (tanpa akun)
+- [x] Hold slot saat checkout; scheduler melepas hold yang kedaluwarsa
+- [x] Catat sumber booking: `venue_link` / `platform` / `offline`
+- [x] Hitung otomatis: harga, diskon, biaya layanan Rp3.000, komisi 5% atau 0%
+- [x] Uji double booking: 2 browser booking slot sama di saat bersamaan, hanya 1 yang berhasil
 
 **Selesai kalau:** booking bisa dibuat sampai status "menunggu pembayaran" dan tidak pernah bentrok.
 

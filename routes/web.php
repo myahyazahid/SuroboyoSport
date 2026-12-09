@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\VenueReferralController;
+use App\Livewire\Pages\BookingIndex;
+use App\Livewire\Pages\BookingShow;
 use App\Livewire\Pages\Home;
 use App\Livewire\Pages\VenueDetail;
 use App\Livewire\Pages\VenueList;
@@ -10,3 +12,5 @@ Route::livewire('/', Home::class)->name('home');
 Route::livewire('/venue', VenueList::class)->name('venues.index');
 Route::livewire('/venue/{venue:slug}', VenueDetail::class)->name('venues.show');
 Route::get('/v/{venue:slug}', VenueReferralController::class)->name('venues.referral');
+Route::livewire('/booking', BookingIndex::class)->name('bookings.index');
+Route::livewire('/booking/{booking:code}', BookingShow::class)->name('bookings.show');

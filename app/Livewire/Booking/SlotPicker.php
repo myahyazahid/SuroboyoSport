@@ -1,0 +1,243 @@
+<?php
+
+namespace App\Livewire\Booking;
+
+use App\Enums\BookingSource;
+use App\Exceptions\SlotUnavailableException;
+use App\Http\Controllers\VenueReferralController;
+use App\Models\Court;
+use App\Models\Venue;
+use App\Services\BookingService;
+use App\Support\Phone;
+use Carbon\CarbonImmutable;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
+use Livewire\Component;
+
+/**
+ * Grid slot per lapangan & tanggal, pilih 1–4 jam berurutan, lalu isi nama + WA.
+ * Grid di-refresh tiap 10 detik (wire:poll) supaya slot yang diambil orang lain cepat terlihat.
+ */
+class SlotPicker extends Component
+{
+    #[Locked]
+    public int $venueId;
+
+    #[Locked]
+    public string $source;
+
+    public ?int $courtId = null;
+
+    public string $date = '';
+
+    /** @var list<int> */
+    public array $picked = [];
+
+    public bool $checkout = false;
+
+    public string $name = '';
+
+    public string $phone = '';
+
+    public ?string $notice = null;
+
+    public function mount(Venue $venue): void
+    {
+        $this->venueId = $venue->id;
+        $this->source = request()->cookie(VenueReferralController::COOKIE_PREFIX.$venue->id)
+            ? BookingSource::VenueLink->value
+            : BookingSource::Platform->value;
+        $this->courtId = $this->courts->first()?->id;
+        $this->date = today()->toDateString();
+        $this->name = (string) session('customer.name', '');
+        $this->phone = (string) session('customer.phone_display', '');
+    }
+
+    /** @return Collection<int, Court> */
+    #[Computed]
+    public function courts(): Collection
+    {
+        return Court::where('venue_id', $this->venueId)->where('is_active', true)
+            ->with(['operatingHours', 'priceRules'])
+            ->orderBy('sort')->orderBy('id')->get();
+    }
+
+    #[Computed]
+    public function court(): ?Court
+    {
+        return $this->courts->firstWhere('id', $this->courtId);
+    }
+
+    public function day(): CarbonImmutable
+    {
+        $day = CarbonImmutable::parse($this->date ?: today());
+        $last = today()->addDays((int) config('booking.days_ahead') - 1);
+
+        return $day->lt(today()) || $day->gt($last) ? CarbonImmutable::today() : $day;
+    }
+
+    /** @return list<CarbonImmutable> */
+    public function days(): array
+    {
+        return collect(range(0, (int) config('booking.days_ahead') - 1))
+            ->map(fn (int $i) => CarbonImmutable::today()->addDays($i))->all();
+    }
+
+    /**
+     * Status setiap jam: free, taken, past.
+     *
+     * @return list<array{hour: int, state: string, price: int}>
+     */
+    #[Computed]
+    public function grid(): array
+    {
+        $court = $this->court;
+        if (! $court) {
+            return [];
+        }
+
+        $service = app(BookingService::class);
+        $service->releaseExpiredHolds();
+        $day = $this->day();
+        $taken = $service->takenHours($court, $day)->all();
+
+        return collect($court->slotHoursOn($day))->map(fn (int $h) => [
+            'hour' => $h,
+            'state' => in_array($h, $taken, true) ? 'taken' : ($service->isPast($day, $h) ? 'past' : 'free'),
+            'price' => $court->priceAt($day, $h),
+        ])->all();
+    }
+
+    public function selectCourt(int $id): void
+    {
+        if ($this->courts->contains('id', $id)) {
+            $this->courtId = $id;
+            $this->resetSelection();
+        }
+    }
+
+    public function selectDate(string $date): void
+    {
+        $this->date = CarbonImmutable::parse($date)->toDateString();
+        $this->date = $this->day()->toDateString();
+        $this->resetSelection();
+    }
+
+    /** Klik jam: tambah ke ujung rentang, kurangi dari ujung, atau mulai pilihan baru. */
+    public function pickHour(int $hour): void
+    {
+        $slot = collect($this->grid)->firstWhere('hour', $hour);
+        if (! $slot || $slot['state'] !== 'free') {
+            return;
+        }
+
+        $this->notice = null;
+        $picked = $this->picked;
+        $max = (int) config('booking.max_hours');
+
+        if (in_array($hour, $picked, true)) {
+            $picked = ($hour === min($picked) || $hour === max($picked))
+                ? array_values(array_diff($picked, [$hour]))
+                : [$hour];
+        } elseif ($picked && ($hour === min($picked) - 1 || $hour === max($picked) + 1)) {
+            if (count($picked) >= $max) {
+                $this->notice = "Maksimal $max jam per booking.";
+
+                return;
+            }
+            $picked[] = $hour;
+        } else {
+            $picked = [$hour];
+        }
+
+        sort($picked);
+        $this->picked = $picked;
+    }
+
+    /** Dipanggil wire:poll: buang pilihan yang barusan diambil orang lain. */
+    public function refreshSlots(): void
+    {
+        unset($this->grid);
+        $free = collect($this->grid)->where('state', 'free')->pluck('hour')->all();
+
+        if ($this->picked && array_diff($this->picked, $free)) {
+            $this->resetSelection();
+            $this->notice = 'Sebagian jam yang kamu pilih baru saja diambil orang lain. Pilih ulang ya.';
+        }
+    }
+
+    /** @return array{slots: array<int, int>, court_price: int, discount: int, service_fee: int, total: int, commission: int}|null */
+    #[Computed]
+    public function quote(): ?array
+    {
+        if (! $this->picked || ! $this->court) {
+            return null;
+        }
+
+        return app(BookingService::class)->quote($this->court, $this->day(), $this->picked, BookingSource::from($this->source));
+    }
+
+    public function openCheckout(): void
+    {
+        if ($this->picked) {
+            $this->checkout = true;
+        }
+    }
+
+    public function closeCheckout(): void
+    {
+        $this->checkout = false;
+        $this->resetErrorBag();
+    }
+
+    public function book(BookingService $service)
+    {
+        $this->validate([
+            'name' => ['required', 'string', 'min:2', 'max:60'],
+            'phone' => ['required', function (string $attr, $value, $fail): void {
+                if (! Phone::normalize($value)) {
+                    $fail('Nomor WhatsApp belum benar. Contoh: 0812 3456 7890.');
+                }
+            }],
+        ], [
+            'name.required' => 'Nama pemesan wajib diisi.',
+            'name.min' => 'Nama minimal 2 huruf.',
+            'phone.required' => 'Nomor WhatsApp wajib diisi.',
+        ]);
+
+        $phone = Phone::normalize($this->phone);
+
+        try {
+            $booking = $service->create($this->court, $this->day(), $this->picked, trim($this->name), $phone, BookingSource::from($this->source));
+        } catch (SlotUnavailableException $e) {
+            $this->checkout = false;
+            $this->resetSelection();
+            unset($this->grid);
+            $this->notice = $e->getMessage();
+
+            return null;
+        }
+
+        session([
+            'customer.name' => trim($this->name),
+            'customer.phone_display' => Phone::display($phone),
+        ]);
+        session()->push('bookings', $booking->code);
+
+        return $this->redirectRoute('bookings.show', $booking, navigate: true);
+    }
+
+    private function resetSelection(): void
+    {
+        $this->picked = [];
+        $this->checkout = false;
+        unset($this->quote);
+    }
+
+    public function render(): View
+    {
+        return view('livewire.booking.slot-picker');
+    }
+}

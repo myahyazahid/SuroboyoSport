@@ -35,6 +35,8 @@
     --color-promo: var(--promo);
     --color-ok: var(--ok);
     --color-ok-bg: var(--okBg);
+    --color-danger: var(--danger);
+    --color-danger-bg: var(--dangerBg);
 
     --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
     --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;

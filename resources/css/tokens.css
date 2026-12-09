@@ -9,6 +9,7 @@
   --promoBg:#FFF1DD; --promoLine:#F2C48A; --promoText:#8A4B00; --promo:#B35F00;
   --ok:#137A43; --okBg:#DDF5E6; --waBg:#E9F8EE; --waLine:#A8DDBC;
   --manual:#B9B0DB; --manualText:#1E1840; --star:#A86F00;
+  --danger:#C2324B; --dangerBg:#FDE8EC;
 }
 .th-dark,
 .dark {
@@ -19,6 +20,7 @@
   --promoBg:#2A1F0E; --promoLine:#5A4220; --promoText:#FFD9A0; --promo:#FFB347;
   --ok:#8DF0B4; --okBg:#10301F; --waBg:#0F2A1E; --waLine:#1D4D36;
   --manual:#4A4170; --manualText:#E4E0FF; --star:#FFD27A;
+  --danger:#FF8FA3; --dangerBg:#3A1420;
 }
 
 :root { color-scheme: light; }
