@@ -5,7 +5,6 @@
             <p class="eyebrow">Saya</p>
             <h1 class="mt-1 font-display text-2xl font-semibold">Akun saya</h1>
         </div>
-        <x-theme-toggle />
     </header>
 
     <section class="flex flex-col gap-3 px-5 pb-6 pt-5">

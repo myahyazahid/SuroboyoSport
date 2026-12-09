@@ -9,12 +9,8 @@
         'border-brand bg-brand/10 shadow-[0_0_0_1px_var(--brand)]' => $active,
         'border-line bg-surface hover:border-line2 hover:bg-surface2/60' => ! $active,
     ]) }}>
-    <span @class([
-        'flex size-12 items-center justify-center rounded-md transition-colors',
-        'bg-brand text-on-brand' => $active,
-        'bg-surface2 text-label group-hover:text-brand' => ! $active,
-    ])>
-        <x-sport-icon :sport="$sport" :size="28" />
+    <span class="flex size-12 items-center justify-center transition-transform group-hover:-translate-y-0.5">
+        <x-sport-icon :sport="$sport" :size="44" />
     </span>
     <span @class([
         'w-full truncate text-[12px] font-medium leading-tight',

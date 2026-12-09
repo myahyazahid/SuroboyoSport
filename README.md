@@ -36,10 +36,11 @@ composer run dev
 | http://localhost:8000/mitra | Dashboard mitra venue |
 | http://localhost:8000/admin | Panel admin |
 
-Akun contoh dari seeder (hanya untuk lokal, password `password`):
+Akun dari `php artisan db:seed` (password `password`, login bisa pakai username atau email; seeder aman dijalankan berulang):
 
-- `admin@suroboyosport.test`: admin, bisa masuk `/admin` dan `/mitra`
-- `mitra@suroboyosport.test`: staf venue, hanya bisa masuk `/mitra`
+- `superadmin`: admin, bisa masuk `/admin` dan `/mitra`
+- `vendor`: admin venue, hanya bisa masuk `/mitra`
+- `admin@suroboyosport.test` / `mitra@suroboyosport.test`: akun contoh dengan peran yang sama
 
 Jalankan tes dengan `php artisan test`.
 

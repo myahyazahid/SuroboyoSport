@@ -5,7 +5,6 @@
             <p class="eyebrow">Booking</p>
             <h1 class="mt-1 font-display text-2xl font-semibold">Booking saya</h1>
         </div>
-        <x-theme-toggle />
     </header>
 
     <section class="flex flex-col gap-2.5 px-5 pb-6 pt-5">

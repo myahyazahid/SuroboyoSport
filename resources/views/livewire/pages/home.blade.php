@@ -1,41 +1,73 @@
 <div>
-    <header class="bg-brand px-4 pb-3.5 pt-4 text-on-brand">
+    @php
+        $player = auth()->user();
+        $firstName = $player?->isPlayer() && filled($player->name) ? \Illuminate\Support\Str::of($player->name)->before(' ')->limit(14, '') : null;
+        $cell = 'group relative flex min-w-0 flex-col items-center gap-1.5 rounded-md px-0.5 py-1 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
+        $label = 'w-full text-[11.5px] font-medium leading-tight text-ink';
+    @endphp
+
+    <header class="bg-brand px-4 pb-14 pt-4 text-white">
         <div class="flex items-center gap-2">
             <form action="{{ route('venues.index') }}" method="get" role="search" class="flex h-[42px] min-w-0 flex-1 items-center gap-2 rounded-md bg-white px-3">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A4DFF" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-                <input type="search" name="q" aria-label="Cari lapangan" placeholder="Cari nama venue atau kecamatan…"
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                <input type="search" name="q" aria-label="Cari lapangan" placeholder="Cari venue atau kecamatan…"
                        class="min-w-0 flex-1 border-0 bg-transparent text-sm font-medium text-[#140E2E] outline-none placeholder:text-[#140E2E]/55">
             </form>
 
-            <button type="button" onclick="window.ssToggleTheme()" aria-label="Ganti tema terang/gelap" title="Ganti tema"
-                    class="flex size-[42px] items-center justify-center rounded-md bg-white/15 text-white transition hover:bg-white/25">
-                <svg class="dark:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-                <svg class="hidden dark:block" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-            </button>
+            <a href="{{ route('notifications.index') }}" wire:navigate
+               aria-label="Notifikasi{{ $unreadNotifications ? ', '.$unreadNotifications.' belum dibaca' : '' }}"
+               class="relative flex size-[42px] shrink-0 items-center justify-center rounded-md bg-white/15 text-white transition hover:bg-white/25">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+                @if ($unreadNotifications)
+                    <span class="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-badge-promo px-1 font-mono text-[10px] font-bold leading-none text-[#1A1206] ring-2 ring-brand">{{ $unreadNotifications > 9 ? '9+' : $unreadNotifications }}</span>
+                @endif
+            </a>
         </div>
 
-        <p class="mt-2.5 flex items-center gap-1.5 text-[13px]">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            Main di <b>Surabaya</b>
-        </p>
+        <div class="mt-3 flex items-center justify-between gap-3 text-[13px]">
+            <p class="flex items-center gap-1.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                Main di <b>Surabaya</b>
+            </p>
+            @if ($firstName)
+                <p class="truncate opacity-85">Halo, {{ $firstName }}</p>
+            @endif
+        </div>
     </header>
 
-    <section class="px-4 pt-3">
-        <div class="relative overflow-hidden rounded-lg bg-[linear-gradient(135deg,#6A4DFF,#3B2A9E)] p-[18px] text-white">
-            <div class="relative z-10 max-w-[220px]">
-                <p class="font-mono text-[11px] uppercase tracking-[0.08em] opacity-85">// Promo jam sepi</p>
-                <p class="mt-1.5 font-display text-[22px] font-bold leading-[1.12] tracking-[-0.01em]">Main siang, bayar lebih hemat</p>
+    <nav aria-label="Menu beranda" class="relative mx-3 -mt-10 grid grid-cols-4 gap-y-3 rounded-lg bg-surface px-1.5 pb-2.5 pt-3.5 shadow-[0_6px_20px_rgba(91,33,182,.12)]">
+        @foreach ($sports as $sport)
+            <a href="{{ route('venues.index', ['olahraga' => $sport->value]) }}" wire:navigate wire:key="sport-{{ $sport->value }}" class="{{ $cell }}">
+                <span class="flex size-11 items-center justify-center transition-transform group-hover:-translate-y-0.5"><x-sport-icon :sport="$sport" :size="40" /></span>
+                <span class="{{ $label }}">{{ $sport->label() }}</span>
+            </a>
+        @endforeach
+
+        <a href="{{ route('promos.index') }}" wire:navigate class="{{ $cell }}">
+            <span class="relative flex size-11 items-center justify-center transition-transform group-hover:-translate-y-0.5">
+                <x-menu-icon name="promo" />
                 @if ($promos->isNotEmpty())
-                    <a href="#promo" class="mt-2.5 inline-flex h-8 items-center rounded-full bg-white px-3 text-xs font-bold text-[#140E2E]">Lihat promo hari ini</a>
-                @else
-                    <a href="{{ route('venues.index') }}" wire:navigate class="mt-2.5 inline-flex h-8 items-center rounded-full bg-white px-3 text-xs font-bold text-[#140E2E]">Cari slot kosong</a>
+                    <span class="absolute -right-2.5 -top-1 rounded-[4px] bg-badge-promo px-1 py-[3px] font-mono text-[8px] font-bold leading-none text-[#1A1206]">{{ $promos->count() }}</span>
                 @endif
-            </div>
-            <div aria-hidden="true" class="absolute -right-[18px] top-[18px] h-[110px] w-[150px] rotate-[-8deg] rounded-[8px] border-[3px] border-white/45"></div>
-            <div aria-hidden="true" class="absolute right-[48px] top-[34px] h-20 rotate-[-8deg] border-l-[3px] border-white/45"></div>
-            <div aria-hidden="true" class="absolute right-[26px] top-[52px] size-11 rounded-full border-[3px] border-white/45"></div>
-        </div>
-    </section>
+            </span>
+            <span class="{{ $label }}">Promo jam sepi</span>
+        </a>
+        <a href="{{ route('venues.index') }}" wire:navigate class="{{ $cell }}">
+            <span class="flex size-11 items-center justify-center transition-transform group-hover:-translate-y-0.5"><x-menu-icon name="venue" /></span>
+            <span class="{{ $label }}">Semua venue</span>
+        </a>
+        <a href="{{ route('bookings.index') }}" wire:navigate class="{{ $cell }}">
+            <span class="flex size-11 items-center justify-center transition-transform group-hover:-translate-y-0.5"><x-menu-icon name="ulang" /></span>
+            <span class="{{ $label }}">Main lagi</span>
+        </a>
+        <span aria-disabled="true" title="Segera hadir" class="{{ $cell }}">
+            <span class="relative flex size-11 items-center justify-center opacity-70">
+                <x-menu-icon name="turnamen" />
+                <span class="absolute -right-3 -top-1 rounded-[4px] bg-surface2 px-1 py-[3px] font-mono text-[8px] font-bold leading-none text-soft">SOON</span>
+            </span>
+            <span class="{{ $label }} text-muted">Turnamen</span>
+        </span>
+    </nav>
 
     @if ($promos->isNotEmpty())
         <section class="px-4 pt-6" id="promo">
@@ -61,15 +93,6 @@
             </div>
         </section>
     @endif
-
-    <section class="px-4 pt-6">
-        <p class="eyebrow">// Pilih olahraga</p>
-        <div class="mt-3 grid grid-cols-4 gap-2">
-            @foreach ($sports as $sport)
-                <x-sport-card :sport="$sport" :href="route('venues.index', ['olahraga' => $sport->value])" wire:navigate wire:key="sport-{{ $sport->value }}" />
-            @endforeach
-        </div>
-    </section>
 
     <section class="px-4 pt-6">
         <div class="flex items-end justify-between">

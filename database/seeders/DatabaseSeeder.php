@@ -2,7 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Models\User;
+use App\Models\Venue;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -11,20 +13,31 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Akun contoh untuk development lokal. Jangan dipakai di server produksi.
+     * `php artisan db:seed` (pakai --force di produksi). Tanpa cek APP_ENV, jalan sama di local, staging, produksi.
+     * Semua isinya idempoten: aman dijalankan berulang, data yang sudah ada tidak diduplikasi dan password
+     * yang sudah diganti tidak ditimpa.
      */
     public function run(): void
     {
-        User::factory()->admin()->create([
-            'name' => 'Admin Suroboyo Sport',
-            'email' => 'admin@suroboyosport.test',
-        ]);
-
-        User::factory()->partner()->create([
-            'name' => 'Staf Venue Contoh',
-            'email' => 'mitra@suroboyosport.test',
-        ]);
-
+        // Venue dulu, supaya akun vendor & staf contoh bisa langsung dihubungkan ke venue pertama.
         $this->call(DemoVenueSeeder::class);
+        $this->call(AccountSeeder::class);
+
+        $this->demoAccount('admin@suroboyosport.test', 'Admin Suroboyo Sport', UserRole::Admin);
+        $this->demoAccount('mitra@suroboyosport.test', 'Staf Venue Contoh', UserRole::Partner, Venue::orderBy('id')->value('id'));
+    }
+
+    private function demoAccount(string $email, string $name, UserRole $role, ?int $venueId = null): void
+    {
+        $user = User::firstOrCreate(['email' => $email], [
+            'name' => $name,
+            'password' => 'password',
+            'role' => $role,
+            'email_verified_at' => now(),
+        ]);
+
+        if ($venueId && $user->venue_id === null) {
+            $user->update(['venue_id' => $venueId]);
+        }
     }
 }

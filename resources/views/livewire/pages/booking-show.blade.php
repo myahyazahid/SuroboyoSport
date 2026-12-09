@@ -16,7 +16,6 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
         </a>
         <h1 class="flex-1 font-display text-lg font-semibold">Booking {{ $b->code }}</h1>
-        <x-theme-toggle />
     </header>
 
     <section class="px-5 pt-5">

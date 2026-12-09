@@ -1,10 +1,10 @@
 /* Design token Suroboyo Sport. Sumber: docs/token.md. Jangan hardcode hex di komponen. */
 :root, .th-light {
-  --brand:#6A4DFF; --brand-hover:#5A3DF0; --brand-border:#9C87FF; --on-brand:#FFFFFF;
-  --lavender:#DCD5FF; --on-lavender:#140E2E; --badge-promo:#FFB347; --on-badge-promo:#1A1206;
-  --bg:#F7F5FF; --surface:#FFFFFF; --bar:#FFFFFF; --surface2:#ECE8FF;
+  --brand:#7C3AED; --brand-hover:#6D28D9; --brand-border:#A78BFA; --on-brand:#FFFFFF;
+  --lavender:#DDD6FE; --on-lavender:#140E2E; --badge-promo:#FFB347; --on-badge-promo:#1A1206;
+  --bg:#F7F5FF; --surface:#FFFFFF; --bar:#FFFFFF; --surface2:#EDE9FE;
   --line:#E4DFF5; --line2:#D3CCEB;
-  --text:#140E2E; --muted:#5E5682; --muted2:#8A82AD; --soft:#4A3AA8; --label:#5B45E0; --off:#EEEBF6;
+  --text:#140E2E; --muted:#5E5682; --muted2:#8A82AD; --soft:#5B21B6; --label:#6D28D9; --off:#EEEBF6;
   --freeBg:#E6F7FC; --freeLine:#6CC3DB; --freeText:#0B5C73; --cyan:#08708C;
   --promoBg:#FFF1DD; --promoLine:#F2C48A; --promoText:#8A4B00; --promo:#B35F00;
   --ok:#137A43; --okBg:#DDF5E6; --waBg:#E9F8EE; --waLine:#A8DDBC;
@@ -15,7 +15,7 @@
 .dark {
   --bg:#0E0A1F; --surface:#19132F; --bar:#140F2A; --surface2:#231B42;
   --line:#2C2450; --line2:#3A3166;
-  --text:#F5F3FF; --muted:#A79FC9; --muted2:#8F87B5; --soft:#DCD5FF; --label:#B7ADFF; --off:#1C1736;
+  --text:#F5F3FF; --muted:#A79FC9; --muted2:#8F87B5; --soft:#DDD6FE; --label:#C4B5FD; --off:#1C1736;
   --freeBg:#12202A; --freeLine:#2E6275; --freeText:#BFEFFF; --cyan:#7FE0FF;
   --promoBg:#2A1F0E; --promoLine:#5A4220; --promoText:#FFD9A0; --promo:#FFB347;
   --ok:#8DF0B4; --okBg:#10301F; --waBg:#0F2A1E; --waLine:#1D4D36;

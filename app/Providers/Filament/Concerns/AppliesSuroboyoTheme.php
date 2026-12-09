@@ -2,8 +2,8 @@
 
 namespace App\Providers\Filament\Concerns;
 
+use App\Filament\Support\Auth\Login;
 use App\Filament\Support\InitialsAvatarProvider;
-use Filament\Auth\Pages\Login;
 use Filament\Enums\ThemeMode;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Panel;
@@ -21,7 +21,7 @@ trait AppliesSuroboyoTheme
     {
         return $panel
             ->colors([
-                'primary' => Color::hex('#6A4DFF'),
+                'primary' => Color::hex('#7C3AED'),
                 'gray' => self::violetGray(),
                 'warning' => Color::hex('#FFB347'),
                 'success' => Color::hex('#137A43'),

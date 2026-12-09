@@ -16,7 +16,6 @@
             <a href="{{ route('venues.index') }}" wire:navigate aria-label="Kembali" class="flex size-11 items-center justify-center rounded-md bg-[#0E0A1F]/70 text-white">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
             </a>
-            <x-theme-toggle />
         </div>
     </div>
 
