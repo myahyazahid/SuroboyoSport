@@ -10,6 +10,7 @@
 @theme inline {
     --color-brand: var(--brand);
     --color-brand-hover: var(--brand-hover);
+    --color-brand-border: var(--brand-border);
     --color-on-brand: var(--on-brand);
     --color-lavender: var(--lavender);
     --color-badge-promo: var(--badge-promo);
