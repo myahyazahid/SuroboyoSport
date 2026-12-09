@@ -90,13 +90,13 @@ class SettlementResource extends Resource
             ->modifyQueryUsing(fn ($query) => $query->with('venue'))
             ->defaultSort('period_start', 'desc')
             ->columns([
-                TextColumn::make('period_start')->label('Periode main')->sortable()
+                TextColumn::make('period_start')->label('Periode main')->sortable()->wrap()
                     ->formatStateUsing(fn (Settlement $record) => $record->periodLabel()),
                 TextColumn::make('venue.name')->label('Venue')->searchable()
+                    ->wrap()
                     ->description(fn (Settlement $record) => trim(($record->venue->bank_name ?? '').' '.($record->venue->bank_account_number ?? '')) ?: 'Rekening belum diisi'),
-                TextColumn::make('bookings_count')->label('Booking'),
-                TextColumn::make('gross')->label('Sewa')->formatStateUsing(fn ($state) => Money::rupiah($state)),
-                TextColumn::make('commission')->label('Komisi')->formatStateUsing(fn ($state) => Money::rupiah($state)),
+                TextColumn::make('gross')->label('Sewa')->formatStateUsing(fn ($state) => Money::rupiah($state))->wrap()
+                    ->description(fn (Settlement $record) => $record->bookings_count.' booking · komisi '.Money::rupiah($record->commission)),
                 TextColumn::make('net')->label('Transfer ke venue')->weight('bold')->formatStateUsing(fn ($state) => Money::rupiah($state)),
                 TextColumn::make('status')->label('Status')->badge()
                     ->formatStateUsing(fn (Settlement $record) => $record->statusLabel())
@@ -108,7 +108,7 @@ class SettlementResource extends Resource
                 SelectFilter::make('venue_id')->label('Venue')->relationship('venue', 'name')->searchable()->preload(),
             ])
             ->recordActions([
-                self::markTransferredAction()->button()->size('sm'),
+                self::markTransferredAction()->label('Tandai ditransfer')->button()->size('sm'),
                 ViewAction::make()->iconButton(),
             ])
             ->emptyStateHeading('Belum ada settlement')

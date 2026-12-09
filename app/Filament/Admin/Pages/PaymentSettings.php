@@ -23,7 +23,7 @@ class PaymentSettings extends Page
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCreditCard;
 
-    protected static ?string $navigationLabel = 'Pengaturan pembayaran';
+    protected static ?string $navigationLabel = 'Pembayaran';
 
     protected static ?string $title = 'Pengaturan pembayaran';
 

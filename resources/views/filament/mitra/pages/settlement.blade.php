@@ -38,23 +38,23 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>{{ VenueSettlement::label($current['start'], $current['end']) }}</td>
-                        <td class="ss-num">{{ $current['bookings'] }}</td>
-                        <td class="ss-num">{{ Money::rupiah($current['gross']) }}</td>
-                        <td class="ss-num">{{ $current['discount'] ? '-'.Money::rupiah($current['discount']) : '–' }}</td>
-                        <td class="ss-num">{{ $current['commission'] ? '-'.Money::rupiah($current['commission']) : '–' }}</td>
-                        <td class="ss-num"><b>{{ Money::rupiah($current['net']) }}</b></td>
-                        <td><span class="ss-chip">Berjalan</span></td>
+                        <td data-label="Periode main">{{ VenueSettlement::label($current['start'], $current['end']) }}</td>
+                        <td data-label="Booking" class="ss-num">{{ $current['bookings'] }}</td>
+                        <td data-label="Sewa" class="ss-num">{{ Money::rupiah($current['gross']) }}</td>
+                        <td data-label="Promo" class="ss-num">{{ $current['discount'] ? '-'.Money::rupiah($current['discount']) : '–' }}</td>
+                        <td data-label="Komisi" class="ss-num">{{ $current['commission'] ? '-'.Money::rupiah($current['commission']) : '–' }}</td>
+                        <td data-label="Untuk venue" class="ss-num"><b>{{ Money::rupiah($current['net']) }}</b></td>
+                        <td data-label="Status"><span class="ss-chip">Berjalan</span></td>
                     </tr>
                     @foreach ($settlements as $s)
                         <tr wire:key="settlement-{{ $s->id }}">
-                            <td>{{ $s->periodLabel() }}</td>
-                            <td class="ss-num">{{ $s->bookings_count }}</td>
-                            <td class="ss-num">{{ Money::rupiah($s->gross) }}</td>
-                            <td class="ss-num">{{ $s->discount ? '-'.Money::rupiah($s->discount) : '–' }}</td>
-                            <td class="ss-num">{{ $s->commission ? '-'.Money::rupiah($s->commission) : '–' }}</td>
-                            <td class="ss-num"><b>{{ Money::rupiah($s->net) }}</b></td>
-                            <td>
+                            <td data-label="Periode main">{{ $s->periodLabel() }}</td>
+                            <td data-label="Booking" class="ss-num">{{ $s->bookings_count }}</td>
+                            <td data-label="Sewa" class="ss-num">{{ Money::rupiah($s->gross) }}</td>
+                            <td data-label="Promo" class="ss-num">{{ $s->discount ? '-'.Money::rupiah($s->discount) : '–' }}</td>
+                            <td data-label="Komisi" class="ss-num">{{ $s->commission ? '-'.Money::rupiah($s->commission) : '–' }}</td>
+                            <td data-label="Untuk venue" class="ss-num"><b>{{ Money::rupiah($s->net) }}</b></td>
+                            <td data-label="Status">
                                 @if ($s->isTransferred())
                                     <span class="ss-chip ss-chip-ok">Ditransfer {{ $s->transferred_at->translatedFormat('d M') }}</span>
                                     @if ($s->proofUrl())

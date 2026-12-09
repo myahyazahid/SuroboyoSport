@@ -30,13 +30,13 @@ class BookingsTable
                 TextColumn::make('code')->label('Kode')->fontFamily('mono')->searchable()->copyable()
                     ->description(fn (Booking $record): ?string => $record->payment?->submitted_at?->diffForHumans()),
                 TextColumn::make('venue.name')->label('Venue')
-                    ->description(fn (Booking $record): string => $record->court->name)->searchable(),
+                    ->description(fn (Booking $record): string => $record->court->name)->searchable()->wrap(),
                 TextColumn::make('date')->label('Main')
                     ->formatStateUsing(fn (Booking $record): string => IndoDate::short($record->day()))
                     ->description(fn (Booking $record): string => $record->timeLabel())->sortable(),
                 TextColumn::make('customer_name')->label('Pemesan')
                     ->description(fn (Booking $record): string => Phone::display($record->customer_phone))
-                    ->searchable(['customer_name', 'customer_phone']),
+                    ->searchable(['customer_name', 'customer_phone'])->wrap(),
                 TextColumn::make('payment.amount')->label('Nominal transfer')
                     ->formatStateUsing(fn ($state): string => Money::rupiah($state))
                     ->description(fn (Booking $record): string => $record->payment?->isGateway() ? 'QRIS otomatis' : 'kode unik '.$record->payment?->unique_code)
