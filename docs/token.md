@@ -78,7 +78,7 @@ Google Fonts: `Space Grotesk` (500/600/700), `Inter` (400/500/600/700), `JetBrai
 | `body` | Inter | 14/1.5 | 400–500 | Teks umum |
 | `body-sm` | Inter | 13/1.45 | 400–600 | Kartu, list |
 | `caption` | Inter | 11–12/1.4 | 400–600 | Keterangan, label nav |
-| `eyebrow` | JetBrains Mono | 11, uppercase, `0.08–0.1em` | 500 | Label kecil di atas judul (`// BOOKING LAPANGAN`) |
+| `eyebrow` | JetBrains Mono | 11, uppercase, `0.08–0.1em` | 500 | Label kecil di atas judul (`BOOKING LAPANGAN`, tanpa awalan `//`) |
 | `mono` | JetBrains Mono | 12–20, `0.04–0.06em` | 500 | Kode booking, kode promo, jam slot, timer |
 
 Ukuran teks minimum 11px. Kontras teks minimal 4.5:1 di dua tema.

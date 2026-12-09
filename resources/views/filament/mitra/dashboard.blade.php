@@ -39,7 +39,7 @@
             <section class="ss-panel">
                 <div class="ss-panel-head">
                     <div>
-                        <p class="ss-eyebrow">// Hari ini</p>
+                        <p class="ss-eyebrow">Hari ini</p>
                         <h2 class="ss-panel-title">Jadwal main</h2>
                     </div>
                     <x-filament::button tag="a" color="gray" size="sm" :href="\App\Filament\Mitra\Pages\Schedule::getUrl()">Buka papan jadwal</x-filament::button>
@@ -73,7 +73,7 @@
             <section class="ss-panel">
                 <div class="ss-panel-head">
                     <div>
-                        <p class="ss-eyebrow">// 7 hari terakhir</p>
+                        <p class="ss-eyebrow">7 hari terakhir</p>
                         <h2 class="ss-panel-title">Okupansi</h2>
                     </div>
                 </div>

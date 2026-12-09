@@ -1,13 +1,13 @@
 @php use App\Services\PromoFeed; use App\Support\Money; @endphp
 <div>
     <header class="bg-brand px-5 pb-6 pt-5 text-white">
-        <p class="font-mono text-[11px] uppercase tracking-[0.08em] opacity-85">// Promo</p>
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] opacity-85">Promo</p>
         <h1 class="mt-1 font-display text-2xl font-semibold">Main lebih hemat</h1>
         <p class="mt-1 text-[13px] opacity-85">Diskon jam sepi dari venue dan kode promo dari kami.</p>
     </header>
 
     <section class="px-4 pt-5">
-        <p class="eyebrow">// Jam sepi hari ini</p>
+        <p class="eyebrow">Jam sepi hari ini</p>
         @if ($today->isNotEmpty())
             <div class="mt-3 flex flex-col gap-2.5">
                 @foreach ($today as $row)
@@ -37,7 +37,7 @@
 
     @if ($codes->isNotEmpty())
         <section class="px-4 pt-6">
-            <p class="eyebrow">// Kode promo</p>
+            <p class="eyebrow">Kode promo</p>
             <p class="mt-1 text-[13px] text-muted">Salin, lalu tempel di kolom kode promo saat checkout.</p>
             <div class="mt-3 flex flex-col gap-2.5">
                 @foreach ($codes as $code)
@@ -63,7 +63,7 @@
     @endif
 
     <section class="px-4 pb-6 pt-6">
-        <p class="eyebrow">// Semua promo jam sepi</p>
+        <p class="eyebrow">Semua promo jam sepi</p>
         @if ($running->isNotEmpty())
             <div class="mt-3 flex flex-col gap-2">
                 @foreach ($running as $p)

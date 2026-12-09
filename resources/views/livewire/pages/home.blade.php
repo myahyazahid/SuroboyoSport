@@ -71,7 +71,7 @@
 
     @if ($promos->isNotEmpty())
         <section class="px-4 pt-6" id="promo">
-            <p class="eyebrow">// Promo jam sepi hari ini</p>
+            <p class="eyebrow">Promo jam sepi hari ini</p>
             <h2 class="mt-1 font-display text-xl font-semibold tracking-[-0.02em]">Main lebih hemat</h2>
             <div class="-mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
                 @foreach ($promos as $row)
@@ -97,7 +97,7 @@
     <section class="px-4 pt-6">
         <div class="flex items-end justify-between">
             <div>
-                <p class="eyebrow">// Slot kosong hari ini</p>
+                <p class="eyebrow">Slot kosong hari ini</p>
                 <h1 class="mt-1 font-display text-xl font-semibold tracking-[-0.02em]">Venue di sekitarmu</h1>
             </div>
             @if ($venues->isNotEmpty())
