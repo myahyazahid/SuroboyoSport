@@ -64,12 +64,11 @@ class BookingResource extends Resource
             ->columns([
                 TextColumn::make('date')->label('Jadwal')->sortable()
                     ->formatStateUsing(fn (Booking $record) => $record->day()->translatedFormat('D, d M'))
-                    ->description(fn (Booking $record) => $record->timeLabel()),
-                TextColumn::make('court.name')->label('Lapangan'),
-                TextColumn::make('customer_name')->label('Pemesan')->searchable(['customer_name', 'code', 'customer_phone'])
+                    ->description(fn (Booking $record) => $record->timeLabel().' · '.$record->court->name),
+                TextColumn::make('customer_name')->label('Pemesan')->searchable(['customer_name', 'code', 'customer_phone'])->wrap()
                     ->description(fn (Booking $record) => $record->customer_phone ? Phone::display($record->customer_phone) : null),
                 TextColumn::make('code')->label('Kode')->fontFamily('mono')->copyable(),
-                TextColumn::make('source')->label('Sumber')->badge()->color('gray')
+                TextColumn::make('source')->label('Sumber')->badge()->color('gray')->visibleFrom('lg')
                     ->formatStateUsing(fn (BookingSource $state) => $state->label()),
                 TextColumn::make('status')->label('Status')->badge()
                     ->formatStateUsing(fn (BookingStatus $state) => $state->label())

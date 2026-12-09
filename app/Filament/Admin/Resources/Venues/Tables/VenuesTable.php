@@ -18,12 +18,12 @@ class VenuesTable
             ->modifyQueryUsing(fn ($query) => $query->withCount(['courts', 'staff']))
             ->defaultSort('name')
             ->columns([
-                TextColumn::make('name')->label('Venue')->searchable()->sortable()
+                TextColumn::make('name')->label('Venue')->searchable()->sortable()->wrap()
                     ->description(fn (Venue $record): string => $record->address),
-                TextColumn::make('district')->label('Kecamatan')->searchable()->sortable(),
+                TextColumn::make('district')->label('Kecamatan')->searchable()->sortable()->visibleFrom('lg'),
                 TextColumn::make('courts_count')->label('Lapangan')->sortable(),
-                TextColumn::make('staff_count')->label('Staf')->sortable(),
-                TextColumn::make('whatsapp')->label('WhatsApp')->toggleable(),
+                TextColumn::make('staff_count')->label('Staf')->sortable()->visibleFrom('xl'),
+                TextColumn::make('whatsapp')->label('WhatsApp')->toggleable()->visibleFrom('xl'),
                 IconColumn::make('is_active')->label('Aktif')->boolean(),
             ])
             ->filters([
