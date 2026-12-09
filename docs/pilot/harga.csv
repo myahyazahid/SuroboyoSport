@@ -1,0 +1,4 @@
+kode_venue,nama_lapangan,hari,jam_mulai,jam_selesai,harga_per_jam,keterangan
+V01,Lapangan A,senin-jumat,08:00,16:00,80000,off-peak
+V01,Lapangan A,senin-jumat,16:00,23:00,120000,peak
+V01,Lapangan A,sabtu-minggu,07:00,24:00,130000,akhir pekan

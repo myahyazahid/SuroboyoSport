@@ -1,0 +1,356 @@
+/*
+ * Tema custom Filament untuk panel /admin dan /mitra.
+ * Semua warna diambil dari token yang sama dengan aplikasi pemain (resources/css/tokens.css),
+ * supaya dashboard tidak terlihat seperti template Filament bawaan.
+ */
+@import '../../../vendor/filament/filament/resources/css/theme.css';
+@import '../fonts.css';
+@import '../tokens.css';
+
+@source '../../../app/Filament/**/*';
+@source '../../../resources/views/filament/**/*';
+
+:root {
+    --ss-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --ss-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ---------- Dasar ---------- */
+
+.fi-body,
+.fi-layout {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.fi-header-heading,
+.fi-simple-header-heading,
+.fi-section-header-heading,
+.fi-ta-header-heading,
+.fi-modal-heading {
+    font-family: var(--ss-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+.fi-header-heading {
+    font-size: 32px;
+    line-height: 1.05;
+}
+
+.fi-header-subheading,
+.fi-simple-header-subheading,
+.fi-section-header-description {
+    color: var(--muted);
+}
+
+/* ---------- Brand ---------- */
+
+.ss-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+}
+
+.ss-brand-mark {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.ss-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.ss-brand-name {
+    font-family: var(--ss-display);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.ss-brand-label {
+    margin-top: 2px;
+    font-family: var(--ss-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--label);
+}
+
+/* ---------- Sidebar ---------- */
+
+.fi-sidebar,
+.fi-sidebar-header {
+    background: var(--bar);
+}
+
+.fi-sidebar {
+    border-inline-end: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.fi-sidebar-header {
+    border-bottom: 0;
+    box-shadow: none;
+}
+
+.fi-sidebar-group-label {
+    font-family: var(--ss-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted2);
+}
+
+.fi-sidebar-item-btn {
+    min-height: 44px;
+    border-radius: 10px;
+    padding-inline: 12px;
+}
+
+.fi-sidebar-item-btn:hover,
+.fi-sidebar-item-btn:focus-visible {
+    background: var(--surface2);
+}
+
+.fi-sidebar-item-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.fi-sidebar-item-icon {
+    color: var(--muted2);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background: var(--surface2);
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-label {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-icon {
+    color: var(--brand);
+}
+
+/* ---------- Topbar ---------- */
+
+.fi-topbar,
+.fi-topbar > nav {
+    background: var(--bar);
+    box-shadow: none;
+}
+
+.fi-topbar {
+    border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Kartu, section, tabel, widget ---------- */
+
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat,
+.fi-wi-chart,
+.fi-fo-repeater-item,
+.fi-in-entry-wrp {
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: none;
+    border: 1px solid var(--line);
+}
+
+.fi-section-header {
+    border-color: var(--line);
+}
+
+.fi-ta-header-cell {
+    font-family: var(--ss-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.fi-ta-row:hover {
+    background: var(--surface2);
+}
+
+/* ---------- Form ---------- */
+
+.fi-input-wrp {
+    min-height: 48px;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: none;
+    border: 1px solid var(--line2);
+}
+
+.fi-input-wrp:focus-within {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+.fi-input-wrp-label,
+.fi-fo-field-label-content {
+    color: var(--text);
+}
+
+/* ---------- Tombol & badge ---------- */
+
+.fi-btn {
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined) {
+    background: var(--brand);
+    color: var(--on-brand);
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined):hover {
+    background: var(--brand-hover);
+    color: var(--on-brand);
+}
+
+.fi-btn.fi-color-primary:not(.fi-outlined) .fi-icon {
+    color: var(--on-brand);
+}
+
+.fi-btn.fi-size-md,
+.fi-btn.fi-size-lg {
+    min-height: 44px;
+}
+
+.fi-badge {
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+/* ---------- Dropdown & modal ---------- */
+
+.fi-dropdown-panel,
+.fi-modal-window {
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 40px rgba(20, 14, 46, 0.12);
+}
+
+/* ---------- Halaman login ---------- */
+
+.fi-simple-layout {
+    background:
+        radial-gradient(60rem 30rem at 50% -10rem, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
+        var(--bg);
+}
+
+.fi-simple-main {
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.ss-login-eyebrow {
+    margin-bottom: 4px;
+    text-align: center;
+    font-family: var(--ss-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--label);
+}
+
+/* ---------- Komponen dashboard custom ---------- */
+
+.ss-dash {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.ss-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.ss-kpi {
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+}
+
+.ss-kpi-label,
+.ss-eyebrow {
+    font-family: var(--ss-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.ss-eyebrow {
+    color: var(--label);
+}
+
+.ss-kpi-value {
+    margin-top: 8px;
+    font-family: var(--ss-display);
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.ss-kpi-note {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.ss-kpi-promo {
+    background: var(--promoBg);
+    border-color: var(--promoLine);
+}
+
+.ss-kpi-promo .ss-kpi-label,
+.ss-kpi-promo .ss-kpi-note {
+    color: var(--promoText);
+}
+
+.ss-kpi-promo .ss-kpi-value {
+    color: var(--promo);
+}
+
+.ss-callout {
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--surface2);
+    border: 1px dashed var(--line2);
+}
+
+.ss-callout-title {
+    margin-top: 6px;
+    font-family: var(--ss-display);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.ss-callout-body {
+    margin-top: 6px;
+    max-width: 60ch;
+    color: var(--muted);
+}
