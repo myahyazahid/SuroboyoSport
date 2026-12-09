@@ -52,6 +52,10 @@ Jalankan tes dengan `php artisan test`.
 - `public/manifest.webmanifest`, `public/sw.js`, `public/offline.html`: PWA dasar.
 - Font di-host sendiri lewat npm (`@fontsource`), tanpa CDN luar.
 
+## Deploy ke server
+
+Panduan deploy manual ke VPS (Nginx, PHP-FPM, MySQL, SSL, queue, cron, backup): [docs/deploy.md](docs/deploy.md).
+
 ## Alur branch
 
 - `main`: versi stabil, siap deploy.
