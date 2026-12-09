@@ -4,7 +4,7 @@
         ['label' => 'Promo', 'href' => null, 'active' => false, 'icon' => '<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'],
         ['label' => 'Booking', 'href' => route('bookings.index'), 'active' => request()->routeIs('bookings.*'), 'icon' => '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'],
         ['label' => 'Notifikasi', 'href' => null, 'active' => false, 'icon' => '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>'],
-        ['label' => 'Saya', 'href' => null, 'active' => false, 'icon' => '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],
+        ['label' => 'Saya', 'href' => route('account'), 'active' => request()->routeIs('account'), 'icon' => '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],
     ];
 @endphp
 

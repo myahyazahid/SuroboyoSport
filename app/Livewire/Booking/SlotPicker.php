@@ -16,6 +16,7 @@ use App\Services\PromoCodeService;
 use App\Services\QrisPaymentService;
 use App\Support\PaymentMethods;
 use App\Support\Phone;
+use App\Support\PlayerAuth;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
@@ -69,8 +70,11 @@ class SlotPicker extends Component
             : BookingSource::Platform->value;
         $this->courtId = $this->courts->first()?->id;
         $this->date = today()->toDateString();
-        $this->name = (string) session('customer.name', '');
-        $this->phone = (string) session('customer.phone_display', '');
+        $player = PlayerAuth::player();
+        $this->name = (string) session('customer.name', $player?->name ?? '');
+        $this->phone = $player?->hasVerifiedPhone()
+            ? Phone::display($player->phone)
+            : (string) session('customer.phone_display', '');
         $this->method = PaymentMethods::qrisEnabled() ? 'gateway' : 'manual';
     }
 
@@ -265,7 +269,7 @@ class SlotPicker extends Component
         $phone = Phone::normalize($this->phone);
 
         try {
-            $booking = $service->create($this->court, $this->day(), $this->picked, trim($this->name), $phone, BookingSource::from($this->source), $this->promoCode);
+            $booking = $service->create($this->court, $this->day(), $this->picked, trim($this->name), $phone, BookingSource::from($this->source), $this->promoCode, PlayerAuth::player()?->id);
         } catch (InvalidPromoCodeException $e) {
             $this->promoCode = null;
             $this->promoError = $e->getMessage();
@@ -309,6 +313,6 @@ class SlotPicker extends Component
 
     public function render(): View
     {
-        return view('livewire.booking.slot-picker');
+        return view('livewire.booking.slot-picker', ['player' => PlayerAuth::player()]);
     }
 }

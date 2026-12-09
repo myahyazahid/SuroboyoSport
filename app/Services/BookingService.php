@@ -123,7 +123,7 @@ class BookingService
      * @throws SlotUnavailableException
      * @throws InvalidPromoCodeException
      */
-    public function create(Court $court, CarbonInterface $date, array $hours, string $name, string $phone, BookingSource $source, ?string $promoCode = null): Booking
+    public function create(Court $court, CarbonInterface $date, array $hours, string $name, string $phone, BookingSource $source, ?string $promoCode = null, ?int $userId = null): Booking
     {
         $date = CarbonImmutable::parse($date->toDateString());
         $hours = $this->validateHours($court, $date, $hours);
@@ -136,11 +136,12 @@ class BookingService
         $uniqueCode = $this->pickUniqueCode($quote['total']);
 
         try {
-            return DB::transaction(function () use ($court, $date, $hours, $name, $phone, $source, $quote, $bookingCode, $uniqueCode, $code): Booking {
+            return DB::transaction(function () use ($court, $date, $hours, $name, $phone, $source, $quote, $bookingCode, $uniqueCode, $code, $userId): Booking {
                 $booking = Booking::create([
                     'code' => $bookingCode,
                     'venue_id' => $court->venue_id,
                     'court_id' => $court->id,
+                    'user_id' => $userId,
                     'date' => $date->toDateString(),
                     'start_hour' => $hours[0],
                     'end_hour' => end($hours) + 1,

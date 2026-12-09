@@ -49,6 +49,16 @@ class UserFactory extends Factory
         ]);
     }
 
+    /** Pemain yang masuk lewat Google (tanpa password). */
+    public function player(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => UserRole::Player,
+            'password' => null,
+            'google_id' => (string) fake()->unique()->numerify('1############'),
+        ]);
+    }
+
     /**
      * Indicate that the model's email address should be unverified.
      */
