@@ -1,0 +1,109 @@
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-12-09T00:20:00Z"
+},
+"title": "Desain UI Suroboyo Sport",
+"launch": {
+"view": "canvas"
+},
+"pages": [],
+"boards": {
+"Main.dc.html": {
+"x": 0,
+"y": 0,
+"w": 390,
+"h": 1440,
+"title": "01 · Beranda + pencarian",
+"is_interactive": true,
+"radius": 36
+},
+"Venues.dc.html": {
+"x": 470,
+"y": 0,
+"w": 390,
+"h": 1080,
+"title": "02 · Daftar venue (slot real-time)",
+"is_interactive": true,
+"radius": 36
+},
+"Detail.dc.html": {
+"x": 940,
+"y": 0,
+"w": 390,
+"h": 1040,
+"title": "03 · Detail venue + pilih slot",
+"is_interactive": true,
+"radius": 36
+},
+"Checkout.dc.html": {
+"x": 1410,
+"y": 0,
+"w": 390,
+"h": 980,
+"title": "04 · Checkout QRIS",
+"is_interactive": true,
+"radius": 36
+},
+"Confirm.dc.html": {
+"x": 1880,
+"y": 0,
+"w": 390,
+"h": 880,
+"title": "05 · Detail booking (konfirmasi + WhatsApp)",
+"is_interactive": true,
+"radius": 36
+},
+"Dashboard.dc.html": {
+"x": 0,
+"y": 1860,
+"w": 1440,
+"h": 1180,
+"title": "06 · Dashboard mitra venue",
+"expand": "fill"
+},
+"DashboardMobile.dc.html": {
+"x": 1520,
+"y": 1860,
+"w": 390,
+"h": 1360,
+"title": "07 · Dashboard mitra versi HP",
+"is_interactive": true,
+"radius": 36
+}
+},
+"order": [
+"Main.dc.html",
+"Venues.dc.html",
+"Detail.dc.html",
+"Checkout.dc.html",
+"Confirm.dc.html",
+"Dashboard.dc.html",
+"DashboardMobile.dc.html"
+],
+"notes": {
+"t1": {
+"x": 0,
+"y": -300,
+"text": "Aplikasi pemain · PWA mobile",
+"kind": "title1",
+"maxW": 2270
+},
+"t2": {
+"x": 0,
+"y": 1580,
+"text": "Dashboard mitra venue",
+"kind": "title1",
+"maxW": 1910
+},
+"n1": {
+"x": 2350,
+"y": 0,
+"w": 320,
+"text": "Default tema terang, bisa switch ke gelap lewat tombol matahari/bulan di tiap layar (atau Tweaks › tema). Gaya terinspirasi monad.xyz: violet + label mono, tanpa logo/nama mereka. Font: Space Grotesk, Inter, JetBrains Mono. Oranye = promo jam sepi, cyan = slot kosong, coret = sudah dibooking.",
+"fill": "purple"
+}
+},
+"designSystems": []
+}

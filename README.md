@@ -37,3 +37,9 @@ Buka http://localhost:8000.
 - `main`: versi stabil, siap deploy.
 - `dev`: tempat menggabungkan fitur sebelum masuk `main`.
 - Fitur baru dibuat di branch sendiri lalu PR ke `dev`.
+
+## Dokumen
+
+- [PRD MVP](docs/PRD.md)
+- [Tahapan pengerjaan](docs/tahapan.md)
+- [Desain UI](docs/design/README.md)

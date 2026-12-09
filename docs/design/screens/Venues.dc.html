@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Daftar venue futsal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.th-light{--bg:#F7F5FF;--surface:#FFFFFF;--bar:#FFFFFF;--surface2:#ECE8FF;--line:#E4DFF5;--line2:#D3CCEB;--text:#140E2E;--muted:#5E5682;--muted2:#8A82AD;--soft:#4A3AA8;--label:#5B45E0;--off:#EEEBF6;--freeBg:#E6F7FC;--freeLine:#6CC3DB;--freeText:#0B5C73;--cyan:#08708C;--promoBg:#FFF1DD;--promoLine:#F2C48A;--promoText:#8A4B00;--promo:#B35F00;--ok:#137A43;--okBg:#DDF5E6;--waBg:#E9F8EE;--waLine:#A8DDBC;--bubble:#FFFFFF;--bubbleText:#1E3328;--bubbleMeta:#5E8A70;--manual:#B9B0DB;--manualText:#1E1840;--star:#A86F00;--nav:rgba(255,255,255,0.94);--glow:rgba(106,77,255,0.18)}
+.th-dark{--bg:#0E0A1F;--surface:#19132F;--bar:#140F2A;--surface2:#231B42;--line:#2C2450;--line2:#3A3166;--text:#F5F3FF;--muted:#A79FC9;--muted2:#8F87B5;--soft:#DCD5FF;--label:#B7ADFF;--off:#1C1736;--freeBg:#12202A;--freeLine:#2E6275;--freeText:#BFEFFF;--cyan:#7FE0FF;--promoBg:#2A1F0E;--promoLine:#5A4220;--promoText:#FFD9A0;--promo:#FFB347;--ok:#8DF0B4;--okBg:#10301F;--waBg:#0F2A1E;--waLine:#1D4D36;--bubble:#1B3A2C;--bubbleText:#E2F7EA;--bubbleMeta:#9CC9AF;--manual:#4A4170;--manualText:#E4E0FF;--star:#FFD27A;--nav:rgba(25,19,47,0.92);--glow:rgba(106,77,255,0.45)}
+a{color:var(--soft)}a:hover{color:var(--text)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+</style>
+</helmet>
+<div class="{{ themeClass }}" style="width: 390px; height: 1080px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, sans-serif; position: relative; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 12px; padding: 20px 20px 0">
+    <a href="Main.dc.html" aria-label="Kembali" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+    <div style="flex: 1">
+      <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px">Futsal terdekat</div>
+      <div style="font-size: 13px; color: var(--muted); margin-top: 2px">Sab, 12 Des · mulai 19:00</div>
+    </div>
+    <button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer"><sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></sc-if><sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></sc-if></button>
+    <button aria-label="Filter" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+    </button>
+  </header>
+
+  <div style="display: flex; gap: 8px; padding: 16px 20px 0; overflow: hidden">
+    <button style="flex: 0 0 auto; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--text); color: var(--bg); border: 0; font: 500 13px Inter, sans-serif">Terdekat</button>
+    <button style="flex: 0 0 auto; height: 36px; padding: 0 14px; border-radius: 999px; background: transparent; color: var(--promo); border: 1px solid var(--promoLine); font: 500 13px Inter, sans-serif">Promo jam sepi</button>
+    <button style="flex: 0 0 auto; height: 36px; padding: 0 14px; border-radius: 999px; background: transparent; color: var(--soft); border: 1px solid var(--line2); font: 500 13px Inter, sans-serif">Harga</button>
+    <button style="flex: 0 0 auto; height: 36px; padding: 0 14px; border-radius: 999px; background: transparent; color: var(--soft); border: 1px solid var(--line2); font: 500 13px Inter, sans-serif">Rumput sintetis</button>
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; margin: 18px 20px 0; padding: 10px 14px; border-radius: 12px; background: var(--freeBg); border: 1px solid var(--freeLine)">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--freeText)">
+      <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); animation: pulse 1.6s infinite"></span>
+      Slot diperbarui real-time
+    </div>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cyan)">5 venue</span>
+  </div>
+
+  <div style="display: flex; gap: 14px; padding: 12px 20px 0; font-size: 12px; color: var(--muted)">
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: var(--freeBg); border: 1px solid var(--cyan)"></span>Kosong</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: var(--promoBg); border: 1px solid var(--promo)"></span>Promo</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 4px; background: var(--off)"></span>Terisi</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 14px; padding: 14px 20px 0">
+    <sc-for list="{{ venues }}" as="v" hint-placeholder-count="4">
+      <a href="Detail.dc.html" style="display: block; padding: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--text)">
+        <div style="display: flex; gap: 12px">
+          <div aria-hidden="true" style="{{ v.thumb }}">
+            <div style="position: absolute; inset: 10px; border: 2px solid rgba(255,255,255,0.5); border-radius: 3px"></div>
+            <div style="position: absolute; top: 10px; bottom: 10px; left: 50%; border-left: 2px solid rgba(255,255,255,0.5)"></div>
+          </div>
+          <div style="flex: 1; min-width: 0">
+            <div style="display: flex; justify-content: space-between; gap: 8px">
+              <div style="font-weight: 600; font-size: 16px">{{ v.name }}</div>
+              <div style="font-size: 13px; color: var(--star); white-space: nowrap">★ {{ v.rating }}</div>
+            </div>
+            <div style="margin-top: 3px; font-size: 13px; color: var(--muted)">{{ v.area }} · {{ v.dist }}</div>
+            <div style="margin-top: 8px; font-size: 14px">mulai <b>{{ v.price }}</b><span style="color: var(--muted)">/jam</span></div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 12px">
+          <sc-for list="{{ v.slots }}" as="s" hint-placeholder-count="7">
+            <div style="{{ s.style }}">{{ s.h }}</div>
+          </sc-for>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["terang","gelap"],"default":"terang"},"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const isDark = ((this.state || {}).theme ?? (this.props.tema ?? 'terang')) === 'gelap';
+    const themeVals = { isDark, isLight: !isDark, themeClass: isDark ? 'th-dark' : 'th-light', themeLabel: isDark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap', toggleTheme: () => this.setState({ theme: isDark ? 'terang' : 'gelap' }) };
+    const hours = ['16', '17', '18', '19', '20', '21', '22'];
+    const base = 'height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: JetBrains Mono, monospace; font-size: 11px; ';
+    const look = {
+      o: base + 'background: var(--freeBg); border: 1px solid var(--cyan); color: var(--freeText)',
+      p: base + 'background: var(--promoBg); border: 1px solid var(--promo); color: var(--promoText)',
+      x: base + 'background: var(--off); color: var(--muted2); text-decoration: line-through'
+    };
+    const mk = (name, area, dist, price, rating, color, pattern) => ({
+      name, area, dist, price, rating,
+      thumb: 'flex: 0 0 72px; height: 72px; border-radius: 12px; position: relative; background: ' + color,
+      slots: hours.map((h, i) => ({ h: h, style: look[pattern[i]] }))
+    });
+    return { ...themeVals, 
+      venues: [
+        mk('Arena Futsal Gubeng', 'Gubeng', '1,2 km', 'Rp120.000', '4,8', '#1F7A5A', 'ppxooxx'),
+        mk('Galaxy Futsal Center', 'Mulyorejo', '2,6 km', 'Rp110.000', '4,6', '#2D6A8F', 'ooxxxox'),
+        mk('Kertajaya Sport Hall', 'Kertajaya', '3,1 km', 'Rp135.000', '4,7', '#7A4E1F', 'pooxxxo'),
+        mk('Sukolilo Futsal Park', 'Sukolilo', '4,4 km', 'Rp100.000', '4,5', '#5B3FA8', 'ppoooxx'),
+        mk('Manyar Indoor Arena', 'Manyar', '4,9 km', 'Rp125.000', '4,4', '#1F5E7A', 'xxxxoxo')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

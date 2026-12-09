@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dashboard mitra versi HP</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.th-light{--bg:#F7F5FF;--surface:#FFFFFF;--bar:#FFFFFF;--surface2:#ECE8FF;--line:#E4DFF5;--line2:#D3CCEB;--text:#140E2E;--muted:#5E5682;--muted2:#8A82AD;--soft:#4A3AA8;--label:#5B45E0;--off:#EEEBF6;--freeBg:#E6F7FC;--freeLine:#6CC3DB;--freeText:#0B5C73;--cyan:#08708C;--promoBg:#FFF1DD;--promoLine:#F2C48A;--promoText:#8A4B00;--promo:#B35F00;--ok:#137A43;--okBg:#DDF5E6;--waBg:#E9F8EE;--waLine:#A8DDBC;--bubble:#FFFFFF;--bubbleText:#1E3328;--bubbleMeta:#5E8A70;--manual:#B9B0DB;--manualText:#1E1840;--star:#A86F00;--nav:rgba(255,255,255,0.94);--glow:rgba(106,77,255,0.18)}
+.th-dark{--bg:#0E0A1F;--surface:#19132F;--bar:#140F2A;--surface2:#231B42;--line:#2C2450;--line2:#3A3166;--text:#F5F3FF;--muted:#A79FC9;--muted2:#8F87B5;--soft:#DCD5FF;--label:#B7ADFF;--off:#1C1736;--freeBg:#12202A;--freeLine:#2E6275;--freeText:#BFEFFF;--cyan:#7FE0FF;--promoBg:#2A1F0E;--promoLine:#5A4220;--promoText:#FFD9A0;--promo:#FFB347;--ok:#8DF0B4;--okBg:#10301F;--waBg:#0F2A1E;--waLine:#1D4D36;--bubble:#1B3A2C;--bubbleText:#E2F7EA;--bubbleMeta:#9CC9AF;--manual:#4A4170;--manualText:#E4E0FF;--star:#FFD27A;--nav:rgba(25,19,47,0.92);--glow:rgba(106,77,255,0.45)}
+a{color:var(--soft)}a:hover{color:var(--text)}
+</style>
+</helmet>
+<div class="{{ themeClass }}" style="width: 390px; height: 1360px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, sans-serif; position: relative; overflow: hidden">
+
+  <header style="padding: 14px 16px 12px; background: var(--bar); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px">
+    <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#6A4DFF"/><circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 16h16M16 8c-3 3-3 13 0 16M16 8c3 3 3 13 0 16" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+    <button style="flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); text-align: left; padding: 0; cursor: pointer">
+      <span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--label)">MITRA</span>
+      <span style="display: flex; align-items: center; gap: 4px; font-weight: 700; font-size: 15px">Arena Futsal Gubeng <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></sc-if>
+      <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></sc-if>
+    </button>
+    <button aria-label="Notifikasi" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); display: flex; align-items: center; justify-content: center; position: relative">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+      <span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: #FFB347"></span>
+    </button>
+  </header>
+
+  <section style="padding: 16px 16px 0; display: flex; justify-content: space-between; align-items: center">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.01em">Ringkasan minggu ini</h1>
+    <button style="height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line2); background: var(--surface); color: var(--text); font: 500 12px Inter, sans-serif">7–13 Des</button>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px 16px 0">
+    <div style="padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line)">
+      <div style="font-size: 12px; color: var(--muted)">Booking</div>
+      <div style="margin-top: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">102</div>
+      <div style="margin-top: 2px; font-size: 11px; color: var(--ok)">38 pelanggan baru</div>
+    </div>
+    <div style="padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line)">
+      <div style="font-size: 12px; color: var(--muted)">Pendapatan bersih</div>
+      <div style="margin-top: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">Rp11,58 jt</div>
+      <div style="margin-top: 2px; font-size: 11px; color: var(--muted)">setelah komisi</div>
+    </div>
+    <div style="padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line)">
+      <div style="font-size: 12px; color: var(--muted)">Okupansi</div>
+      <div style="margin-top: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">68%</div>
+      <div style="margin-top: 8px; height: 5px; border-radius: 3px; background: var(--line)"><div style="width: 68%; height: 5px; border-radius: 3px; background: var(--cyan)"></div></div>
+    </div>
+    <div style="padding: 14px; border-radius: 14px; background: var(--promoBg); border: 1px solid var(--promoLine)">
+      <div style="font-size: 12px; color: var(--promoText)">Terisi lewat promo</div>
+      <div style="margin-top: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; color: var(--promo)">27 jam</div>
+      <div style="margin-top: 2px; font-size: 11px; color: var(--promoText)">dari jam sepi</div>
+    </div>
+  </section>
+
+  <section style="margin: 16px 16px 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); overflow: hidden">
+    <div style="padding: 14px 14px 10px; display: flex; justify-content: space-between; align-items: center">
+      <h2 style="margin: 0; font-weight: 700; font-size: 15px">Jadwal hari ini</h2>
+      <div style="display: flex; padding: 3px; border-radius: 10px; background: var(--bg)">
+        <sc-for list="{{ courts }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+      </div>
+    </div>
+    <sc-for list="{{ sched }}" as="s" hint-placeholder-count="6">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line)">
+        <span style="width: 92px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted)">{{ s.time }}</span>
+        <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ s.who }}</span>
+        <span style="{{ s.tagStyle }}">{{ s.tag }}</span>
+      </div>
+    </sc-for>
+    <a href="Dashboard.dc.html" style="display: block; padding: 12px 14px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 600; text-decoration: none; color: var(--label)">Lihat jadwal lengkap ›</a>
+  </section>
+
+  <section style="margin: 16px 16px 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--line)">
+    <div style="padding: 14px 14px 4px; display: flex; justify-content: space-between; align-items: center">
+      <h2 style="margin: 0; font-weight: 700; font-size: 15px">Promo jam sepi</h2>
+      <button style="height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--promoLine); background: transparent; color: var(--promo); font: 600 12px Inter, sans-serif">+ Buat</button>
+    </div>
+    <sc-for list="{{ promos }}" as="p" hint-placeholder-count="3">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px">
+        <span style="flex: 0 0 auto; padding: 4px 8px; border-radius: 8px; background: var(--promoBg); color: var(--promo); font-family: 'JetBrains Mono', monospace; font-size: 12px">{{ p.disc }}</span>
+        <div style="flex: 1; min-width: 0">
+          <div style="font-size: 13px; font-weight: 600">{{ p.days }} · {{ p.time }}</div>
+          <div style="font-size: 11px; color: var(--muted)">{{ p.meta }}</div>
+        </div>
+        <button onClick="{{ p.toggle }}" aria-pressed="{{ p.on }}" aria-label="Aktifkan promo" style="{{ p.track }}"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; display: block"></span></button>
+      </div>
+    </sc-for>
+    <div style="margin: 6px 14px 14px; padding: 10px 12px; border-radius: 10px; background: var(--surface2); font-size: 12px; color: var(--text)"><b>Paket Promo Mitra aktif</b> · Rp50.000/bln, s/d 31 Des</div>
+  </section>
+
+  <section style="margin: 16px 16px 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); padding: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h2 style="margin: 0; font-weight: 700; font-size: 15px">Settlement mingguan</h2>
+      <span style="padding: 4px 8px; border-radius: 999px; background: var(--okBg); color: var(--ok); font-size: 11px; font-weight: 600">Ditransfer</span>
+    </div>
+    <div style="margin-top: 4px; font-size: 12px; color: var(--muted)">30 Nov – 6 Des · BCA ••• 4821</div>
+    <div style="margin-top: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px">Rp11.578.000</div>
+    <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line2); font-size: 13px">
+      <div style="display: flex; justify-content: space-between"><span style="color: var(--muted)">Pelanggan baru · 38 booking</span><span style="color: var(--promo)">5% · −Rp228.000</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: var(--muted)">Pelanggan lama · 64 booking</span><span style="color: var(--ok)">0% · Rp0</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: var(--muted)">Paket Promo Mitra</span><span>−Rp50.000</span></div>
+    </div>
+    <a href="Dashboard.dc.html#settlement" style="display: flex; align-items: center; justify-content: center; margin-top: 12px; height: 44px; border-radius: 12px; border: 1px solid var(--line2); color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600">Lihat rincian</a>
+  </section>
+
+  <nav aria-label="Navigasi mitra" style="position: absolute; left: 0; right: 0; bottom: 0; height: 68px; padding-bottom: 6px; background: var(--bar); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+      <a href="DashboardMobile.dc.html" style="{{ n.style }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="{{ n.icon }}"/></svg>{{ n.label }}</a>
+    </sc-for>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["terang","gelap"],"default":"terang"},"$preview":{"width":390,"height":1360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { court: 'A', on: [true, true, false] }; }
+  renderVals() {
+    const st = this.state || {};
+    const isDark = (st.theme ?? (this.props.tema ?? 'terang')) === 'gelap';
+    const themeVals = { isDark, isLight: !isDark, themeClass: isDark ? 'th-dark' : 'th-light', themeLabel: isDark ? 'Ganti ke tema terang' : 'Ganti ke tema gelap', toggleTheme: () => this.setState({ theme: isDark ? 'terang' : 'gelap' }) };
+    const seg = 'height: 30px; padding: 0 12px; border-radius: 8px; border: 0; font: 600 12px Inter, sans-serif; cursor: pointer; ';
+    const courts = ['A', 'B'].map((id) => ({ label: 'Lap. ' + id, pick: () => this.setState({ court: id }), style: seg + (st.court === id ? 'background: #6A4DFF; color: #FFFFFF' : 'background: transparent; color: var(--muted)') }));
+    const tagBase = 'flex: 0 0 auto; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; ';
+    const tags = {
+      baru: ['Baru · 5%', 'background: var(--promoBg); color: var(--promo)'],
+      lama: ['Lama · 0%', 'background: var(--okBg); color: var(--ok)'],
+      promo: ['Promo kosong', 'background: transparent; border: 1px dashed var(--promoLine); color: var(--promo)'],
+      kosong: ['Kosong', 'background: transparent; border: 1px dashed var(--freeLine); color: var(--freeText)']
+    };
+    const data = {
+      A: [['08–10', 'Langganan Sabtu pagi', 'lama'], ['10–14', '–', 'promo'], ['14–16', 'Tim Kopi Pagi', 'baru'], ['16–19', '–', 'kosong'], ['19–21', 'FC Kertajaya', 'lama'], ['21–23', 'Arek Gubeng FC', 'baru']],
+      B: [['08–09', '–', 'kosong'], ['09–11', 'Futsal Kantor ABC', 'lama'], ['11–12', 'Rizky &amp; kawan', 'baru'], ['12–15', '–', 'promo'], ['15–20', 'Liga RT 05', 'lama'], ['20–22', 'Gubeng United', 'lama']]
+    };
+    const sched = data[st.court].map(([t, who, k]) => ({ time: t.replace('–', ':00–') + ':00', who: who.replace('&amp;', '&'), tag: tags[k][0], tagStyle: tagBase + tags[k][1] }));
+    const promos = [['−30%', 'Sen–Jum', '10–15', '19 jam terisi'], ['−20%', 'Sab–Min', '08–10', '8 jam terisi'], ['−15%', 'Sen–Kam', '21–23', 'Draf']].map(([disc, days, time, meta], i) => {
+      const on = st.on[i];
+      return { disc, days, time, meta, on,
+        toggle: () => { const n = st.on.slice(); n[i] = !n[i]; this.setState({ on: n }); },
+        track: 'flex: 0 0 auto; width: 48px; height: 28px; border-radius: 999px; border: 0; padding: 3px; cursor: pointer; display: flex; ' + (on ? 'background: #6A4DFF; justify-content: flex-end' : 'background: var(--line2); justify-content: flex-start') };
+    });
+    const navItems = [
+      ['Ringkasan', 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z'],
+      ['Jadwal', 'M4 5h16v16H4zM8 3v4M16 3v4M4 10h16'],
+      ['Promo', 'M20 12l-8 8-9-9V3h8zM7.5 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'],
+      ['Saldo', 'M3 7h18v12H3zM3 7l3-3h12l3 3M16 13h2'],
+      ['Akun', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6']
+    ];
+    const nav = navItems.map(([label, icon], i) => ({ label, icon,
+      style: 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; font-size: 10px; ' + (i === 0 ? 'color: #6A4DFF; font-weight: 700' : 'color: var(--muted)') }));
+    return Object.assign(themeVals, { courts, sched, promos, nav });
+  }
+}
+</script>
+</body>
+</html>
