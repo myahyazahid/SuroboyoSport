@@ -149,6 +149,8 @@
                 </div>
             </div>
 
+            @include('livewire.pages.partials.account-help')
+
             <form method="post" action="{{ route('logout') }}" class="mx-3.5 mt-3.5">
                 @csrf
                 <button type="submit" class="h-[46px] w-full rounded-[14px] border border-[#F5C2CC] bg-surface text-sm font-semibold text-danger">Keluar</button>
@@ -175,6 +177,8 @@
                 </span>
                 {!! $chevron !!}
             </a>
+
+            @include('livewire.pages.partials.account-help')
         @endif
     </div>
 
