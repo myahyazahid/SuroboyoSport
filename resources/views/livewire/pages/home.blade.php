@@ -14,10 +14,14 @@
                        class="min-w-0 flex-1 border-0 bg-transparent text-sm font-medium text-[#140E2E] outline-none placeholder:text-[#140E2E]/55">
             </form>
 
-            <span aria-disabled="true" aria-label="Notifikasi (segera hadir)" title="Notifikasi segera hadir"
-                  class="flex size-[42px] shrink-0 items-center justify-center rounded-md bg-white/15 text-white">
+            <a href="{{ route('notifications.index') }}" wire:navigate
+               aria-label="Notifikasi{{ $unreadNotifications ? ', '.$unreadNotifications.' belum dibaca' : '' }}"
+               class="relative flex size-[42px] shrink-0 items-center justify-center rounded-md bg-white/15 text-white transition hover:bg-white/25">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
-            </span>
+                @if ($unreadNotifications)
+                    <span class="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-badge-promo px-1 font-mono text-[10px] font-bold leading-none text-[#1A1206] ring-2 ring-brand">{{ $unreadNotifications > 9 ? '9+' : $unreadNotifications }}</span>
+                @endif
+            </a>
         </div>
 
         <div class="mt-3 flex items-center justify-between gap-3 text-[13px]">
@@ -39,7 +43,7 @@
             </a>
         @endforeach
 
-        <a href="{{ $promos->isNotEmpty() ? '#promo' : route('venues.index') }}" @if ($promos->isEmpty()) wire:navigate @endif class="{{ $cell }}">
+        <a href="{{ route('promos.index') }}" wire:navigate class="{{ $cell }}">
             <span class="relative flex size-11 items-center justify-center transition-transform group-hover:-translate-y-0.5">
                 <x-menu-icon name="promo" />
                 @if ($promos->isNotEmpty())

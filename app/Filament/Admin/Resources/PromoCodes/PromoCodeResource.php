@@ -62,6 +62,8 @@ class PromoCodeResource extends Resource
             DatePicker::make('ends_on')->label('Sampai')->native(false)->displayFormat('d M Y')->afterOrEqual('starts_on')
                 ->helperText('Kosongkan kalau berlaku terus.'),
             Toggle::make('is_active')->label('Aktif')->default(true),
+            Toggle::make('is_public')->label('Tampilkan di halaman Promo pemain')
+                ->helperText('Matikan untuk kode khusus komunitas yang dibagikan sendiri.'),
         ]);
     }
 
@@ -84,6 +86,7 @@ class PromoCodeResource extends Resource
                 TextColumn::make('starts_on')->label('Berlaku')
                     ->state(fn (PromoCode $record) => $record->starts_on->translatedFormat('d M Y').' – '.($record->ends_on?->translatedFormat('d M Y') ?? 'seterusnya')),
                 ToggleColumn::make('is_active')->label('Aktif'),
+                ToggleColumn::make('is_public')->label('Publik'),
             ])
             ->recordActions([EditAction::make(), DeleteAction::make()])
             ->emptyStateHeading('Belum ada kode promo')

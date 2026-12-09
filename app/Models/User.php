@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'username', 'email', 'password', 'role', 'venue_id', 'google_id', 'avatar_url', 'phone', 'phone_verified_at'])]
+#[Fillable(['name', 'username', 'email', 'password', 'role', 'venue_id', 'google_id', 'avatar_url', 'phone', 'phone_verified_at', 'notifications_read_at'])]
 #[Hidden(['password', 'remember_token', 'google_id'])]
 class User extends Authenticatable implements FilamentUser
 {
@@ -31,6 +31,7 @@ class User extends Authenticatable implements FilamentUser
         return [
             'email_verified_at' => 'datetime',
             'phone_verified_at' => 'datetime',
+            'notifications_read_at' => 'datetime',
             'password' => 'hashed',
             'role' => UserRole::class,
         ];
