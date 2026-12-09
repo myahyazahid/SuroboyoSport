@@ -4,10 +4,13 @@ namespace App\Services;
 
 use App\Enums\BookingSource;
 use App\Enums\BookingStatus;
+use App\Enums\PaymentMethod;
+use App\Enums\PaymentStatus;
 use App\Exceptions\SlotUnavailableException;
 use App\Models\Booking;
 use App\Models\BookingSlot;
 use App\Models\Court;
+use App\Models\Payment;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\DetectsConcurrencyErrors;
@@ -39,6 +42,8 @@ class BookingService
         DB::transaction(function () use ($ids): void {
             BookingSlot::whereIn('booking_id', $ids)->delete();
             Booking::whereIn('id', $ids)->update(['status' => BookingStatus::Expired, 'updated_at' => now()]);
+            Payment::whereIn('booking_id', $ids)->where('status', PaymentStatus::Pending)
+                ->update(['status' => PaymentStatus::Void, 'updated_at' => now()]);
         });
 
         return $ids->count();
@@ -105,9 +110,10 @@ class BookingService
 
         $quote = $this->quote($court, $date, $hours, $source);
         $code = Booking::newCode(); // Dibuat di luar transaksi: transaksi cukup berisi insert saja.
+        $uniqueCode = $this->pickUniqueCode($quote['total']);
 
         try {
-            return DB::transaction(function () use ($court, $date, $hours, $name, $phone, $source, $quote, $code): Booking {
+            return DB::transaction(function () use ($court, $date, $hours, $name, $phone, $source, $quote, $code, $uniqueCode): Booking {
                 $booking = Booking::create([
                     'code' => $code,
                     'venue_id' => $court->venue_id,
@@ -137,6 +143,13 @@ class BookingService
                     ]);
                 }
 
+                $booking->payments()->create([
+                    'method' => PaymentMethod::Manual,
+                    'status' => PaymentStatus::Pending,
+                    'amount' => $quote['total'] + $uniqueCode,
+                    'unique_code' => $uniqueCode,
+                ]);
+
                 return $booking;
             }, attempts: 3); // Diulang otomatis kalau kena deadlock/lock saat ramai.
         } catch (UniqueConstraintViolationException) {
@@ -151,6 +164,21 @@ class BookingService
         }
     }
 
+    /**
+     * Kode unik untuk nominal transfer. Diusahakan tidak ada dua pembayaran aktif dengan
+     * nominal yang sama, supaya satu mutasi rekening hanya cocok dengan satu booking.
+     */
+    public function pickUniqueCode(int $total): int
+    {
+        $max = (int) config('booking.unique_code_max');
+        $used = Payment::whereIn('status', [PaymentStatus::Pending, PaymentStatus::Submitted])
+            ->whereBetween('amount', [$total + 1, $total + $max])
+            ->pluck('amount')->map(fn (int $amount) => $amount - $total)->all();
+        $free = array_values(array_diff(range(1, $max), $used));
+
+        return $free ? $free[array_rand($free)] : random_int(1, $max);
+    }
+
     /** Pemain membatalkan sendiri selagi belum membayar. */
     public function cancel(Booking $booking): void
     {
@@ -161,6 +189,7 @@ class BookingService
         DB::transaction(function () use ($booking): void {
             $booking->slots()->delete();
             $booking->update(['status' => BookingStatus::Cancelled, 'cancelled_at' => now()]);
+            $booking->payments()->where('status', PaymentStatus::Pending)->update(['status' => PaymentStatus::Void]);
         });
     }
 

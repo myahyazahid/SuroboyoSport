@@ -75,14 +75,14 @@ Pilot dengan venue bisa dimulai setelah Tahap 7, tanpa menunggu QRIS otomatis.
 
 Opsi pembayaran pertama, dipakai saat pilot.
 
-- [ ] Halaman pembayaran menampilkan QRIS statis / nomor rekening platform + total yang harus dibayar
-- [ ] Nominal unik (misal +3 digit acak) supaya admin mudah mencocokkan transfer
-- [ ] Pemain upload bukti transfer
-- [ ] Status booking: `menunggu_pembayaran` → `menunggu_verifikasi` → `lunas` / `ditolak`
-- [ ] Hold diperpanjang selama status `menunggu_verifikasi` (misal maks. 60 menit) supaya slot tidak lepas saat menunggu admin
-- [ ] Admin melihat antrean verifikasi, cocokkan dengan mutasi rekening, klik **Approve** atau **Tolak** (dengan alasan)
-- [ ] Notifikasi ke admin setiap ada bukti baru (WA ke grup admin atau badge di dashboard)
-- [ ] Tabel `payments` dengan kolom `method` (`manual` / `gateway`) agar Tahap 8 tinggal menambah metode baru
+- [x] Halaman pembayaran menampilkan QRIS statis / nomor rekening platform + total yang harus dibayar
+- [x] Nominal unik (misal +3 digit acak) supaya admin mudah mencocokkan transfer
+- [x] Pemain upload bukti transfer
+- [x] Status booking: `menunggu_pembayaran` → `menunggu_verifikasi` → `lunas` / `ditolak`
+- [x] Hold diperpanjang selama status `menunggu_verifikasi` (misal maks. 60 menit) supaya slot tidak lepas saat menunggu admin
+- [x] Admin melihat antrean verifikasi, cocokkan dengan mutasi rekening, klik **Approve** atau **Tolak** (dengan alasan)
+- [x] Notifikasi ke admin setiap ada bukti baru (badge + lonceng notifikasi di panel admin; WA ke grup admin menyusul di Tahap 5)
+- [x] Tabel `payments` dengan kolom `method` (`manual` / `gateway`) agar Tahap 8 tinggal menambah metode baru
 
 **Selesai kalau:** booking bisa sampai lunas lewat approve admin, dan booking yang ditolak atau kedaluwarsa melepas slotnya.
 
