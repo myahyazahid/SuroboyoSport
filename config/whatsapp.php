@@ -21,8 +21,11 @@ return [
     ],
 
     /*
-     * Tujuan WA untuk admin setiap ada bukti transfer baru. Bisa nomor (0812...) atau
+     * Tujuan WA untuk admin setiap ada bukti transfer baru dan error aplikasi. Bisa nomor (0812...) atau
      * ID grup GOWA (contoh 120363xxxxxxxx@g.us). Kosongkan untuk mematikan.
      */
     'admin_target' => env('WA_ADMIN_TARGET'),
+
+    // Error aplikasi juga dikirim ke admin_target (hanya di production, kecuali ini dinyalakan).
+    'alert_errors_in_dev' => (bool) env('WA_ALERT_ERRORS_IN_DEV', false),
 ];

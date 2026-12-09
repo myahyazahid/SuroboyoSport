@@ -5,6 +5,9 @@
     $activeVenues = Venue::where('is_active', true)->count();
     $paidThisMonth = Booking::where('status', BookingStatus::Paid)->where('paid_at', '>=', now()->startOfMonth())->count();
     $waiting = Booking::where('status', BookingStatus::AwaitingVerification)->count();
+    $pendingSettlement = \App\Models\Settlement::where('status', \App\Models\Settlement::PENDING);
+    $pendingCount = (clone $pendingSettlement)->where('net', '>', 0)->count();
+    $pendingTotal = (int) $pendingSettlement->sum('net');
     $overdue = Booking::where('status', BookingStatus::AwaitingVerification)->where('expires_at', '<', now())->count();
 @endphp
 <div class="ss-dash">
@@ -24,10 +27,10 @@
             <p class="ss-kpi-value">{{ $waiting }}</p>
             <p class="ss-kpi-note">{{ $overdue ? $overdue.' lewat batas, cek sekarang' : 'Bukti transfer yang perlu dicek' }}</p>
         </a>
-        <div class="ss-kpi">
-            <p class="ss-kpi-label">Settlement minggu ini</p>
-            <p class="ss-kpi-value">Rp0</p>
-            <p class="ss-kpi-note">Dibuat otomatis tiap Senin</p>
-        </div>
+        <a class="ss-kpi" href="{{ route('filament.admin.resources.settlements.index') }}">
+            <p class="ss-kpi-label">Settlement belum ditransfer</p>
+            <p class="ss-kpi-value">{{ \App\Support\Money::rupiah($pendingTotal) }}</p>
+            <p class="ss-kpi-note">{{ $pendingCount ? $pendingCount.' venue menunggu transfer' : 'Dibuat otomatis tiap Senin' }}</p>
+        </a>
     </section>
 </div>

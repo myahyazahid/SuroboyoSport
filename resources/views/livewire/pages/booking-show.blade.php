@@ -86,6 +86,9 @@
             @if ($b->discount)
                 <div class="flex justify-between text-promo"><dt>Promo jam sepi</dt><dd>-{{ Money::rupiah($b->discount) }}</dd></div>
             @endif
+            @if ($b->code_discount)
+                <div class="flex justify-between text-promo"><dt>Kode promo</dt><dd>-{{ Money::rupiah($b->code_discount) }}</dd></div>
+            @endif
             <div class="flex justify-between"><dt class="text-muted">Biaya layanan</dt><dd>{{ Money::rupiah($b->service_fee) }}</dd></div>
             @if ($payment?->unique_code)
                 <div class="flex justify-between"><dt class="text-muted">Kode unik</dt><dd>{{ Money::rupiah($payment->unique_code) }}</dd></div>

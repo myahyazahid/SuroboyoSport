@@ -150,10 +150,30 @@
                     </div>
                 </div>
 
+                <div class="mt-3.5">
+                    @if ($promoCode)
+                        <div class="flex items-center justify-between gap-3 rounded-xl border border-promo-line bg-promo-bg px-3.5 py-2.5 text-sm text-promo-text">
+                            <span>Kode <b class="font-mono">{{ $promoCode }}</b> dipakai</span>
+                            <button type="button" wire:click="removePromo" class="text-xs underline">Hapus</button>
+                        </div>
+                    @else
+                        <label for="promo" class="text-sm font-semibold">Kode promo komunitas <span class="font-normal text-muted">(opsional)</span></label>
+                        <div class="mt-1.5 flex gap-2">
+                            <input id="promo" type="text" wire:model="promoInput" wire:keydown.enter.prevent="applyPromo" autocomplete="off" placeholder="Contoh: FUTSALITS"
+                                class="h-12 min-w-0 flex-1 rounded-xl border border-line2 bg-surface px-3.5 font-mono text-[15px] uppercase outline-none focus:border-brand">
+                            <button type="button" wire:click="applyPromo" class="btn-secondary h-12 shrink-0 px-4 text-sm" wire:loading.attr="disabled" wire:target="applyPromo">Pakai</button>
+                        </div>
+                        @if ($promoError) <p class="mt-1 text-xs text-danger">{{ $promoError }}</p> @endif
+                    @endif
+                </div>
+
                 <dl class="mt-5 flex flex-col gap-2 rounded-xl border border-line bg-surface p-4 text-sm">
                     <div class="flex justify-between"><dt class="text-muted">Sewa lapangan {{ count($picked) }} jam</dt><dd>{{ Money::rupiah($quote['court_price']) }}</dd></div>
                     @if ($quote['discount'])
                         <div class="flex justify-between text-promo"><dt>Promo jam sepi</dt><dd>-{{ Money::rupiah($quote['discount']) }}</dd></div>
+                    @endif
+                    @if ($quote['code_discount'])
+                        <div class="flex justify-between text-promo"><dt>Kode {{ $promoCode }}</dt><dd>-{{ Money::rupiah($quote['code_discount']) }}</dd></div>
                     @endif
                     <div class="flex justify-between"><dt class="text-muted">Biaya layanan</dt><dd>{{ Money::rupiah($quote['service_fee']) }}</dd></div>
                     <div class="mt-1 flex items-baseline justify-between border-t border-line pt-3">

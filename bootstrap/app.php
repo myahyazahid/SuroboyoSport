@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\ErrorAlerter;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -16,6 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo('/admin/login');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Kirim ringkasan error ke WA admin (dibatasi), selain tetap tercatat di log.
+        $exceptions->report(fn (Throwable $e) => ErrorAlerter::report($e));
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

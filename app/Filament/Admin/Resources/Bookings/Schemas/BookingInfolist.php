@@ -50,6 +50,10 @@ class BookingInfolist
                             ->helperText(fn (Booking $record) => $record->payment?->verified_at?->format('d M Y H:i')),
                         TextEntry::make('payment.reject_reason')->label('Alasan ditolak')->color('danger')
                             ->columnSpanFull()->visible(fn (Booking $record) => filled($record->payment?->reject_reason)),
+                        TextEntry::make('refund_amount')->label('Refund')->color('danger')
+                            ->formatStateUsing(fn ($state) => Money::rupiah($state))
+                            ->helperText(fn (Booking $record) => trim(($record->refunded_at?->format('d M Y H:i') ?? '').' · '.$record->refund_note, ' ·'))
+                            ->columnSpanFull()->visible(fn (Booking $record) => $record->refunded_at !== null),
                         ImageEntry::make('proof')->label('Bukti transfer')->columnSpanFull()
                             ->state(fn (Booking $record) => $record->payment?->proofUrl())
                             ->imageHeight(420)
@@ -68,6 +72,11 @@ class BookingInfolist
                         TextEntry::make('source')->label('Sumber')
                             ->formatStateUsing(fn (BookingSource $state) => $state->label()),
                         TextEntry::make('court_price')->label('Sewa lapangan')->formatStateUsing(fn ($state) => Money::rupiah($state)),
+                        TextEntry::make('discount')->label('Promo jam sepi (venue)')->formatStateUsing(fn ($state) => Money::rupiah($state))
+                            ->visible(fn (Booking $record) => $record->discount > 0),
+                        TextEntry::make('code_discount')->label('Kode promo (platform)')
+                            ->formatStateUsing(fn ($state, Booking $record) => $record->promoCode?->code.' · -'.Money::rupiah($state))
+                            ->visible(fn (Booking $record) => $record->code_discount > 0),
                         TextEntry::make('service_fee')->label('Biaya layanan')->formatStateUsing(fn ($state) => Money::rupiah($state)),
                         TextEntry::make('commission')->label('Komisi platform')->formatStateUsing(fn ($state) => Money::rupiah($state)),
                         TextEntry::make('created_at')->label('Dibuat')->dateTime('d M Y H:i'),

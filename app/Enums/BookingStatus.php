@@ -11,6 +11,9 @@ enum BookingStatus: string
     case Expired = 'expired';
     case Cancelled = 'cancelled';
 
+    /** Booking lunas yang uangnya dikembalikan ke pemain. Slot dilepas, tidak masuk settlement. */
+    case Refunded = 'refunded';
+
     /** Slot ditutup staf venue (perawatan, acara, dll.). Bukan booking pemain. */
     case Blocked = 'blocked';
 
@@ -24,6 +27,7 @@ enum BookingStatus: string
             self::Expired => 'Kedaluwarsa',
             self::Cancelled => 'Dibatalkan',
             self::Blocked => 'Diblokir',
+            self::Refunded => 'Refund',
         };
     }
 
