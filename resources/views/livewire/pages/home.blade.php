@@ -1,11 +1,11 @@
 <div>
     <header class="bg-brand px-4 pb-3.5 pt-4 text-on-brand">
         <div class="flex items-center gap-2">
-            <label class="flex h-[42px] min-w-0 flex-1 items-center gap-2 rounded-md bg-white px-3">
+            <form action="{{ route('venues.index') }}" method="get" role="search" class="flex h-[42px] min-w-0 flex-1 items-center gap-2 rounded-md bg-white px-3">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6A4DFF" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-                <input type="search" aria-label="Cari lapangan" placeholder="Cari futsal, padel, nama venue…"
+                <input type="search" name="q" aria-label="Cari lapangan" placeholder="Cari nama venue atau kecamatan…"
                        class="min-w-0 flex-1 border-0 bg-transparent text-sm font-medium text-[#140E2E] outline-none placeholder:text-[#140E2E]/55">
-            </label>
+            </form>
 
             <button type="button" onclick="window.ssToggleTheme()" aria-label="Ganti tema terang/gelap" title="Ganti tema"
                     class="flex size-[42px] items-center justify-center rounded-md bg-white/15 text-white transition hover:bg-white/25">
@@ -37,10 +37,10 @@
         <p class="eyebrow">// Pilih olahraga</p>
         <div class="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
             @foreach ($sports as $sport)
-                <span wire:key="sport-{{ $sport['key'] }}"
-                      class="inline-flex h-9 shrink-0 items-center rounded-full border border-line2 px-4 text-[13px] font-medium text-soft">
-                    {{ $sport['label'] }}
-                </span>
+                <a href="{{ route('venues.index', ['olahraga' => $sport->value]) }}" wire:navigate wire:key="sport-{{ $sport->value }}"
+                   class="inline-flex h-9 shrink-0 items-center rounded-full border border-line2 px-4 text-[13px] font-medium text-soft">
+                    {{ $sport->label() }}
+                </a>
             @endforeach
         </div>
     </section>
@@ -51,8 +51,18 @@
                 <p class="eyebrow">// Slot kosong hari ini</p>
                 <h1 class="mt-1 font-display text-xl font-semibold tracking-[-0.02em]">Venue di sekitarmu</h1>
             </div>
+            @if ($venues->isNotEmpty())
+                <a href="{{ route('venues.index') }}" wire:navigate class="text-[13px] font-semibold text-label">Lihat semua</a>
+            @endif
         </div>
 
+        @if ($venues->isNotEmpty())
+            <div class="mt-3 flex flex-col gap-3">
+                @foreach ($venues as $venue)
+                    <x-venue-card :venue="$venue" wire:key="home-venue-{{ $venue->id }}" />
+                @endforeach
+            </div>
+        @else
         <div class="card mt-3 p-5 text-center">
             <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-free-bg text-cyan">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h4M17 12h4"/><circle cx="12" cy="12" r="2.5"/></svg>
@@ -60,6 +70,7 @@
             <p class="mt-3 font-display text-base font-semibold">Venue mitra segera tampil di sini</p>
             <p class="mx-auto mt-1 max-w-[280px] text-[13px] text-muted">Kami sedang menyiapkan venue pilot. Nanti kamu bisa cek slot kosong dan booking tanpa chat satu per satu.</p>
         </div>
+        @endif
     </section>
 
     <section class="px-4 pt-6">

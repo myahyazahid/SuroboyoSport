@@ -14,7 +14,17 @@ Bagian Tahap 0 yang berupa kode dan desain sudah selesai (PRD, desain 7 layar, t
 - [ ] **Uji klik desain** dengan 3 pemain dan 2 penjaga venue. Catat bagian yang membingungkan.
 - [ ] **Pilih gateway WA** untuk konfirmasi booking (Tahap 5).
 
-Baris `CONTOH` di tiap CSV hanya contoh format. Di Tahap 2 akan ada perintah impor supaya data dari sheet tim bisa langsung masuk database.
+Baris `CONTOH` di tiap CSV hanya contoh format dan dilewati saat impor.
+
+## Impor ke database
+
+Unduh ketiga sheet sebagai CSV ke satu folder di server (di luar repo), lalu jalankan:
+
+```bash
+php artisan pilot:import /path/ke/folder-csv
+```
+
+Perintah ini aman diulang: venue dicocokkan dari nama, lapangan dari nama per venue, dan harga lapangan diganti sesuai `harga.csv`. Kalau `email_staf` diisi, akun staf venue dibuat dan kata sandinya tampil sekali di terminal. Kirim ke penjaga venue lalu minta ganti.
 
 ## Selesai kalau
 
