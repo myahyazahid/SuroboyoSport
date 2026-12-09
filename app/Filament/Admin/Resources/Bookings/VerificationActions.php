@@ -32,7 +32,7 @@ class VerificationActions
             ->requiresConfirmation()
             ->modalHeading(fn (Booking $record): string => "Approve booking {$record->code}?")
             ->modalDescription(fn (Booking $record): string => 'Pastikan mutasi rekening menunjukkan transfer sebesar '
-                .Money::rupiah($record->payment?->amount).'. Booking akan berstatus lunas.')
+                .Money::rupiah($record->payment?->amount).'. Booking akan berstatus lunas, lalu pemain menerima WA berisi e-tiket.')
             ->modalSubmitActionLabel('Ya, sudah masuk')
             ->action(function (Booking $record, PaymentService $payments): void {
                 try {
@@ -52,7 +52,7 @@ class VerificationActions
             ->color('danger')
             ->visible(fn (Booking $record): bool => $record->status === BookingStatus::AwaitingVerification)
             ->modalHeading(fn (Booking $record): string => "Tolak pembayaran {$record->code}")
-            ->modalDescription('Slot akan dilepas dan pemain melihat alasan ini di halaman booking-nya.')
+            ->modalDescription('Slot akan dilepas dan pemain menerima alasan ini lewat WA dan di halaman booking-nya.')
             ->schema([
                 Select::make('preset')->label('Alasan')
                     ->options(array_combine(self::REJECT_REASONS, self::REJECT_REASONS) + ['lainnya' => 'Lainnya…'])

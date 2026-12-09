@@ -18,6 +18,8 @@ use InvalidArgumentException;
 /** Pembayaran manual: pemain unggah bukti, admin menyetujui atau menolak. */
 class PaymentService
 {
+    public function __construct(private BookingNotifier $notifier) {}
+
     public function submitProof(Booking $booking, UploadedFile $file): Payment
     {
         $booking->refresh();
@@ -44,6 +46,7 @@ class PaymentService
         });
 
         $this->notifyAdmins($booking);
+        $this->notifier->proofSubmitted($booking);
 
         return $payment;
     }
@@ -59,6 +62,7 @@ class PaymentService
                 'verified_at' => now(),
             ]);
             $booking->update(['status' => BookingStatus::Paid, 'paid_at' => now(), 'expires_at' => null]);
+            $this->notifier->bookingPaid($booking);
         });
     }
 
@@ -75,6 +79,8 @@ class PaymentService
             ]);
             $booking->slots()->delete();
             $booking->update(['status' => BookingStatus::Rejected, 'expires_at' => null]);
+            $booking->unsetRelation('payment');
+            $this->notifier->paymentRejected($booking);
         });
     }
 
@@ -87,7 +93,7 @@ class PaymentService
         }
     }
 
-    /** Lonceng notifikasi di panel admin (WA ke grup admin menyusul bersama gateway WA). */
+    /** Lonceng notifikasi di panel admin. WA ke admin dikirim lewat BookingNotifier. */
     private function notifyAdmins(Booking $booking): void
     {
         $booking->loadMissing(['venue', 'payment']);

@@ -38,8 +38,19 @@
         @elseif ($b->status === BookingStatus::Paid)
             <div class="mt-3 rounded-xl bg-ok-bg p-4 text-ok">
                 <p class="font-semibold">Pembayaran lunas. Sampai ketemu di lapangan!</p>
-                <p class="mt-1 text-sm">Tunjukkan kode booking <b class="font-mono">{{ $b->code }}</b> ke penjaga venue saat datang.</p>
+                <p class="mt-1 text-sm">Tunjukkan e-tiket atau kode booking <b class="font-mono">{{ $b->code }}</b> ke penjaga venue saat datang. Link e-tiket juga kami kirim ke WhatsApp-mu.</p>
             </div>
+            {{-- E-tiket selalu tersedia di sini, walau WA gagal terkirim. --}}
+            <a href="{{ $b->ticketUrl() }}" wire:navigate class="card mt-3 flex items-center gap-4 p-4">
+                <div class="w-[88px] shrink-0 rounded-lg bg-white p-1.5 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full">{!! \App\Support\QrCode::svg($b->ticketUrl()) !!}</div>
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold">E-tiket kamu</p>
+                    <p class="mt-0.5 text-sm text-muted">Buka untuk ditunjukkan ke penjaga venue.</p>
+                    <span class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand">Buka e-tiket
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </span>
+                </div>
+            </a>
         @elseif ($b->status === BookingStatus::Rejected)
             <div class="mt-3 rounded-xl bg-danger-bg p-4 text-danger">
                 <p class="font-semibold">Pembayaran ditolak</p>
