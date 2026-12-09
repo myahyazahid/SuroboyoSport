@@ -64,12 +64,9 @@
 
     <section class="px-4 pt-6">
         <p class="eyebrow">// Pilih olahraga</p>
-        <div class="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+        <div class="mt-3 grid grid-cols-4 gap-2">
             @foreach ($sports as $sport)
-                <a href="{{ route('venues.index', ['olahraga' => $sport->value]) }}" wire:navigate wire:key="sport-{{ $sport->value }}"
-                   class="inline-flex h-9 shrink-0 items-center rounded-full border border-line2 px-4 text-[13px] font-medium text-soft">
-                    {{ $sport->label() }}
-                </a>
+                <x-sport-card :sport="$sport" :href="route('venues.index', ['olahraga' => $sport->value])" wire:navigate wire:key="sport-{{ $sport->value }}" />
             @endforeach
         </div>
     </section>
