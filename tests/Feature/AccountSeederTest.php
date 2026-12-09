@@ -4,9 +4,12 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Filament\Support\Auth\Login;
+use App\Models\Court;
+use App\Models\Promo;
 use App\Models\User;
 use App\Models\Venue;
 use Database\Seeders\AccountSeeder;
+use Database\Seeders\DatabaseSeeder;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -82,5 +85,19 @@ class AccountSeederTest extends TestCase
             ->call('authenticate')
             ->assertHasFormErrors(['email']);
         $this->assertGuest();
+    }
+
+    public function test_db_seed_biasa_bisa_dijalankan_berulang(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $counts = [User::count(), Venue::count(), Court::count(), Promo::count()];
+
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertSame($counts, [User::count(), Venue::count(), Court::count(), Promo::count()]);
+        $this->assertSame(4, Venue::count());
+        $this->assertSame(UserRole::Admin, User::where('username', 'superadmin')->first()->role);
+        $this->assertNotNull(User::where('username', 'vendor')->value('venue_id'));
+        $this->assertNotNull(User::where('email', 'mitra@suroboyosport.test')->value('venue_id'));
     }
 }
