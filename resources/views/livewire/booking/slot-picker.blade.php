@@ -82,7 +82,7 @@
                         @class([
                             'relative h-[52px] rounded-xl border text-center transition-colors',
                             'cursor-not-allowed border-off bg-off text-muted2 line-through' => $slot['state'] !== 'free',
-                            'border-[#A78BFA] bg-brand text-on-brand' => $on,
+                            'border-[#B4A6FC] bg-brand text-on-brand' => $on,
                             'border-promo-line bg-promo-bg text-promo-text hover:border-promo' => $promo && ! $on,
                             'border-free-line bg-free-bg text-free hover:border-cyan' => $slot['state'] === 'free' && ! $on && ! $promo,
                         ])>
