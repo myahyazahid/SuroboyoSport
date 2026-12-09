@@ -60,5 +60,10 @@
             <circle cx="21.5" cy="23.5" r="2.4" fill="#7A3E00"/>
             <circle cx="30.5" cy="31.5" r="2.4" fill="#7A3E00"/>
             @break
+        @case('help')
+            <circle cx="24" cy="24" r="18" fill="#38BDF8"/>
+            <path d="M19 19a5 5 0 1 1 7 4.6c-1.3.6-2 1.6-2 3V28" stroke="#FFFFFF" stroke-width="3.2"/>
+            <circle cx="24" cy="34" r="2.2" fill="#FFFFFF"/>
+            @break
     @endswitch
 </svg>

@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\PlayerAccountService;
 use App\Support\Phone;
 use App\Support\PlayerAuth;
+use App\Support\SupportContact;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -137,6 +138,8 @@ class Account extends Component
             'player' => $player,
             'staff' => $staff,
             'googleEnabled' => PlayerAuth::googleEnabled(),
+            'chatUrl' => SupportContact::chatUrl(),
+            'supportHours' => SupportContact::hours(),
             'deviceBookings' => count(session('bookings', [])),
             'stats' => $player ? [
                 'total' => $player->bookings()->count(),
