@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PaymentProofController;
+use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\SettlementProofController;
 use App\Http\Controllers\VenueReferralController;
 use App\Livewire\Pages\BookingIndex;
@@ -18,5 +19,7 @@ Route::get('/v/{venue:slug}', VenueReferralController::class)->name('venues.refe
 Route::livewire('/booking', BookingIndex::class)->name('bookings.index');
 Route::livewire('/booking/{booking:code}', BookingShow::class)->name('bookings.show');
 Route::livewire('/tiket/{booking:ticket_token}', TicketShow::class)->name('tickets.show');
+Route::post('/webhooks/payment/{gateway}', PaymentWebhookController::class)
+    ->middleware('throttle:120,1')->name('webhooks.payment');
 Route::get('/bukti-bayar/{payment}', PaymentProofController::class)->middleware('auth')->name('payments.proof');
 Route::get('/bukti-settlement/{settlement}', SettlementProofController::class)->middleware('auth')->name('settlements.proof');

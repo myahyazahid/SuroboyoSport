@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\BookingSource;
 use App\Enums\BookingStatus;
+use App\Enums\PaymentStatus;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -157,6 +158,12 @@ class Booking extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /** Ada uang QRIS yang masuk tapi harus dikembalikan (bayar telat / bayar dobel). */
+    public function hasRefundDue(): bool
+    {
+        return $this->payments()->where('status', PaymentStatus::RefundDue)->exists();
     }
 
     public function isHoldActive(): bool

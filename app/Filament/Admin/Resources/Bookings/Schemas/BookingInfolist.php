@@ -4,6 +4,8 @@ namespace App\Filament\Admin\Resources\Bookings\Schemas;
 
 use App\Enums\BookingSource;
 use App\Enums\BookingStatus;
+use App\Enums\PaymentMethod;
+use App\Enums\PaymentStatus;
 use App\Enums\WaMessageStatus;
 use App\Enums\WaMessageType;
 use App\Models\Booking;
@@ -35,18 +37,33 @@ class BookingInfolist
                             ->color(fn (BookingStatus $state): string => match ($state) {
                                 BookingStatus::AwaitingPayment, BookingStatus::AwaitingVerification => 'warning',
                                 BookingStatus::Paid => 'success',
-                                BookingStatus::Rejected => 'danger',
+                                BookingStatus::Rejected, BookingStatus::NeedsRefund => 'danger',
                                 default => 'gray',
                             }),
-                        TextEntry::make('payment.unique_code')->label('Kode unik'),
+                        TextEntry::make('payment.method')->label('Metode')
+                            ->formatStateUsing(fn (PaymentMethod $state) => $state->label())
+                            ->helperText(fn (Booking $record) => $record->payment?->gateway_reference
+                                ? 'Order '.$record->payment->gateway_reference.' · '.$record->payment->gateway : null),
+                        TextEntry::make('payment.unique_code')->label('Kode unik')
+                            ->visible(fn (Booking $record) => ! $record->payment?->isGateway()),
+                        TextEntry::make('payment.paid_at')->label('Dibayar (gateway)')->dateTime('d M Y H:i:s')
+                            ->visible(fn (Booking $record) => $record->payment?->isGateway()),
+                        TextEntry::make('refund_due')->label('Perlu dikembalikan')->color('danger')->weight('bold')->columnSpanFull()
+                            ->state(fn (Booking $record) => Money::rupiah((int) $record->payments()->where('status', PaymentStatus::RefundDue)->sum('amount')))
+                            ->helperText(fn (Booking $record) => $record->status === BookingStatus::NeedsRefund
+                                ? 'QRIS dibayar setelah slot dilepas dan slotnya sudah diambil orang lain. Transfer balik ke pemain, lalu klik "Tandai refund".'
+                                : 'Booking ini dibayar dua kali. Kembalikan kelebihannya, lalu klik "Kembalikan bayar dobel".')
+                            ->visible(fn (Booking $record) => $record->hasRefundDue()),
                         TextEntry::make('payment.submitted_at')->label('Bukti diunggah')
-                            ->dateTime('d M Y H:i')->placeholder('Belum ada'),
+                            ->dateTime('d M Y H:i')->placeholder('Belum ada')
+                            ->visible(fn (Booking $record) => ! $record->payment?->isGateway()),
                         TextEntry::make('expires_at')->label('Batas')
                             ->dateTime('d M Y H:i')
                             ->color(fn (Booking $record) => $record->isVerificationOverdue() ? 'danger' : null)
                             ->helperText(fn (Booking $record) => $record->isVerificationOverdue() ? 'Lewat batas verifikasi, pemain menunggu.' : null)
                             ->placeholder('–'),
-                        TextEntry::make('payment.verifier.name')->label('Diverifikasi oleh')->placeholder('–')
+                        TextEntry::make('payment.verifier.name')->label('Diverifikasi oleh')
+                            ->placeholder(fn (Booking $record) => $record->payment?->isGateway() && $record->payment->paid_at ? 'Otomatis (webhook QRIS)' : '–')
                             ->helperText(fn (Booking $record) => $record->payment?->verified_at?->format('d M Y H:i')),
                         TextEntry::make('payment.reject_reason')->label('Alasan ditolak')->color('danger')
                             ->columnSpanFull()->visible(fn (Booking $record) => filled($record->payment?->reject_reason)),
@@ -55,6 +72,7 @@ class BookingInfolist
                             ->helperText(fn (Booking $record) => trim(($record->refunded_at?->format('d M Y H:i') ?? '').' · '.$record->refund_note, ' ·'))
                             ->columnSpanFull()->visible(fn (Booking $record) => $record->refunded_at !== null),
                         ImageEntry::make('proof')->label('Bukti transfer')->columnSpanFull()
+                            ->visible(fn (Booking $record) => ! $record->payment?->isGateway())
                             ->state(fn (Booking $record) => $record->payment?->proofUrl())
                             ->imageHeight(420)
                             ->url(fn (Booking $record) => $record->payment?->proofUrl(), shouldOpenInNewTab: true)

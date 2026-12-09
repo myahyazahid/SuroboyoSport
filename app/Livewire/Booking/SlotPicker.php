@@ -11,11 +11,15 @@ use App\Models\Promo;
 use App\Models\PromoCode;
 use App\Models\Venue;
 use App\Services\BookingService;
+use App\Services\Payments\PaymentGatewayException;
 use App\Services\PromoCodeService;
+use App\Services\QrisPaymentService;
+use App\Support\PaymentMethods;
 use App\Support\Phone;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
+use InvalidArgumentException;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
@@ -54,6 +58,9 @@ class SlotPicker extends Component
 
     public ?string $promoError = null;
 
+    /** gateway = QRIS otomatis, manual = transfer + upload bukti. */
+    public string $method = 'manual';
+
     public function mount(Venue $venue): void
     {
         $this->venueId = $venue->id;
@@ -64,6 +71,7 @@ class SlotPicker extends Component
         $this->date = today()->toDateString();
         $this->name = (string) session('customer.name', '');
         $this->phone = (string) session('customer.phone_display', '');
+        $this->method = PaymentMethods::qrisEnabled() ? 'gateway' : 'manual';
     }
 
     /** @return Collection<int, Court> */
@@ -239,7 +247,7 @@ class SlotPicker extends Component
         $this->resetErrorBag();
     }
 
-    public function book(BookingService $service)
+    public function book(BookingService $service, QrisPaymentService $qris)
     {
         $this->validate([
             'name' => ['required', 'string', 'min:2', 'max:60'],
@@ -278,6 +286,16 @@ class SlotPicker extends Component
             'customer.phone_display' => Phone::display($phone),
         ]);
         session()->push('bookings', $booking->code);
+
+        $wantsQris = PaymentMethods::qrisEnabled() && ($this->method === 'gateway' || ! PaymentMethods::manualEnabled());
+        if ($wantsQris) {
+            try {
+                $qris->start($booking);
+            } catch (PaymentGatewayException|InvalidArgumentException) {
+                // Booking tetap aman; pemain bisa coba buat QRIS lagi atau transfer manual di halaman bayar.
+                session()->flash('payment_notice', 'QRIS otomatis sedang gangguan. Coba lagi sebentar, atau bayar dengan transfer manual.');
+            }
+        }
 
         return $this->redirectRoute('bookings.show', $booking, navigate: true);
     }

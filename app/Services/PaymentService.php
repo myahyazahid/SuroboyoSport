@@ -92,7 +92,9 @@ class PaymentService
     {
         $booking->refresh();
 
-        if ($booking->status !== BookingStatus::Paid || ! $booking->source->isOnline()) {
+        $needsRefund = $booking->status === BookingStatus::NeedsRefund;
+
+        if (! $needsRefund && ($booking->status !== BookingStatus::Paid || ! $booking->source->isOnline())) {
             throw new InvalidArgumentException('Hanya booking online yang sudah lunas yang bisa ditandai refund.');
         }
 
@@ -100,7 +102,8 @@ class PaymentService
             throw new InvalidArgumentException('Booking ini sudah masuk settlement yang ditransfer ke venue. Selesaikan selisihnya dengan venue secara manual.');
         }
 
-        $paid = (int) ($booking->payment?->amount ?? $booking->total);
+        $paid = (int) ($booking->payments()->whereIn('status', [PaymentStatus::Approved, PaymentStatus::RefundDue])->latest('id')->value('amount')
+            ?? $booking->payment?->amount ?? $booking->total);
         if ($amount < 1 || $amount > $paid) {
             throw new InvalidArgumentException('Nominal refund harus antara Rp1 dan '.Money::rupiah($paid).'.');
         }
@@ -117,11 +120,35 @@ class PaymentService
                 'refunded_by' => $admin->id,
                 'settlement_id' => null,
             ]);
+            $this->closeRefundDue($booking, $admin, $note);
 
             if ($settlement) {
                 app(SettlementService::class)->recalculate($settlement);
             }
         });
+    }
+
+    /**
+     * Pembayaran QRIS ganda (booking sudah lunas lewat pembayaran lain) sudah dikembalikan
+     * ke pemain. Booking-nya sendiri tetap lunas.
+     */
+    public function resolveDuplicate(Booking $booking, User $admin, string $note): void
+    {
+        if (! $booking->hasRefundDue()) {
+            throw new InvalidArgumentException('Tidak ada pembayaran yang perlu dikembalikan di booking ini.');
+        }
+
+        $this->closeRefundDue($booking, $admin, $note);
+    }
+
+    private function closeRefundDue(Booking $booking, User $admin, string $note): void
+    {
+        $booking->payments()->where('status', PaymentStatus::RefundDue)->update([
+            'status' => PaymentStatus::Void,
+            'reject_reason' => str('Dikembalikan: '.$note)->limit(250)->toString(),
+            'verified_by' => $admin->id,
+            'verified_at' => now(),
+        ]);
     }
 
     private function assertAwaitingVerification(Booking $booking): void

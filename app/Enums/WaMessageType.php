@@ -10,6 +10,8 @@ enum WaMessageType: string
     case AdminNewProof = 'admin_new_proof';
     case SettlementTransferred = 'settlement_transferred';
     case ErrorAlert = 'error_alert';
+    case LatePayment = 'late_payment';
+    case AdminRefundDue = 'admin_refund_due';
 
     public function label(): string
     {
@@ -20,6 +22,8 @@ enum WaMessageType: string
             self::AdminNewProof => 'Admin · bukti transfer baru',
             self::SettlementTransferred => 'Venue · settlement ditransfer',
             self::ErrorAlert => 'Admin · error aplikasi',
+            self::LatePayment => 'Pemain · bayar telat, refund',
+            self::AdminRefundDue => 'Admin · pembayaran perlu dikembalikan',
         };
     }
 }

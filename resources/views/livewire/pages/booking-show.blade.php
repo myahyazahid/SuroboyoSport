@@ -3,12 +3,14 @@
     use App\Support\IndoDate;
     use App\Support\Money;
     use App\Support\Phone;
+    use App\Support\PaymentMethods;
     use App\Support\PlatformPayment;
     $b = $booking;
     $waiting = $b->isHoldActive();
     $payment = $b->payment;
+    $qrActive = $waiting && $payment?->hasActiveQr();
 @endphp
-<div wire:poll.15s="refreshStatus">
+<div @if ($qrActive) wire:poll.5s="refreshStatus" @else wire:poll.15s="refreshStatus" @endif>
     <header class="flex items-center gap-3 px-5 pt-5">
         <a href="{{ route('venues.show', $b->venue) }}" wire:navigate aria-label="Kembali ke venue" class="flex size-11 items-center justify-center rounded-md border border-line bg-surface text-ink">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
@@ -59,6 +61,13 @@
                 @endif
                 <p class="mt-1 text-sm">Slot sudah dilepas. Kalau kamu yakin sudah transfer, hubungi admin dengan menyebut kode {{ $b->code }}.</p>
             </div>
+        @elseif ($b->status === BookingStatus::NeedsRefund)
+            <div class="mt-3 rounded-xl bg-promo-bg p-4 text-promo-text">
+                <p class="font-semibold">Pembayaran diterima, tapi slot sudah tidak tersedia</p>
+                <p class="mt-1 text-sm">Pembayaran QRIS masuk setelah batas waktu dan jam ini sudah dibooking orang lain. Uangmu dikembalikan <b>penuh</b>; admin akan menghubungimu lewat WhatsApp untuk tujuan refund.</p>
+            </div>
+        @elseif ($b->status === BookingStatus::Refunded)
+            <p class="mt-3 rounded-xl border border-line bg-surface p-4 text-sm text-muted">Booking ini sudah direfund{{ $b->refund_amount ? ' sebesar '.Money::rupiah($b->refund_amount) : '' }}.</p>
         @elseif ($b->status === BookingStatus::Expired)
             <p class="mt-3 rounded-xl border border-line bg-surface p-4 text-sm text-muted">Waktu pembayaran habis dan slot sudah dilepas. Kamu bisa booking ulang kalau jamnya masih kosong.</p>
         @elseif ($b->status === BookingStatus::Cancelled)
@@ -90,7 +99,7 @@
                 <div class="flex justify-between text-promo"><dt>Kode promo</dt><dd>-{{ Money::rupiah($b->code_discount) }}</dd></div>
             @endif
             <div class="flex justify-between"><dt class="text-muted">Biaya layanan</dt><dd>{{ Money::rupiah($b->service_fee) }}</dd></div>
-            @if ($payment?->unique_code)
+            @if ($payment?->unique_code && ! $payment->isGateway())
                 <div class="flex justify-between"><dt class="text-muted">Kode unik</dt><dd>{{ Money::rupiah($payment->unique_code) }}</dd></div>
             @endif
             <div class="mt-1 flex items-baseline justify-between border-t border-line pt-3">
@@ -104,6 +113,55 @@
         <section class="px-5 pt-4" id="bayar">
             <h2 class="font-display text-lg font-semibold">Cara bayar</h2>
 
+            @if (session('payment_notice'))
+                <p role="alert" class="mt-3 rounded-xl border border-promo-line bg-promo-bg p-3 text-sm text-promo-text">{{ session('payment_notice') }}</p>
+            @endif
+
+            @if ($qrActive)
+                <div class="card mt-3 p-4 text-center" wire:key="qr-{{ $payment->id }}">
+                    <p class="eyebrow text-left">QRIS otomatis · semua e-wallet & m-banking</p>
+                    <div class="mx-auto mt-3 w-full max-w-[260px] rounded-xl bg-white p-2 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full">
+                        @if ($payment->qr_string)
+                            {!! \App\Support\QrCode::svg($payment->qr_string) !!}
+                        @else
+                            <img src="{{ $payment->qr_url }}" alt="Kode QRIS pembayaran booking {{ $b->code }}" class="w-full">
+                        @endif
+                    </div>
+                    <p class="mt-3 text-sm text-muted">Total bayar</p>
+                    <p class="font-display text-[28px] font-semibold tracking-[-0.01em]">{{ Money::rupiah($payment->amount) }}</p>
+                    <ol class="mt-3 space-y-1 text-left text-sm text-muted">
+                        <li>1. Buka GoPay, OVO, DANA, ShopeePay, atau m-banking.</li>
+                        <li>2. Pilih bayar / scan QRIS, arahkan ke kode di atas. Bisa juga screenshot lalu unggah dari galeri.</li>
+                        <li>3. Bayar. Nominal sudah terisi otomatis.</li>
+                    </ol>
+                    <p class="mt-3 flex items-center justify-center gap-2 rounded-lg bg-surface2 px-3 py-2 text-sm">
+                        <span class="relative flex size-2.5" aria-hidden="true"><span class="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60"></span><span class="relative inline-flex size-2.5 rounded-full bg-brand"></span></span>
+                        Menunggu pembayaran. Halaman ini berubah sendiri begitu lunas.
+                    </p>
+                    @if (PaymentMethods::canSimulate())
+                        <button type="button" wire:click="simulatePaid" class="btn-secondary mt-3 h-11 w-full text-sm">Simulasikan bayar (mode uji)</button>
+                    @endif
+                </div>
+                @if ($error) <p class="mt-2 text-xs text-danger">{{ $error }}</p> @endif
+                @if (PaymentMethods::manualEnabled())
+                    <button type="button" wire:click="payManually" class="mt-3 h-11 w-full text-sm font-semibold text-brand underline">Bayar dengan transfer manual saja</button>
+                @endif
+            @else
+            @if (PaymentMethods::qrisEnabled())
+                <div class="card mt-3 flex items-center gap-3 p-4">
+                    <div class="min-w-0 flex-1">
+                        <p class="font-semibold">Bayar pakai QRIS otomatis</p>
+                        <p class="mt-0.5 text-xs text-muted">Lunas dalam hitungan detik, tanpa upload bukti.</p>
+                    </div>
+                    <button type="button" wire:click="payWithQris" class="btn-primary h-11 shrink-0 px-4 text-sm" wire:loading.attr="disabled" wire:target="payWithQris">
+                        <span wire:loading.remove wire:target="payWithQris">Tampilkan QRIS</span>
+                        <span wire:loading wire:target="payWithQris">Membuat…</span>
+                    </button>
+                </div>
+                @if ($error && ! PaymentMethods::manualEnabled()) <p class="mt-2 text-xs text-danger">{{ $error }}</p> @endif
+            @endif
+
+            @if (PaymentMethods::manualEnabled() && ! $payment->isGateway())
             <div class="card mt-3 p-4" x-data="{ copied: null, copy(v, k) { navigator.clipboard?.writeText(v); this.copied = k; setTimeout(() => this.copied = null, 1500) } }">
                 <p class="text-sm text-muted">Transfer <b class="text-ink">tepat</b> sebesar</p>
                 <div class="mt-1 flex items-center justify-between gap-3">
@@ -170,6 +228,10 @@
                     <span wire:loading wire:target="submitProof">Mengirim…</span>
                 </button>
             </form>
+            @elseif (PaymentMethods::manualEnabled())
+                <button type="button" wire:click="payManually" class="mt-3 h-11 w-full text-sm font-semibold text-brand underline">Bayar dengan transfer manual</button>
+            @endif
+            @endif
 
             <button type="button" wire:click="cancel" wire:confirm="Batalkan booking ini? Slot akan dilepas."
                 class="mt-4 h-11 w-full text-sm text-muted underline">Batalkan booking</button>

@@ -130,15 +130,15 @@ Opsi pembayaran pertama, dipakai saat pilot.
 
 Dikerjakan terakhir. Setelah selesai, pemain bisa memilih **2 opsi**: QRIS otomatis atau transfer manual.
 
-- [ ] Pilih payment gateway (Midtrans / Xendit), daftar akun, lengkapi KYC
+- [ ] Pilih payment gateway, daftar akun, lengkapi KYC (kode sudah siap untuk **Midtrans**; driver lain bisa ditambah di `app/Services/Payments`)
 - [ ] Tanyakan ke PG soal alur dana untuk marketplace (sub-akun / split payment) agar sesuai aturan
-- [ ] Integrasi di sandbox: buat tagihan QRIS, tampilkan QR + hitung mundur 15 menit
-- [ ] Endpoint webhook dengan cek signature, idempoten (webhook ganda tidak membuat booking dobel)
-- [ ] Booking otomatis `lunas` dari webhook, lalu kirim WA + e-tiket seperti alur manual
-- [ ] Halaman checkout: pilihan metode **QRIS otomatis** (disarankan) atau **Transfer manual**
-- [ ] Admin bisa menyalakan/mematikan tiap metode dari pengaturan
-- [ ] Pembayaran telat setelah slot diambil orang lain → tandai refund
-- [ ] Uji di sandbox, lalu go-live dengan transaksi kecil
+- [x] Integrasi: buat tagihan QRIS (Midtrans Core API), tampilkan QR + hitung mundur 15 menit. Lokal pakai `PAYMENT_GATEWAY=fake` + tombol simulasi
+- [x] Endpoint webhook `/webhooks/payment/midtrans` dengan cek signature, idempoten (webhook ganda tidak membuat booking dobel). Cadangan: halaman booking cek status langsung ke gateway
+- [x] Booking otomatis `lunas` dari webhook, lalu kirim WA + e-tiket seperti alur manual
+- [x] Halaman checkout: pilihan metode **QRIS otomatis** (disarankan) atau **Transfer manual**; bisa pindah metode di halaman bayar. Gateway gangguan → otomatis jatuh ke transfer manual
+- [x] Admin bisa menyalakan/mematikan tiap metode dari Pengaturan pembayaran (minimal satu aktif)
+- [x] Pembayaran telat: slot dipasang lagi kalau masih kosong; kalau sudah diambil orang lain → status **Perlu refund** + WA ke pemain & admin. Bayar dobel → ditandai perlu dikembalikan
+- [ ] Uji di sandbox, lalu go-live dengan transaksi kecil (langkah: `docs/deploy.md` bagian 16)
 
 **Selesai kalau:** pembayaran QRIS otomatis lunas tanpa campur tangan admin, dan opsi manual tetap berjalan.
 

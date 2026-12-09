@@ -61,6 +61,48 @@ class BookingNotifier
         $this->queue($booking, WaMessageType::AdminNewProof, $target, $text);
     }
 
+    /** QRIS dibayar setelah slot dilepas dan slotnya sudah diambil orang lain. */
+    public function latePayment(Booking $booking): void
+    {
+        $booking->loadMissing(['venue', 'court']);
+
+        $text = implode("\n", [
+            "Halo {$booking->customer_name}, pembayaran QRIS untuk booking *{$booking->code}* sudah kami terima.",
+            '',
+            'Sayangnya pembayaran masuk setelah batas waktu, dan slot '.$this->schedule($booking)." di {$booking->venue->name} sudah tidak tersedia.",
+            '',
+            'Uangmu akan dikembalikan *penuh*. Admin Suroboyo Sport akan menghubungimu lewat WA ini untuk nomor rekening / e-wallet tujuan refund.',
+            '',
+            'Detail: '.route('bookings.show', $booking),
+            '',
+            '_Suroboyo Sport_',
+        ]);
+
+        $this->queue($booking, WaMessageType::LatePayment, $booking->customer_phone, $text);
+    }
+
+    /** Ada uang QRIS yang harus dikembalikan / dicek admin. */
+    public function adminRefundDue(Booking $booking, string $reason): void
+    {
+        if (! $target = $this->adminTarget()) {
+            return;
+        }
+
+        $booking->loadMissing('venue');
+        $text = implode("\n", [
+            '*Pembayaran QRIS perlu dicek* ⚠️',
+            '',
+            "Kode: *{$booking->code}*",
+            "Venue: {$booking->venue->name}",
+            "Pemesan: {$booking->customer_name} (".Phone::display($booking->customer_phone).')',
+            "Catatan: {$reason}",
+            '',
+            'Detail: '.route('filament.admin.resources.bookings.view', $booking),
+        ]);
+
+        $this->queue($booking, WaMessageType::AdminRefundDue, $target, $text);
+    }
+
     /** Settlement mingguan sudah ditransfer: kabari nomor WA venue. */
     public function settlementTransferred(Settlement $settlement): void
     {

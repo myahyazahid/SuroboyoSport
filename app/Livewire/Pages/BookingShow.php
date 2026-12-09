@@ -5,7 +5,10 @@ namespace App\Livewire\Pages;
 use App\Enums\BookingStatus;
 use App\Models\Booking;
 use App\Services\BookingService;
+use App\Services\Payments\PaymentGatewayException;
 use App\Services\PaymentService;
+use App\Services\QrisPaymentService;
+use App\Support\PaymentMethods;
 use Illuminate\Contracts\View\View;
 use InvalidArgumentException;
 use Livewire\Attributes\Layout;
@@ -31,10 +34,59 @@ class BookingShow extends Component
     }
 
     /** Dipanggil wire:poll dan saat hitung mundur habis. */
-    public function refreshStatus(BookingService $service): void
+    public function refreshStatus(BookingService $service, QrisPaymentService $qris): void
     {
+        $payment = $this->booking->payment()->first();
+
+        // Cadangan kalau webhook gateway telat: tanya status langsung (dibatasi tiap beberapa detik).
+        if ($payment?->isGateway()) {
+            $qris->sync($payment);
+        }
+
         $service->releaseExpiredHolds();
         $this->booking->refresh();
+        $this->booking->unsetRelation('payment');
+    }
+
+    public function payWithQris(QrisPaymentService $qris): void
+    {
+        try {
+            $qris->start($this->booking);
+            $this->reset('error');
+        } catch (PaymentGatewayException) {
+            $this->error = 'QRIS otomatis sedang gangguan. Coba lagi sebentar, atau pakai transfer manual.';
+        } catch (InvalidArgumentException $e) {
+            $this->error = $e->getMessage();
+        }
+
+        $this->booking->refresh();
+        $this->booking->unsetRelation('payment');
+    }
+
+    public function payManually(QrisPaymentService $qris): void
+    {
+        try {
+            $qris->switchToManual($this->booking);
+            $this->reset('error');
+        } catch (InvalidArgumentException $e) {
+            $this->error = $e->getMessage();
+        }
+
+        $this->booking->refresh();
+        $this->booking->unsetRelation('payment');
+    }
+
+    /** Hanya muncul di lokal dengan PAYMENT_GATEWAY=fake. */
+    public function simulatePaid(QrisPaymentService $qris): void
+    {
+        $payment = $this->booking->payment()->first();
+
+        if ($payment?->hasActiveQr() && PaymentMethods::canSimulate()) {
+            $qris->simulatePaid($payment);
+        }
+
+        $this->booking->refresh();
+        $this->booking->unsetRelation('payment');
     }
 
     public function submitProof(PaymentService $payments): void

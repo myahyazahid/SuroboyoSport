@@ -39,17 +39,18 @@ class BookingsTable
                     ->searchable(['customer_name', 'customer_phone']),
                 TextColumn::make('payment.amount')->label('Nominal transfer')
                     ->formatStateUsing(fn ($state): string => Money::rupiah($state))
-                    ->description(fn (Booking $record): string => 'kode unik '.$record->payment?->unique_code)
+                    ->description(fn (Booking $record): string => $record->payment?->isGateway() ? 'QRIS otomatis' : 'kode unik '.$record->payment?->unique_code)
                     ->fontFamily('mono')->searchable(),
                 TextColumn::make('status')->label('Status')->badge()
                     ->formatStateUsing(fn (BookingStatus $state): string => $state->label())
                     ->color(fn (BookingStatus $state): string => match ($state) {
                         BookingStatus::AwaitingPayment, BookingStatus::AwaitingVerification => 'warning',
                         BookingStatus::Paid => 'success',
-                        BookingStatus::Rejected, BookingStatus::Refunded => 'danger',
+                        BookingStatus::Rejected, BookingStatus::Refunded, BookingStatus::NeedsRefund => 'danger',
                         default => 'gray',
                     })
                     ->description(fn (Booking $record): ?string => match (true) {
+                        $record->status === BookingStatus::NeedsRefund => 'QRIS masuk telat, slot sudah diambil',
                         $record->isVerificationOverdue() => 'Lewat batas verifikasi',
                         $record->status === BookingStatus::Refunded => 'Dikembalikan '.Money::rupiah($record->refund_amount),
                         default => null,
