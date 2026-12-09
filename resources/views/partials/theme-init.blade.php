@@ -1,7 +1,7 @@
 {{--
-    Tema terang/gelap. Default terang, pilihan disimpan di localStorage key "ss-theme" (terang | gelap).
-    Dipasang di <head> sebelum CSS supaya halaman tidak berkedip.
-    Di panel Filament, pilihan ini disinkronkan dengan tombol tema bawaan Filament.
+    Tema. Aplikasi pemain selalu terang (tanpa tombol ganti tema).
+    Di panel Filament, pilihan terang/gelap disimpan di localStorage key "ss-theme" (terang | gelap)
+    dan disinkronkan dengan tombol tema bawaan Filament. Dipasang di <head> sebelum CSS supaya tidak berkedip.
 --}}
 <script>
     (function () {
@@ -28,15 +28,9 @@
                 try { localStorage.setItem(KEY, mode === 'dark' ? 'gelap' : 'terang'); } catch (e) {}
             });
         @else
-            root.classList.toggle('th-dark', dark);
-            root.classList.toggle('th-light', !dark);
-            window.ssToggleTheme = function () {
-                var next = root.classList.contains('th-dark') ? 'terang' : 'gelap';
-                try { localStorage.setItem(KEY, next); } catch (e) {}
-                root.classList.toggle('th-dark', next === 'gelap');
-                root.classList.toggle('th-light', next !== 'gelap');
-                document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'gelap' ? '#140F2A' : '#6A4DFF');
-            };
+            // Aplikasi pemain hanya punya tema terang.
+            root.classList.remove('th-dark');
+            root.classList.add('th-light');
         @endif
     })();
 </script>
