@@ -19,7 +19,7 @@ class PlayerNotifications
 {
     public const SESSION_KEY = 'notifications_read_at';
 
-    /** @var Collection<int, array{key: string, at: CarbonImmutable, tone: string, title: string, body: string, url: string, unread: bool}>|null */
+    /** @var Collection<int, array{key: string, at: CarbonImmutable, tone: string, title: string, body: string, url: string, kind: string, ticket: array{code: string, when: string}|null, unread: bool}>|null */
     private ?Collection $items = null;
 
     public function __construct(private ?User $player, private array $guestCodes) {}
@@ -36,7 +36,7 @@ class PlayerNotifications
         return $at ? CarbonImmutable::parse($at) : null;
     }
 
-    /** @return Collection<int, array{key: string, at: CarbonImmutable, tone: string, title: string, body: string, url: string, unread: bool}> */
+    /** @return Collection<int, array{key: string, at: CarbonImmutable, tone: string, title: string, body: string, url: string, kind: string, ticket: array{code: string, when: string}|null, unread: bool}> */
     public function items(): Collection
     {
         if ($this->items !== null) {
@@ -87,16 +87,20 @@ class PlayerNotifications
         }
     }
 
-    /** @return list<array{key: string, at: CarbonImmutable, tone: string, title: string, body: string, url: string}> */
+    /** @return list<array{key: string, at: CarbonImmutable, tone: string, title: string, body: string, url: string, kind: string, ticket: array{code: string, when: string}|null}> */
     private function eventsFor(Booking $b, CarbonImmutable $now): array
     {
         $where = $b->venue->name.' · '.IndoDate::short($b->day()).' · '.$b->timeLabel();
         $show = route('bookings.show', $b);
         $at = fn (?CarbonInterface $t) => $t ? CarbonImmutable::instance($t) : null;
         $events = [];
-        $add = function (string $type, ?CarbonImmutable $time, string $tone, string $title, string $body, ?string $url = null) use (&$events, $b, $show): void {
+        $add = function (string $type, ?CarbonImmutable $time, string $tone, string $title, string $body, ?string $url = null, ?array $ticket = null) use (&$events, $b, $show): void {
             if ($time) {
-                $events[] = ['key' => $b->code.'-'.$type, 'at' => $time, 'tone' => $tone, 'title' => $title, 'body' => $body, 'url' => $url ?? $show];
+                $events[] = [
+                    'key' => $b->code.'-'.$type, 'at' => $time, 'tone' => $tone, 'title' => $title, 'body' => $body, 'url' => $url ?? $show,
+                    // Jenis untuk ikon & filter tab ("reminder" masuk tab Pengingat, sisanya tab Booking).
+                    'kind' => explode('-', $type)[0], 'ticket' => $ticket,
+                ];
             }
         };
 
@@ -113,7 +117,8 @@ class PlayerNotifications
         }
 
         if ($b->paid_at) {
-            $add('paid', $at($b->paid_at), 'ok', 'Lunas! E-tiket siap', $where.'. Tunjukkan e-tiket ke penjaga venue.', $b->ticketUrl());
+            $add('paid', $at($b->paid_at), 'ok', 'Lunas! E-tiket siap', $b->venue->name.' · '.$b->court->name.'. Tunjukkan e-tiket ke penjaga venue.', $b->ticketUrl(),
+                ['code' => $b->code, 'when' => IndoDate::short($b->day()).' · '.sprintf('%02d.00', $b->start_hour)]);
         }
 
         match ($b->status) {

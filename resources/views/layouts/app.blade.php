@@ -20,10 +20,13 @@
     @livewireStyles
 </head>
 <body class="min-h-dvh bg-bg text-ink antialiased">
-    <div class="relative mx-auto min-h-dvh w-full max-w-[480px] bg-bg pb-[84px] sm:border-x sm:border-line">
+    @php $withNav = ! request()->routeIs('notifications.*'); /* Notifikasi: halaman turunan dari lonceng, tanpa menu bawah. */ @endphp
+    <div @class(['relative mx-auto min-h-dvh w-full max-w-[480px] bg-bg sm:border-x sm:border-line', 'pb-[84px]' => $withNav])>
         {{ $slot }}
 
-        @include('partials.bottom-nav')
+        @if ($withNav)
+            @include('partials.bottom-nav')
+        @endif
     </div>
 
     @livewireScripts
