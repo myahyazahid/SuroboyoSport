@@ -13,6 +13,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class BookingResource extends Resource
 {
@@ -29,6 +30,12 @@ class BookingResource extends Resource
     protected static ?int $navigationSort = 0;
 
     protected static ?string $recordTitleAttribute = 'code';
+
+    /** Blokir slot milik venue bukan transaksi, jadi tidak ditampilkan ke admin. */
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->where('status', '!=', BookingStatus::Blocked);
+    }
 
     public static function getNavigationBadge(): ?string
     {

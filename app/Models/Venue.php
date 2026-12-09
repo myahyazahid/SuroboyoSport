@@ -65,6 +65,12 @@ class Venue extends Model
         return $this->courts()->where('is_active', true);
     }
 
+    /** @return HasMany<Promo, $this> */
+    public function promos(): HasMany
+    {
+        return $this->hasMany(Promo::class);
+    }
+
     /** @return HasMany<User, $this> */
     public function staff(): HasMany
     {

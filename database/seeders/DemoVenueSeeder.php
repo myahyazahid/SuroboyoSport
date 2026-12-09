@@ -55,6 +55,16 @@ class DemoVenueSeeder extends Seeder
             }
         }
 
+        // Promo jam sepi contoh di venue pertama: hari kerja siang, diskon 20%.
+        Venue::orderBy('id')->first()?->promos()->create([
+            'name' => 'Main siang hemat',
+            'days' => [1, 2, 3, 4, 5],
+            'start_hour' => 10,
+            'end_hour' => 16,
+            'discount_percent' => 20,
+            'starts_on' => today(),
+        ]);
+
         // Akun staf contoh dihubungkan ke venue pertama.
         User::where('email', 'mitra@suroboyosport.test')->update(['venue_id' => Venue::orderBy('id')->value('id')]);
     }

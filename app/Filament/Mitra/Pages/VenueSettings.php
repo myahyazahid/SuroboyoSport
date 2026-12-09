@@ -30,6 +30,8 @@ class VenueSettings extends Page
 
     protected static ?int $navigationSort = 90;
 
+    protected static bool $shouldRegisterNavigation = false;
+
     /** @var array<string, mixed>|null */
     public ?array $data = [];
 

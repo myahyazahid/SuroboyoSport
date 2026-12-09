@@ -3,7 +3,9 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Mitra\Pages\Dashboard;
+use App\Filament\Mitra\Pages\VenueSettings;
 use App\Providers\Filament\Concerns\AppliesSuroboyoTheme;
+use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -28,6 +30,12 @@ class MitraPanelProvider extends PanelProvider
             ->path('mitra')
             ->login()
             ->profile()
+            // Menu samping dibatasi ke pekerjaan harian; profil venue ada di menu akun.
+            ->userMenuItems([
+                Action::make('venueSettings')->label('Pengaturan venue')->icon('heroicon-o-cog-6-tooth')
+                    ->url(fn (): string => VenueSettings::getUrl())
+                    ->visible(fn (): bool => VenueSettings::canAccess()),
+            ])
             ->discoverResources(in: app_path('Filament/Mitra/Resources'), for: 'App\Filament\Mitra\Resources')
             ->discoverPages(in: app_path('Filament/Mitra/Pages'), for: 'App\Filament\Mitra\Pages')
             ->pages([

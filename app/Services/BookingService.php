@@ -11,6 +11,7 @@ use App\Models\Booking;
 use App\Models\BookingSlot;
 use App\Models\Court;
 use App\Models\Payment;
+use App\Models\Promo;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\DetectsConcurrencyErrors;
@@ -68,16 +69,28 @@ class BookingService
     }
 
     /**
-     * Rincian harga untuk jam-jam yang dipilih.
+     * Promo jam sepi venue yang berjalan di tanggal ini.
+     *
+     * @return Collection<int, Promo>
+     */
+    public function promosOn(Court $court, CarbonInterface $date): Collection
+    {
+        return Promo::where('venue_id', $court->venue_id)->runningOn($date)->get();
+    }
+
+    /**
+     * Rincian harga untuk jam-jam yang dipilih. Promo jam sepi hanya berlaku untuk booking online.
      *
      * @param  list<int>  $hours
-     * @return array{slots: array<int, int>, court_price: int, discount: int, service_fee: int, total: int, commission: int}
+     * @return array{slots: array<int, int>, discounts: array<int, int>, court_price: int, discount: int, service_fee: int, total: int, commission: int}
      */
     public function quote(Court $court, CarbonInterface $date, array $hours, BookingSource $source): array
     {
+        $promos = $source->isOnline() ? $this->promosOn($court, $date) : collect();
         $slots = collect($hours)->mapWithKeys(fn (int $h) => [$h => $court->priceAt($date, $h)])->all();
+        $discounts = collect($slots)->map(fn (int $price, int $h) => Promo::bestFor($promos, $court->id, $date, $h)?->discountFor($price) ?? 0)->all();
         $courtPrice = array_sum($slots);
-        $discount = 0; // Promo jam sepi & kode promo menyusul di tahap promo.
+        $discount = array_sum($discounts); // Kode promo komunitas menyusul di Tahap 7.
         $serviceFee = $source->isOnline() ? (int) config('booking.service_fee') : 0;
         $commission = $source->chargesCommission()
             ? (int) round(($courtPrice - $discount) * (float) config('booking.commission_rate'))
@@ -85,6 +98,7 @@ class BookingService
 
         return [
             'slots' => $slots,
+            'discounts' => $discounts,
             'court_price' => $courtPrice,
             'discount' => $discount,
             'service_fee' => $serviceFee,
@@ -140,6 +154,7 @@ class BookingService
                         'date' => $date->toDateString(),
                         'start_hour' => $hour,
                         'price' => $price,
+                        'discount' => $quote['discounts'][$hour] ?? 0,
                     ]);
                 }
 

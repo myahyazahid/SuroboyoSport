@@ -84,7 +84,7 @@
         <dl class="card flex flex-col gap-2 p-4 text-sm">
             <div class="flex justify-between"><dt class="text-muted">Sewa lapangan {{ $b->hours() }} jam</dt><dd>{{ Money::rupiah($b->court_price) }}</dd></div>
             @if ($b->discount)
-                <div class="flex justify-between text-promo"><dt>Diskon</dt><dd>-{{ Money::rupiah($b->discount) }}</dd></div>
+                <div class="flex justify-between text-promo"><dt>Promo jam sepi</dt><dd>-{{ Money::rupiah($b->discount) }}</dd></div>
             @endif
             <div class="flex justify-between"><dt class="text-muted">Biaya layanan</dt><dd>{{ Money::rupiah($b->service_fee) }}</dd></div>
             @if ($payment?->unique_code)

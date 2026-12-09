@@ -14,6 +14,9 @@ return [
     // Berapa hari ke depan grid slot bisa dibooking (termasuk hari ini).
     'days_ahead' => 14,
 
+    // Berapa hari ke depan staf venue bisa mencatat booking offline / blokir slot.
+    'venue_days_ahead' => 60,
+
     // Maksimal jam berurutan dalam satu booking.
     'max_hours' => 4,
 

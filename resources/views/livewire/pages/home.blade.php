@@ -25,13 +25,42 @@
             <div class="relative z-10 max-w-[220px]">
                 <p class="font-mono text-[11px] uppercase tracking-[0.08em] opacity-85">// Promo jam sepi</p>
                 <p class="mt-1.5 font-display text-[22px] font-bold leading-[1.12] tracking-[-0.01em]">Main siang, bayar lebih hemat</p>
-                <span class="mt-2.5 inline-flex h-8 items-center rounded-full bg-white px-3 text-xs font-bold text-[#140E2E]">Segera hadir</span>
+                @if ($promos->isNotEmpty())
+                    <a href="#promo" class="mt-2.5 inline-flex h-8 items-center rounded-full bg-white px-3 text-xs font-bold text-[#140E2E]">Lihat promo hari ini</a>
+                @else
+                    <a href="{{ route('venues.index') }}" wire:navigate class="mt-2.5 inline-flex h-8 items-center rounded-full bg-white px-3 text-xs font-bold text-[#140E2E]">Cari slot kosong</a>
+                @endif
             </div>
             <div aria-hidden="true" class="absolute -right-[18px] top-[18px] h-[110px] w-[150px] rotate-[-8deg] rounded-[8px] border-[3px] border-white/45"></div>
             <div aria-hidden="true" class="absolute right-[48px] top-[34px] h-20 rotate-[-8deg] border-l-[3px] border-white/45"></div>
             <div aria-hidden="true" class="absolute right-[26px] top-[52px] size-11 rounded-full border-[3px] border-white/45"></div>
         </div>
     </section>
+
+    @if ($promos->isNotEmpty())
+        <section class="px-4 pt-6" id="promo">
+            <p class="eyebrow">// Promo jam sepi hari ini</p>
+            <h2 class="mt-1 font-display text-xl font-semibold tracking-[-0.02em]">Main lebih hemat</h2>
+            <div class="-mx-4 mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+                @foreach ($promos as $row)
+                    @php $p = $row['promo']; @endphp
+                    <a href="{{ route('venues.show', $row['venue']) }}#jadwal" wire:navigate wire:key="promo-{{ $p->id }}"
+                       class="w-[240px] shrink-0 snap-start rounded-lg border border-promo-line bg-promo-bg p-4 text-promo-text">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="font-mono text-[11px] uppercase tracking-[0.08em]">{{ $p->hoursLabel() }}</p>
+                            <span class="rounded-full bg-badge-promo px-2 py-0.5 font-mono text-[11px] font-semibold text-[#1A1206]">-{{ $p->discount_percent }}%</span>
+                        </div>
+                        <p class="mt-2 font-display text-base font-semibold text-ink">{{ $row['venue']->name }}</p>
+                        <p class="text-[13px]">{{ $p->name }}</p>
+                        <div class="mt-3 flex items-end justify-between gap-2">
+                            <p class="text-xs">Mulai <b class="font-display text-base text-promo">{{ \App\Support\Money::rupiah($row['price']) }}</b>/jam</p>
+                            <p class="text-xs">{{ $row['free'] }} slot kosong</p>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
 
     <section class="px-4 pt-6">
         <p class="eyebrow">// Pilih olahraga</p>

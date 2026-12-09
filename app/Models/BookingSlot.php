@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['booking_id', 'court_id', 'date', 'start_hour', 'price'])]
+#[Fillable(['booking_id', 'court_id', 'date', 'start_hour', 'price', 'discount'])]
 class BookingSlot extends Model
 {
     public $timestamps = false;

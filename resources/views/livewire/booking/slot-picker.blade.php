@@ -66,24 +66,29 @@
                     @php
                         $on = in_array($slot['hour'], $picked, true);
                         $label = sprintf('%02d:00', $slot['hour']);
+                        $promo = $slot['state'] === 'free' && $slot['promo'];
                         $note = match (true) {
                             $slot['state'] === 'taken' => 'Terisi',
                             $slot['state'] === 'past' => 'Lewat',
                             $on => 'Dipilih',
-                            default => Money::rupiah($slot['price']),
+                            default => Money::rupiah($slot['final']),
                         };
                     @endphp
                     <button type="button" wire:key="slot-{{ $courtId }}-{{ $date }}-{{ $slot['hour'] }}"
                         wire:click="pickHour({{ $slot['hour'] }})"
                         @disabled($slot['state'] !== 'free')
                         aria-pressed="{{ $on ? 'true' : 'false' }}"
-                        aria-label="{{ $label }}, {{ $note }}"
+                        aria-label="{{ $label }}, {{ $note }}{{ $promo ? ', promo jam sepi diskon '.$slot['promo'].' persen' : '' }}"
                         @class([
-                            'h-[52px] rounded-xl border text-center transition-colors',
+                            'relative h-[52px] rounded-xl border text-center transition-colors',
                             'cursor-not-allowed border-off bg-off text-muted2 line-through' => $slot['state'] !== 'free',
                             'border-[#9C87FF] bg-brand text-on-brand' => $on,
-                            'border-free-line bg-free-bg text-free hover:border-cyan' => $slot['state'] === 'free' && ! $on,
+                            'border-promo-line bg-promo-bg text-promo-text hover:border-promo' => $promo && ! $on,
+                            'border-free-line bg-free-bg text-free hover:border-cyan' => $slot['state'] === 'free' && ! $on && ! $promo,
                         ])>
+                        @if ($promo)
+                            <span aria-hidden="true" @class(['absolute -right-1 -top-1.5 rounded-full px-1.5 py-px font-mono text-[10px] font-semibold', 'bg-badge-promo text-[#1A1206]' => ! $on, 'bg-white text-brand' => $on])>-{{ $slot['promo'] }}%</span>
+                        @endif
                         <span class="block font-mono text-[13px]">{{ $label }}</span>
                         <span class="mt-0.5 block text-[11px] opacity-85">{{ $note }}</span>
                     </button>
@@ -101,7 +106,12 @@
         <div class="fixed inset-x-0 bottom-[68px] z-30 mx-auto flex w-full max-w-[480px] items-center gap-3.5 border-t border-line bg-bar px-5 py-3.5">
             <div class="min-w-0 flex-1">
                 <p class="truncate text-xs text-muted">{{ count($picked) }} jam · {{ $court->name }} · {{ IndoDate::short($day) }} · {{ sprintf('%02d:00–%02d:00', min($picked), max($picked) + 1) }}</p>
-                <p class="mt-0.5 font-display text-xl font-semibold">{{ Money::rupiah($quote['court_price']) }}</p>
+                <p class="mt-0.5 font-display text-xl font-semibold">
+                    {{ Money::rupiah($quote['court_price'] - $quote['discount']) }}
+                    @if ($quote['discount'])
+                        <span class="ml-1 text-sm font-normal text-muted line-through">{{ Money::rupiah($quote['court_price']) }}</span>
+                    @endif
+                </p>
             </div>
             <button type="button" wire:click="openCheckout" class="btn-primary h-[52px] px-[22px] font-display text-base">Lanjut bayar</button>
         </div>
@@ -143,7 +153,7 @@
                 <dl class="mt-5 flex flex-col gap-2 rounded-xl border border-line bg-surface p-4 text-sm">
                     <div class="flex justify-between"><dt class="text-muted">Sewa lapangan {{ count($picked) }} jam</dt><dd>{{ Money::rupiah($quote['court_price']) }}</dd></div>
                     @if ($quote['discount'])
-                        <div class="flex justify-between text-promo"><dt>Diskon</dt><dd>-{{ Money::rupiah($quote['discount']) }}</dd></div>
+                        <div class="flex justify-between text-promo"><dt>Promo jam sepi</dt><dd>-{{ Money::rupiah($quote['discount']) }}</dd></div>
                     @endif
                     <div class="flex justify-between"><dt class="text-muted">Biaya layanan</dt><dd>{{ Money::rupiah($quote['service_fee']) }}</dd></div>
                     <div class="mt-1 flex items-baseline justify-between border-t border-line pt-3">
