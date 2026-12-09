@@ -6,7 +6,7 @@ Token warna, font, dan spasi untuk dipakai di kode ada di [`docs/token.md`](../t
 
 ## Arah visual
 
-- Terinspirasi gaya monad.xyz: aksen violet `#6A4DFF` dan label huruf mono. Tidak memakai logo atau nama mereka.
+- Terinspirasi gaya monad.xyz: aksen ungu `#7C3AED` dan label huruf mono. Tidak memakai logo atau nama mereka.
 - **Tema terang jadi default**, ada tombol matahari/bulan untuk ganti ke tema gelap. Pilihan disimpan di perangkat.
 - Font: Space Grotesk (judul), Inter (teks), JetBrains Mono (label).
 - Arti warna di grid slot: **cyan** = slot kosong, **oranye** = promo jam sepi, **coret** = sudah dibooking.
