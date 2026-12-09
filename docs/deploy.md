@@ -293,15 +293,21 @@ php artisan migrate --force
 php artisan storage:link          # foto venue di storage/app/public bisa diakses via /storage
 ```
 
-> **Jangan jalankan `php artisan db:seed` (tanpa `--class`) di produksi.** `DatabaseSeeder` membuat akun contoh `*@suroboyosport.test` dan venue demo fiktif.
+### Isi data awal (seeder)
 
-### Buat akun admin pertama
-
-Pakai `AccountSeeder`. Seeder ini tidak mengecek `APP_ENV`, jadi sama saja di local, staging, dan produksi:
+Cukup `db:seed` biasa. Seeder tidak mengecek `APP_ENV`, jadi sama saja di local, staging, dan produksi, dan aman dijalankan berulang (tidak bikin data dobel, tidak error duplicate entry):
 
 ```sh
-php artisan db:seed --class=AccountSeeder --force
+php artisan db:seed --force          # --force wajib kalau APP_ENV=production
 ```
+
+Isinya: 4 venue demo fiktif (dilewati kalau nama venue-nya sudah ada), akun panel `superadmin` & `vendor`, dan akun contoh `admin@suroboyosport.test` & `mitra@suroboyosport.test`. Venue demo dan akun `*.test` bisa dihapus dari panel admin kalau venue asli sudah masuk.
+
+> **Jangan pakai `migrate:fresh` di server yang sudah berisi data asli.** Perintah itu menghapus semua tabel. Untuk update cukup `php artisan migrate --force` lalu (kalau perlu) `php artisan db:seed --force`.
+
+### Akun panel
+
+Akun panel dibuat oleh `AccountSeeder` (dipanggil otomatis dari `db:seed`; bisa juga sendiri: `php artisan db:seed --class=AccountSeeder --force`).
 
 Hasilnya dua akun:
 
@@ -312,7 +318,7 @@ Hasilnya dua akun:
 
 - Login di form panel boleh pakai username (`superadmin`) atau email (`superadmin@suroboyosport.id`, `vendor@suroboyosport.id`).
 - `vendor` otomatis dihubungkan ke venue pertama di database. Kalau belum ada venue, akunnya tetap dibuat tanpa venue; pasangkan venue dari panel admin setelah venue dibuat.
-- Aman dijalankan berulang. Password `password` hanya dipasang saat akun pertama kali dibuat, jadi kalau password sudah diganti, menjalankan ulang seeder tidak menimpanya.
+- Password `password` hanya dipasang saat akun pertama kali dibuat, jadi kalau password sudah diganti, menjalankan ulang seeder tidak menimpanya.
 - Di produksi, ganti password kedua akun dari menu profil setelah login pertama.
 
 Akun staf venue lainnya dibuat dari panel admin.
@@ -720,8 +726,8 @@ Cek cepat aplikasi hidup: `curl -I https://suroboyosport.id/up` harus `200`.
 
 - [ ] `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` pakai `https://`
 - [ ] `APP_KEY` terisi dan sudah disimpan di tempat aman (hilang = semua session dan data terenkripsi tidak bisa dibuka)
-- [ ] Seeder demo (`DatabaseSeeder`) **tidak** dijalankan, akun `*@suroboyosport.test` tidak ada
-- [ ] `AccountSeeder` sudah dijalankan dan password `superadmin` & `vendor` sudah diganti dari `password`
+- [ ] `php artisan db:seed --force` sudah dijalankan dan password `superadmin` & `vendor` sudah diganti dari `password`
+- [ ] Venue demo fiktif dan akun `*@suroboyosport.test` sudah dihapus (atau dinonaktifkan) sebelum dibuka ke publik
 - [ ] SSL aktif, `http://` redirect ke `https://`, `certbot renew --dry-run` lulus
 - [ ] `supervisorctl status` menunjukkan worker RUNNING
 - [ ] `WA_ADMIN_TARGET` terisi dan WA tes masuk (mis. upload bukti transfer dari booking percobaan)
