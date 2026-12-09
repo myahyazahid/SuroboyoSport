@@ -18,16 +18,9 @@
         </label>
     </div>
 
-    <div class="flex gap-2 overflow-x-auto px-5 pt-3 [scrollbar-width:none]">
+    <div class="grid grid-cols-4 gap-2 px-5 pt-3">
         @foreach ($sports as $item)
-            <button type="button" wire:click="setSport('{{ $item->value }}')" wire:key="chip-{{ $item->value }}"
-                    @class([
-                        'inline-flex h-9 shrink-0 items-center rounded-full px-3.5 text-[13px] font-medium',
-                        'bg-ink text-bg' => $activeSport === $item,
-                        'border border-line2 text-soft' => $activeSport !== $item,
-                    ])>
-                {{ $item->label() }}
-            </button>
+            <x-sport-card :sport="$item" :active="$activeSport === $item" wire:click="setSport('{{ $item->value }}')" wire:key="chip-{{ $item->value }}" />
         @endforeach
     </div>
 
