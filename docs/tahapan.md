@@ -2,7 +2,7 @@
 
 Dokumen ini membagi pengerjaan MVP menjadi 8 tahap. Pembayaran dimulai dengan **cara manual (transfer/QRIS statis + upload bukti, lalu di-approve admin)**. **QRIS otomatis lewat payment gateway dikerjakan paling akhir**, dan setelah selesai keduanya tetap tersedia sebagai **2 opsi pembayaran**.
 
-Acuan lengkap: [PRD Suroboyo Sport — MVP](https://claude.ai/artifact/NkfU1b1LAD5zFiB41zcfoD)
+Acuan lengkap: [PRD Suroboyo Sport — MVP](PRD.md)
 
 Perkiraan waktu dihitung untuk tim 3–4 orang yang sambil kuliah.
 

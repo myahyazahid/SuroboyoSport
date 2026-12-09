@@ -1,7 +1,6 @@
 # Desain UI Suroboyo Sport
 
-Desain lengkap (canvas interaktif, bisa ganti tema terang/gelap):
-https://claude.ai/artifact/WLrZHV76bjv8fmTJCoDFUU
+Desain lengkap berupa canvas interaktif (bisa ganti tema terang/gelap), linknya ada di workspace tim.
 
 Token warna, font, dan spasi untuk dipakai di kode ada di [`docs/token.md`](../token.md).
 
@@ -25,6 +24,6 @@ Token warna, font, dan spasi untuk dipakai di kode ada di [`docs/token.md`](../t
 | 06 | Dashboard mitra venue (desktop) | [Dashboard.dc.html](screens/Dashboard.dc.html) | 1440 × 1180 |
 | 07 | Dashboard mitra versi HP | [DashboardMobile.dc.html](screens/DashboardMobile.dc.html) | 390 × 1360 |
 
-File di `screens/` adalah sumber canvas desain (HTML + CSS inline dengan variabel tema `.th-light` / `.th-dark`). Pakai sebagai acuan markup, warna, dan jarak saat membuat Blade/Livewire. File ini tidak bisa dibuka langsung di browser karena butuh viewer canvas; untuk melihat tampilannya, buka link desain di atas.
+File di `screens/` adalah sumber canvas desain (HTML + CSS inline dengan variabel tema `.th-light` / `.th-dark`). Pakai sebagai acuan markup, warna, dan jarak saat membuat Blade/Livewire. File ini tidak bisa dibuka langsung di browser karena butuh viewer canvas; untuk melihat tampilannya, buka canvas desain di workspace tim.
 
 Catatan: layar Checkout di desain masih menampilkan QRIS otomatis. Sesuai [tahapan](../tahapan.md), versi awal memakai transfer manual + upload bukti, dan QRIS otomatis ditambahkan di Tahap 8 sebagai opsi kedua.

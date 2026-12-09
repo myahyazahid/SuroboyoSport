@@ -1,6 +1,6 @@
 # PRD Suroboyo Sport — MVP
 
-> Salinan PRD dari dokumen asli: https://claude.ai/artifact/NkfU1b1LAD5zFiB41zcfoD (versi 2026-12-09).
+> Versi 2026-12-09.
 >
 > Pembaruan setelah PRD ditulis:
 > - Stack memakai versi terbaru: **Laravel 13, Livewire 4, Filament 5** (bukan Laravel 12 / Livewire 3 / Filament v4 seperti di tabel tech stack).
