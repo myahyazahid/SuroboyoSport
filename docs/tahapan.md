@@ -29,8 +29,8 @@ Pilot dengan venue bisa dimulai setelah Tahap 7, tanpa menunggu QRIS otomatis.
 ## Tahap 0 — Persiapan & desain
 
 - [ ] Tentukan 1 cabang olahraga + 1 area untuk pilot
-- [ ] Kumpulkan data 3–5 venue calon mitra (lapangan, jam buka, harga, rekening)
-- [ ] Moodboard + style guide di Figma (warna, font, komponen), versi tema terang dan gelap
+- [ ] Kumpulkan data 3–5 venue calon mitra (lapangan, jam buka, harga, rekening): format di [pilot/](pilot/README.md)
+- [x] Moodboard + style guide (warna, font, komponen), versi tema terang dan gelap: lihat [design](design/README.md) dan [token](token.md)
 - [ ] Wireframe 8 layar inti: beranda pemain, detail venue + grid slot, checkout, pembayaran, e-tiket, jadwal venue, beranda venue, settlement
 - [ ] Uji klik wireframe dengan 3 pemain dan 2 penjaga venue
 - [ ] Siapkan rekening/QRIS statis untuk pembayaran manual
@@ -39,12 +39,12 @@ Pilot dengan venue bisa dimulai setelah Tahap 7, tanpa menunggu QRIS otomatis.
 
 ## Tahap 1 — Fondasi project & tema
 
-- [ ] Install Laravel 13, Livewire 4, Tailwind, Filament 5
-- [ ] Setup repo GitHub, branch `main` + `dev`, `.env.example`
-- [ ] Buat custom theme Filament + layout PWA dengan token warna yang sama
-- [ ] Tema terang sebagai default, tombol ganti terang/gelap, pilihan tersimpan di perangkat
-- [ ] Auth admin & staf venue (peran: admin, venue)
-- [ ] Manifest PWA + ikon + service worker dasar
+- [x] Install Laravel 13, Livewire 4, Tailwind, Filament 5
+- [x] Setup repo GitHub, branch `main` + `dev`, `.env.example`
+- [x] Buat custom theme Filament + layout PWA dengan token warna yang sama
+- [x] Tema terang sebagai default, tombol ganti terang/gelap, pilihan tersimpan di perangkat
+- [x] Auth admin & staf venue (peran: admin, venue)
+- [x] Manifest PWA + ikon + service worker dasar
 - [ ] Sewa VPS, deploy versi kosong dengan domain + SSL
 
 **Selesai kalau:** halaman kosong pemain dan login dashboard sudah online di domain, tema terang/gelap jalan.

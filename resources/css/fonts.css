@@ -1,0 +1,4 @@
+/* Font di-host sendiri lewat npm (@fontsource), tidak bergantung CDN luar. */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource/jetbrains-mono/500.css';

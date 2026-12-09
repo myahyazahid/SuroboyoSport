@@ -1,9 +1,112 @@
 @import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+@custom-variant dark (&:where(.th-dark, .th-dark *));
+
+@theme inline {
+    --color-brand: var(--brand);
+    --color-brand-hover: var(--brand-hover);
+    --color-on-brand: var(--on-brand);
+    --color-lavender: var(--lavender);
+    --color-badge-promo: var(--badge-promo);
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-surface2: var(--surface2);
+    --color-bar: var(--bar);
+    --color-line: var(--line);
+    --color-line2: var(--line2);
+    --color-ink: var(--text);
+    --color-muted: var(--muted);
+    --color-muted2: var(--muted2);
+    --color-soft: var(--soft);
+    --color-label: var(--label);
+    --color-off: var(--off);
+    --color-free-bg: var(--freeBg);
+    --color-free-line: var(--freeLine);
+    --color-free: var(--freeText);
+    --color-cyan: var(--cyan);
+    --color-promo-bg: var(--promoBg);
+    --color-promo-line: var(--promoLine);
+    --color-promo-text: var(--promoText);
+    --color-promo: var(--promo);
+    --color-ok: var(--ok);
+    --color-ok-bg: var(--okBg);
+
+    --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --radius-xs: 6px;
+    --radius-sm: 10px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+}
+
+@layer base {
+    html {
+        background: var(--bg);
+        color: var(--text);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+@layer components {
+    .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--label);
+    }
+
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 48px;
+        padding: 0 20px;
+        border-radius: var(--radius-md);
+        background: var(--brand);
+        color: var(--on-brand);
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 600;
+        transition: background-color 0.15s;
+    }
+
+    .btn-primary:hover {
+        background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 48px;
+        padding: 0 20px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line2);
+        color: var(--text);
+        font-weight: 500;
+    }
+
+    .card {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        background: var(--surface);
+    }
 }
