@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\PaymentProofController;
+use App\Http\Controllers\SettlementProofController;
 use App\Http\Controllers\VenueReferralController;
 use App\Livewire\Pages\BookingIndex;
 use App\Livewire\Pages\BookingShow;
@@ -18,3 +19,4 @@ Route::livewire('/booking', BookingIndex::class)->name('bookings.index');
 Route::livewire('/booking/{booking:code}', BookingShow::class)->name('bookings.show');
 Route::livewire('/tiket/{booking:ticket_token}', TicketShow::class)->name('tickets.show');
 Route::get('/bukti-bayar/{payment}', PaymentProofController::class)->middleware('auth')->name('payments.proof');
+Route::get('/bukti-settlement/{settlement}', SettlementProofController::class)->middleware('auth')->name('settlements.proof');

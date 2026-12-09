@@ -15,8 +15,8 @@ use Illuminate\Support\Str;
 
 #[Fillable([
     'code', 'ticket_token', 'venue_id', 'court_id', 'date', 'start_hour', 'end_hour', 'customer_name', 'customer_phone', 'note', 'created_by',
-    'source', 'status', 'court_price', 'discount', 'service_fee', 'total', 'commission',
-    'expires_at', 'paid_at', 'cancelled_at', 'checked_in_at',
+    'source', 'status', 'court_price', 'discount', 'promo_code_id', 'code_discount', 'service_fee', 'total', 'commission', 'settlement_id',
+    'expires_at', 'paid_at', 'cancelled_at', 'checked_in_at', 'refunded_at', 'refund_amount', 'refund_note', 'refunded_by',
 ])]
 class Booking extends Model
 {
@@ -31,6 +31,7 @@ class Booking extends Model
             'paid_at' => 'immutable_datetime',
             'cancelled_at' => 'immutable_datetime',
             'checked_in_at' => 'immutable_datetime',
+            'refunded_at' => 'immutable_datetime',
         ];
     }
 
@@ -132,6 +133,24 @@ class Booking extends Model
     public function isBlock(): bool
     {
         return $this->status === BookingStatus::Blocked;
+    }
+
+    /** @return BelongsTo<PromoCode, $this> */
+    public function promoCode(): BelongsTo
+    {
+        return $this->belongsTo(PromoCode::class);
+    }
+
+    /** @return BelongsTo<Settlement, $this> */
+    public function settlement(): BelongsTo
+    {
+        return $this->belongsTo(Settlement::class);
+    }
+
+    /** Bagian venue dari booking online: sewa - promo jam sepi - komisi. */
+    public function venueAmount(): int
+    {
+        return $this->court_price - $this->discount - $this->commission;
     }
 
     /** @return BelongsTo<User, $this> */

@@ -517,8 +517,10 @@ Tambahkan:
 Cek:
 
 ```sh
-php artisan schedule:list          # bookings:release-expired muncul, jadwal tiap menit
+php artisan schedule:list          # bookings:release-expired (tiap menit) dan settlements:generate (Senin 01.00)
 ```
+
+`settlements:generate` membuat laporan settlement tiap Senin 01.00 untuk periode main Senin–Minggu sebelumnya. Kalau server sempat mati di Senin pagi, jalankan manual `php artisan settlements:generate` atau klik **Buat settlement minggu lalu** di panel admin. Aman diulang.
 
 ## 12. Update / redeploy
 
@@ -659,6 +661,13 @@ tar -xzf ~/backups/storage-20261209-0230.tar.gz -C /var/www/suroboyosport/storag
 
 Coba restore ke database kosong sesekali, supaya yakin backup-nya bisa dipakai.
 
+### Monitoring error & server
+
+- **Error aplikasi ke WA admin.** Di production, setiap error yang tercatat di log juga dikirim ke `WA_ADMIN_TARGET` (nomor atau grup), maksimal sekali per 15 menit untuk error yang sama. Isi `WA_ADMIN_TARGET` di `.env` dan pastikan queue worker jalan.
+- **Log harian.** Set `LOG_STACK=daily` dan `LOG_DAILY_DAYS=14` di `.env` supaya file log tidak membengkak. Lihat log terbaru: `tail -f storage/logs/laravel-$(date +%F).log`.
+- **Server mati.** Daftarkan `https://domain-kamu/up` ke layanan uptime monitor gratis (mis. UptimeRobot, cek tiap 5 menit, notifikasi ke email/Telegram). Endpoint ini mengembalikan 200 kalau aplikasi hidup.
+- **Backup gagal.** Cek `~/backups/backup.log` seminggu sekali, atau tambahkan `|| curl -s "URL_NOTIFIKASI"` di baris cron backup.
+
 ## 14. Troubleshooting
 
 Tempat pertama yang dilihat:
@@ -700,7 +709,9 @@ Cek cepat aplikasi hidup: `curl -I https://suroboyosport.id/up` harus `200`.
 - [ ] Akun admin pakai password kuat
 - [ ] SSL aktif, `http://` redirect ke `https://`, `certbot renew --dry-run` lulus
 - [ ] `supervisorctl status` menunjukkan worker RUNNING
-- [ ] `php artisan schedule:list` menampilkan `bookings:release-expired`, dan slot hold benar-benar lepas setelah 15 menit (tes booking tanpa bayar)
+- [ ] `WA_ADMIN_TARGET` terisi dan WA tes masuk (mis. upload bukti transfer dari booking percobaan)
+- [ ] `/up` sudah dipantau uptime monitor
+- [ ] `php artisan schedule:list` menampilkan `bookings:release-expired` dan `settlements:generate`, dan slot hold benar-benar lepas setelah 15 menit (tes booking tanpa bayar)
 - [ ] Backup jalan malam ini, dan ada salinan di luar VPS
 - [ ] Firewall hanya membuka 22, 80, 443
 - [ ] PWA bisa di-install dari HP Android dan iPhone

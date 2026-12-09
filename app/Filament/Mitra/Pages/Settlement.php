@@ -2,6 +2,7 @@
 
 namespace App\Filament\Mitra\Pages;
 
+use App\Models\Settlement as SettlementModel;
 use App\Support\VenueSettlement;
 use BackedEnum;
 use Carbon\CarbonImmutable;
@@ -38,9 +39,8 @@ class Settlement extends Page
         $venueId = auth()->user()->venue_id;
 
         return [
-            'weeks' => collect(range(0, 7))
-                ->map(fn (int $i) => VenueSettlement::week($venueId, CarbonImmutable::today()->subWeeks($i)))
-                ->all(),
+            'current' => VenueSettlement::week($venueId, CarbonImmutable::today()),
+            'settlements' => SettlementModel::where('venue_id', $venueId)->orderByDesc('period_start')->limit(12)->get(),
             'venue' => auth()->user()->venue,
         ];
     }

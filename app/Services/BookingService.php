@@ -6,12 +6,14 @@ use App\Enums\BookingSource;
 use App\Enums\BookingStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
+use App\Exceptions\InvalidPromoCodeException;
 use App\Exceptions\SlotUnavailableException;
 use App\Models\Booking;
 use App\Models\BookingSlot;
 use App\Models\Court;
 use App\Models\Payment;
 use App\Models\Promo;
+use App\Models\PromoCode;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\DetectsConcurrencyErrors;
@@ -81,16 +83,20 @@ class BookingService
     /**
      * Rincian harga untuk jam-jam yang dipilih. Promo jam sepi hanya berlaku untuk booking online.
      *
+     * Kode promo komunitas memotong sisa harga sewa; potongannya ditanggung platform,
+     * jadi bagian venue & komisi tidak berubah.
+     *
      * @param  list<int>  $hours
-     * @return array{slots: array<int, int>, discounts: array<int, int>, court_price: int, discount: int, service_fee: int, total: int, commission: int}
+     * @return array{slots: array<int, int>, discounts: array<int, int>, court_price: int, discount: int, code_discount: int, service_fee: int, total: int, commission: int}
      */
-    public function quote(Court $court, CarbonInterface $date, array $hours, BookingSource $source): array
+    public function quote(Court $court, CarbonInterface $date, array $hours, BookingSource $source, ?PromoCode $code = null): array
     {
         $promos = $source->isOnline() ? $this->promosOn($court, $date) : collect();
         $slots = collect($hours)->mapWithKeys(fn (int $h) => [$h => $court->priceAt($date, $h)])->all();
         $discounts = collect($slots)->map(fn (int $price, int $h) => Promo::bestFor($promos, $court->id, $date, $h)?->discountFor($price) ?? 0)->all();
         $courtPrice = array_sum($slots);
-        $discount = array_sum($discounts); // Kode promo komunitas menyusul di Tahap 7.
+        $discount = array_sum($discounts);
+        $codeDiscount = $code && $source->isOnline() ? $code->discountFor($courtPrice - $discount) : 0;
         $serviceFee = $source->isOnline() ? (int) config('booking.service_fee') : 0;
         $commission = $source->chargesCommission()
             ? (int) round(($courtPrice - $discount) * (float) config('booking.commission_rate'))
@@ -101,8 +107,9 @@ class BookingService
             'discounts' => $discounts,
             'court_price' => $courtPrice,
             'discount' => $discount,
+            'code_discount' => $codeDiscount,
             'service_fee' => $serviceFee,
-            'total' => $courtPrice - $discount + $serviceFee,
+            'total' => $courtPrice - $discount - $codeDiscount + $serviceFee,
             'commission' => $commission,
         ];
     }
@@ -114,22 +121,24 @@ class BookingService
      * @param  list<int>  $hours
      *
      * @throws SlotUnavailableException
+     * @throws InvalidPromoCodeException
      */
-    public function create(Court $court, CarbonInterface $date, array $hours, string $name, string $phone, BookingSource $source): Booking
+    public function create(Court $court, CarbonInterface $date, array $hours, string $name, string $phone, BookingSource $source, ?string $promoCode = null): Booking
     {
         $date = CarbonImmutable::parse($date->toDateString());
         $hours = $this->validateHours($court, $date, $hours);
 
         $this->releaseExpiredHolds();
 
-        $quote = $this->quote($court, $date, $hours, $source);
-        $code = Booking::newCode(); // Dibuat di luar transaksi: transaksi cukup berisi insert saja.
+        $code = filled($promoCode) ? app(PromoCodeService::class)->validate($promoCode, $phone) : null;
+        $quote = $this->quote($court, $date, $hours, $source, $code);
+        $bookingCode = Booking::newCode(); // Dibuat di luar transaksi: transaksi cukup berisi insert saja.
         $uniqueCode = $this->pickUniqueCode($quote['total']);
 
         try {
-            return DB::transaction(function () use ($court, $date, $hours, $name, $phone, $source, $quote, $code, $uniqueCode): Booking {
+            return DB::transaction(function () use ($court, $date, $hours, $name, $phone, $source, $quote, $bookingCode, $uniqueCode, $code): Booking {
                 $booking = Booking::create([
-                    'code' => $code,
+                    'code' => $bookingCode,
                     'venue_id' => $court->venue_id,
                     'court_id' => $court->id,
                     'date' => $date->toDateString(),
@@ -141,6 +150,8 @@ class BookingService
                     'status' => BookingStatus::AwaitingPayment,
                     'court_price' => $quote['court_price'],
                     'discount' => $quote['discount'],
+                    'promo_code_id' => $quote['code_discount'] ? $code?->id : null,
+                    'code_discount' => $quote['code_discount'],
                     'service_fee' => $quote['service_fee'],
                     'total' => $quote['total'],
                     'commission' => $quote['commission'],

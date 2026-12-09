@@ -84,6 +84,46 @@ class PaymentService
         });
     }
 
+    /**
+     * Tandai booking lunas sebagai refund (uang dikembalikan manual oleh admin). Slot dilepas
+     * dan booking dikeluarkan dari settlement yang belum ditransfer.
+     */
+    public function refund(Booking $booking, User $admin, int $amount, string $note): void
+    {
+        $booking->refresh();
+
+        if ($booking->status !== BookingStatus::Paid || ! $booking->source->isOnline()) {
+            throw new InvalidArgumentException('Hanya booking online yang sudah lunas yang bisa ditandai refund.');
+        }
+
+        if ($booking->settlement?->isTransferred()) {
+            throw new InvalidArgumentException('Booking ini sudah masuk settlement yang ditransfer ke venue. Selesaikan selisihnya dengan venue secara manual.');
+        }
+
+        $paid = (int) ($booking->payment?->amount ?? $booking->total);
+        if ($amount < 1 || $amount > $paid) {
+            throw new InvalidArgumentException('Nominal refund harus antara Rp1 dan '.Money::rupiah($paid).'.');
+        }
+
+        $settlement = $booking->settlement;
+
+        DB::transaction(function () use ($booking, $admin, $amount, $note, $settlement): void {
+            $booking->slots()->delete();
+            $booking->update([
+                'status' => BookingStatus::Refunded,
+                'refunded_at' => now(),
+                'refund_amount' => $amount,
+                'refund_note' => $note,
+                'refunded_by' => $admin->id,
+                'settlement_id' => null,
+            ]);
+
+            if ($settlement) {
+                app(SettlementService::class)->recalculate($settlement);
+            }
+        });
+    }
+
     private function assertAwaitingVerification(Booking $booking): void
     {
         $booking->refresh();

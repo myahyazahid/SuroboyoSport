@@ -3,12 +3,15 @@
 namespace App\Livewire\Booking;
 
 use App\Enums\BookingSource;
+use App\Exceptions\InvalidPromoCodeException;
 use App\Exceptions\SlotUnavailableException;
 use App\Http\Controllers\VenueReferralController;
 use App\Models\Court;
 use App\Models\Promo;
+use App\Models\PromoCode;
 use App\Models\Venue;
 use App\Services\BookingService;
+use App\Services\PromoCodeService;
 use App\Support\Phone;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
@@ -43,6 +46,13 @@ class SlotPicker extends Component
     public string $phone = '';
 
     public ?string $notice = null;
+
+    /** Kode promo komunitas yang diketik pemain di checkout. */
+    public string $promoInput = '';
+
+    public ?string $promoCode = null;
+
+    public ?string $promoError = null;
 
     public function mount(Venue $venue): void
     {
@@ -185,7 +195,35 @@ class SlotPicker extends Component
             return null;
         }
 
-        return app(BookingService::class)->quote($this->court, $this->day(), $this->picked, BookingSource::from($this->source));
+        $code = $this->promoCode ? PromoCode::where('code', $this->promoCode)->first() : null;
+
+        return app(BookingService::class)->quote($this->court, $this->day(), $this->picked, BookingSource::from($this->source), $code);
+    }
+
+    public function applyPromo(PromoCodeService $codes): void
+    {
+        $this->promoError = null;
+
+        if (blank($this->promoInput)) {
+            return;
+        }
+
+        try {
+            $this->promoCode = $codes->validate($this->promoInput, Phone::normalize($this->phone))->code;
+            $this->promoInput = '';
+        } catch (InvalidPromoCodeException $e) {
+            $this->promoCode = null;
+            $this->promoError = $e->getMessage();
+        }
+
+        unset($this->quote);
+    }
+
+    public function removePromo(): void
+    {
+        $this->promoCode = null;
+        $this->promoError = null;
+        unset($this->quote);
     }
 
     public function openCheckout(): void
@@ -219,7 +257,13 @@ class SlotPicker extends Component
         $phone = Phone::normalize($this->phone);
 
         try {
-            $booking = $service->create($this->court, $this->day(), $this->picked, trim($this->name), $phone, BookingSource::from($this->source));
+            $booking = $service->create($this->court, $this->day(), $this->picked, trim($this->name), $phone, BookingSource::from($this->source), $this->promoCode);
+        } catch (InvalidPromoCodeException $e) {
+            $this->promoCode = null;
+            $this->promoError = $e->getMessage();
+            unset($this->quote);
+
+            return null;
         } catch (SlotUnavailableException $e) {
             $this->checkout = false;
             $this->resetSelection();

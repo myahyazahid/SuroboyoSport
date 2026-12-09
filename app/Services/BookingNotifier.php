@@ -6,6 +6,7 @@ use App\Enums\WaMessageStatus;
 use App\Enums\WaMessageType;
 use App\Jobs\SendWhatsAppMessage;
 use App\Models\Booking;
+use App\Models\Settlement;
 use App\Models\WaMessage;
 use App\Support\IndoDate;
 use App\Support\Money;
@@ -60,6 +61,39 @@ class BookingNotifier
         $this->queue($booking, WaMessageType::AdminNewProof, $target, $text);
     }
 
+    /** Settlement mingguan sudah ditransfer: kabari nomor WA venue. */
+    public function settlementTransferred(Settlement $settlement): void
+    {
+        $settlement->loadMissing('venue');
+        $phone = Phone::normalize($settlement->venue->whatsapp);
+
+        if (! $phone) {
+            return;
+        }
+
+        $text = implode("\n", array_filter([
+            '*Settlement sudah ditransfer* 💸',
+            '',
+            "Venue: {$settlement->venue->name}",
+            'Periode main: '.$settlement->periodLabel(),
+            "Booking online: {$settlement->bookings_count}",
+            'Jumlah transfer: *'.Money::rupiah($settlement->net).'*',
+            $settlement->venue->bank_name ? "Ke: {$settlement->venue->bank_name} {$settlement->venue->bank_account_number}" : null,
+            '',
+            'Rincian & bukti transfer ada di menu Settlement dashboard mitra.',
+        ], fn ($line) => $line !== null));
+
+        $this->queueTo(null, WaMessageType::SettlementTransferred, $phone, $text);
+    }
+
+    /** Alert error aplikasi ke nomor/grup admin (dipanggil ErrorAlerter, sudah dibatasi frekuensinya). */
+    public function errorAlert(string $text): void
+    {
+        if ($target = $this->adminTarget()) {
+            $this->queueTo(null, WaMessageType::ErrorAlert, $target, $text);
+        }
+    }
+
     /** Kirim ulang pesan yang gagal (dipakai tombol di panel admin). */
     public function retry(WaMessage $message): void
     {
@@ -69,8 +103,13 @@ class BookingNotifier
 
     private function queue(Booking $booking, WaMessageType $type, string $to, string $body): WaMessage
     {
+        return $this->queueTo($booking, $type, $to, $body);
+    }
+
+    private function queueTo(?Booking $booking, WaMessageType $type, string $to, string $body): WaMessage
+    {
         $message = WaMessage::create([
-            'booking_id' => $booking->id,
+            'booking_id' => $booking?->id,
             'type' => $type,
             'recipient' => $to,
             'body' => $body,

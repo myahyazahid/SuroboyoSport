@@ -41,6 +41,7 @@ class ViewBooking extends ViewRecord
                     Notification::make()->title("{$failed->count()} WA dikirim ulang")->success()->send();
                     $this->refreshFormData([]);
                 }),
+            VerificationActions::refund()->after(fn () => $this->refreshFormData([])),
             VerificationActions::reject()->after(fn () => $this->refreshFormData([])),
             VerificationActions::approve()->after(fn () => $this->refreshFormData([])),
         ];

@@ -113,14 +113,14 @@ Opsi pembayaran pertama, dipakai saat pilot.
 
 ## Tahap 7 — Panel admin, kode promo, settlement → siap pilot
 
-- [ ] Kode promo komunitas: potongan, kuota, batas per nomor WA, masa berlaku
-- [ ] Daftar semua transaksi + filter, tandai refund
-- [ ] Laporan settlement otomatis tiap Senin (periode Senin–Minggu, berdasarkan tanggal main)
-- [ ] Admin tandai "sudah ditransfer" + upload bukti; venue melihat status yang sama
-- [ ] Ekspor laporan ke Excel/CSV
-- [ ] Backup database harian, monitoring error
-- [ ] Uji coba internal end-to-end, perbaikan bug
-- [ ] Onboarding + pelatihan venue pilot
+- [x] Kode promo komunitas: potongan rupiah/persen (dengan batas maksimal), kuota, batas per nomor WA, masa berlaku. Diketik pemain di checkout; potongan ditanggung platform
+- [x] Daftar semua transaksi + filter (status, venue, sumber, tanggal main, kode promo), tandai refund
+- [x] Laporan settlement otomatis tiap Senin 01.00 (periode Senin–Minggu, berdasarkan tanggal main)
+- [x] Admin tandai "sudah ditransfer" + upload bukti; venue melihat status & bukti yang sama, plus WA ke venue
+- [x] Ekspor laporan ke CSV (dibuka langsung di Excel): transaksi dan settlement
+- [x] Backup database harian (panduan deploy bagian 13), monitoring error lewat WA admin + uptime `/up`
+- [x] Uji coba internal end-to-end (tes otomatis satu siklus penuh), perbaikan bug
+- [ ] Onboarding + pelatihan venue pilot (materi: `docs/panduan-mitra.md`, pelaksanaan di lapangan)
 
 **Selesai kalau:** satu siklus penuh berjalan: booking → bayar manual → approve → main → settlement → transfer ke venue.
 
