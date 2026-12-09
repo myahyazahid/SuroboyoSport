@@ -7,7 +7,6 @@
             <h1 class="font-display text-lg font-semibold">{{ $activeSport ? $activeSport->label().' di Surabaya' : 'Semua venue' }}</h1>
             <p class="mt-0.5 text-[13px] text-muted">{{ now()->translatedFormat('D, j M') }}</p>
         </div>
-        <x-theme-toggle />
     </header>
 
     <div class="px-5 pt-4">
