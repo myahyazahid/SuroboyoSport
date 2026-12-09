@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PaymentProofController;
 use App\Http\Controllers\VenueReferralController;
 use App\Livewire\Pages\BookingIndex;
 use App\Livewire\Pages\BookingShow;
@@ -14,3 +15,4 @@ Route::livewire('/venue/{venue:slug}', VenueDetail::class)->name('venues.show');
 Route::get('/v/{venue:slug}', VenueReferralController::class)->name('venues.referral');
 Route::livewire('/booking', BookingIndex::class)->name('bookings.index');
 Route::livewire('/booking/{booking:code}', BookingShow::class)->name('bookings.show');
+Route::get('/bukti-bayar/{payment}', PaymentProofController::class)->middleware('auth')->name('payments.proof');

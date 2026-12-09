@@ -156,7 +156,7 @@
                     <span wire:loading.remove wire:target="book">Kunci slot & lanjut bayar</span>
                     <span wire:loading wire:target="book">Mengunci slot…</span>
                 </button>
-                <p class="mt-2.5 text-center text-xs text-muted">Kamu punya {{ config('booking.hold_minutes') }} menit untuk membayar sebelum slot dilepas.</p>
+                <p class="mt-2.5 text-center text-xs text-muted">Kamu punya {{ config('booking.hold_minutes') }} menit untuk membayar sebelum slot dilepas. Nominal transfer ditambah kode unik 3 digit.</p>
             </form>
         </div>
     @endif

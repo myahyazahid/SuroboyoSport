@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 #[Fillable([
@@ -72,6 +73,24 @@ class Booking extends Model
     public function day(): CarbonImmutable
     {
         return CarbonImmutable::parse($this->date);
+    }
+
+    /** @return HasMany<Payment, $this> */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    /** Pembayaran terbaru (satu booking bisa punya lebih dari satu kalau nanti ganti metode). */
+    public function payment(): HasOne
+    {
+        return $this->hasOne(Payment::class)->latestOfMany();
+    }
+
+    /** Verifikasi admin melewati batas waktu yang dijanjikan ke pemain. */
+    public function isVerificationOverdue(): bool
+    {
+        return $this->status === BookingStatus::AwaitingVerification && $this->expires_at?->isPast();
     }
 
     public function hours(): int

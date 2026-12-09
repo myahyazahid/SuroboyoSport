@@ -3,8 +3,10 @@
     use App\Support\IndoDate;
     use App\Support\Money;
     use App\Support\Phone;
+    use App\Support\PlatformPayment;
     $b = $booking;
     $waiting = $b->isHoldActive();
+    $payment = $b->payment;
 @endphp
 <div wire:poll.15s="refreshStatus">
     <header class="flex items-center gap-3 px-5 pt-5">
@@ -27,6 +29,24 @@
                     {{ sprintf('%02d:%02d', intdiv(max(0, now()->diffInSeconds($b->expires_at, false)), 60), max(0, (int) now()->diffInSeconds($b->expires_at, false)) % 60) }}
                 </p>
                 <p class="mt-1 text-xs text-muted">Slot dikunci untukmu sampai {{ $b->expires_at->format('H:i') }} WIB. Lewat dari itu, slot dilepas otomatis.</p>
+            </div>
+        @elseif ($b->status === BookingStatus::AwaitingVerification)
+            <div class="card mt-3 p-4">
+                <p class="font-semibold">Bukti transfer sudah kami terima</p>
+                <p class="mt-1 text-sm text-muted">Admin sedang mencocokkan pembayaranmu, biasanya kurang dari {{ config('booking.verification_minutes') }} menit. Slot tetap aman untukmu selama menunggu. Halaman ini berubah otomatis begitu lunas.</p>
+            </div>
+        @elseif ($b->status === BookingStatus::Paid)
+            <div class="mt-3 rounded-xl bg-ok-bg p-4 text-ok">
+                <p class="font-semibold">Pembayaran lunas. Sampai ketemu di lapangan!</p>
+                <p class="mt-1 text-sm">Tunjukkan kode booking <b class="font-mono">{{ $b->code }}</b> ke penjaga venue saat datang.</p>
+            </div>
+        @elseif ($b->status === BookingStatus::Rejected)
+            <div class="mt-3 rounded-xl bg-danger-bg p-4 text-danger">
+                <p class="font-semibold">Pembayaran ditolak</p>
+                @if ($payment?->reject_reason)
+                    <p class="mt-1 text-sm">Alasan: {{ $payment->reject_reason }}</p>
+                @endif
+                <p class="mt-1 text-sm">Slot sudah dilepas. Kalau kamu yakin sudah transfer, hubungi admin dengan menyebut kode {{ $b->code }}.</p>
             </div>
         @elseif ($b->status === BookingStatus::Expired)
             <p class="mt-3 rounded-xl border border-line bg-surface p-4 text-sm text-muted">Waktu pembayaran habis dan slot sudah dilepas. Kamu bisa booking ulang kalau jamnya masih kosong.</p>
@@ -56,21 +76,89 @@
                 <div class="flex justify-between text-promo"><dt>Diskon</dt><dd>-{{ Money::rupiah($b->discount) }}</dd></div>
             @endif
             <div class="flex justify-between"><dt class="text-muted">Biaya layanan</dt><dd>{{ Money::rupiah($b->service_fee) }}</dd></div>
+            @if ($payment?->unique_code)
+                <div class="flex justify-between"><dt class="text-muted">Kode unik</dt><dd>{{ Money::rupiah($payment->unique_code) }}</dd></div>
+            @endif
             <div class="mt-1 flex items-baseline justify-between border-t border-line pt-3">
                 <dt class="font-semibold">Total bayar</dt>
-                <dd class="font-display text-xl font-semibold">{{ Money::rupiah($b->total) }}</dd>
+                <dd class="font-display text-xl font-semibold">{{ Money::rupiah($payment?->amount ?? $b->total) }}</dd>
             </div>
         </dl>
     </section>
 
-    @if ($waiting)
-        <section class="px-5 pt-4">
-            <div class="rounded-xl border border-dashed border-line2 p-4 text-sm text-muted">
-                <p class="font-semibold text-ink">Cara bayar</p>
-                <p class="mt-1">Instruksi pembayaran (QRIS / transfer) tampil di sini. Simpan kode booking <b class="font-mono text-ink">{{ $b->code }}</b> untuk cek status.</p>
+    @if ($waiting && $payment)
+        <section class="px-5 pt-4" id="bayar">
+            <h2 class="font-display text-lg font-semibold">Cara bayar</h2>
+
+            <div class="card mt-3 p-4" x-data="{ copied: null, copy(v, k) { navigator.clipboard?.writeText(v); this.copied = k; setTimeout(() => this.copied = null, 1500) } }">
+                <p class="text-sm text-muted">Transfer <b class="text-ink">tepat</b> sebesar</p>
+                <div class="mt-1 flex items-center justify-between gap-3">
+                    <p class="font-display text-[28px] font-semibold tracking-[-0.01em]">
+                        @php $fmt = Money::rupiah($payment->amount); @endphp
+                        {{ substr($fmt, 0, -3) }}<span class="rounded bg-promo-bg px-0.5 text-promo">{{ substr($fmt, -3) }}</span>
+                    </p>
+                    <button type="button" class="btn-secondary h-10 shrink-0 px-3 text-sm" x-on:click="copy('{{ $payment->amount }}', 'amount')">
+                        <span x-text="copied === 'amount' ? 'Tersalin' : 'Salin'">Salin</span>
+                    </button>
+                </div>
+                <p class="mt-1 text-xs text-muted">3 digit terakhir adalah kode unik supaya pembayaranmu cepat dikenali. Nominal berbeda bisa membuat verifikasi lebih lama.</p>
+
+                @if (PlatformPayment::hasBank())
+                    <div class="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
+                        <div class="min-w-0">
+                            <p class="eyebrow">Transfer bank · {{ PlatformPayment::bankName() }}</p>
+                            <p class="mt-1 font-mono text-lg">{{ PlatformPayment::accountNumber() }}</p>
+                            <p class="text-xs text-muted">a.n. {{ PlatformPayment::accountName() }}</p>
+                        </div>
+                        <button type="button" class="btn-secondary h-10 shrink-0 px-3 text-sm" x-on:click="copy('{{ preg_replace('/\D/', '', PlatformPayment::accountNumber()) }}', 'rek')">
+                            <span x-text="copied === 'rek' ? 'Tersalin' : 'Salin'">Salin</span>
+                        </button>
+                    </div>
+                @endif
+
+                @if (PlatformPayment::qrisUrl())
+                    <div class="mt-4 border-t border-line pt-4 text-center">
+                        <p class="eyebrow text-left">QRIS · semua e-wallet & m-banking</p>
+                        <img src="{{ PlatformPayment::qrisUrl() }}" alt="Kode QRIS pembayaran Suroboyo Sport" class="mx-auto mt-3 w-full max-w-[260px] rounded-lg bg-white p-2">
+                        <p class="mt-2 text-xs text-muted">Scan, lalu ketik nominal persis {{ Money::rupiah($payment->amount) }}.</p>
+                    </div>
+                @endif
+
+                @unless (PlatformPayment::isConfigured())
+                    <p class="mt-4 rounded-lg bg-promo-bg p-3 text-sm text-promo-text">Info rekening sedang disiapkan admin. Hubungi admin dengan kode booking {{ $b->code }}.</p>
+                @endunless
+
+                @if (PlatformPayment::note())
+                    <p class="mt-3 text-xs text-muted">{{ PlatformPayment::note() }}</p>
+                @endif
             </div>
+
+            <form wire:submit="submitProof" class="card mt-3 p-4">
+                <label for="proof" class="font-semibold">Unggah bukti transfer</label>
+                <p class="mt-0.5 text-xs text-muted">Screenshot dari m-banking atau e-wallet. JPG/PNG, maks 5 MB.</p>
+
+                <label for="proof" class="mt-3 flex min-h-[120px] cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-line2 bg-bg p-3 text-center text-sm text-muted">
+                    @if ($proof && $proof->isPreviewable() && ! $errors->has('proof'))
+                        <img src="{{ $proof->temporaryUrl() }}" alt="Pratinjau bukti transfer" class="max-h-[220px] rounded-lg">
+                        <span class="text-xs">Ketuk untuk ganti gambar</span>
+                    @else
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+                        <span wire:loading.remove wire:target="proof">Pilih gambar bukti transfer</span>
+                        <span wire:loading wire:target="proof">Mengunggah…</span>
+                    @endif
+                </label>
+                <input id="proof" type="file" accept="image/png,image/jpeg,image/webp" wire:model="proof" class="sr-only">
+                @error('proof') <p class="mt-1.5 text-xs text-danger">{{ $message }}</p> @enderror
+                @if ($error) <p class="mt-1.5 text-xs text-danger">{{ $error }}</p> @endif
+
+                <button type="submit" class="btn-primary mt-3 h-12 w-full" @disabled(! $proof) wire:loading.attr="disabled" wire:target="proof,submitProof">
+                    <span wire:loading.remove wire:target="submitProof">Kirim bukti transfer</span>
+                    <span wire:loading wire:target="submitProof">Mengirim…</span>
+                </button>
+            </form>
+
             <button type="button" wire:click="cancel" wire:confirm="Batalkan booking ini? Slot akan dilepas."
-                class="btn-secondary mt-4 h-12 w-full">Batalkan booking</button>
+                class="mt-4 h-11 w-full text-sm text-muted underline">Batalkan booking</button>
         </section>
     @endif
 

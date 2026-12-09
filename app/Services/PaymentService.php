@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Services;
+
+use App\Enums\BookingStatus;
+use App\Enums\PaymentStatus;
+use App\Enums\UserRole;
+use App\Models\Booking;
+use App\Models\Payment;
+use App\Models\User;
+use App\Support\Money;
+use Filament\Actions\Action;
+use Filament\Notifications\Notification;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+use InvalidArgumentException;
+
+/** Pembayaran manual: pemain unggah bukti, admin menyetujui atau menolak. */
+class PaymentService
+{
+    public function submitProof(Booking $booking, UploadedFile $file): Payment
+    {
+        $booking->refresh();
+
+        if (! $booking->isHoldActive()) {
+            throw new InvalidArgumentException('Waktu pembayaran booking ini sudah habis.');
+        }
+
+        $payment = $booking->payment;
+        $path = $file->store('payment-proofs/'.$booking->date, Payment::PROOF_DISK);
+
+        DB::transaction(function () use ($booking, $payment, $path): void {
+            $payment->update([
+                'status' => PaymentStatus::Submitted,
+                'proof_path' => $path,
+                'submitted_at' => now(),
+            ]);
+
+            // Slot tetap dipegang selama menunggu verifikasi; batas ini jadi target waktu admin.
+            $booking->update([
+                'status' => BookingStatus::AwaitingVerification,
+                'expires_at' => now()->addMinutes((int) config('booking.verification_minutes')),
+            ]);
+        });
+
+        $this->notifyAdmins($booking);
+
+        return $payment;
+    }
+
+    public function approve(Booking $booking, User $admin): void
+    {
+        $this->assertAwaitingVerification($booking);
+
+        DB::transaction(function () use ($booking, $admin): void {
+            $booking->payment->update([
+                'status' => PaymentStatus::Approved,
+                'verified_by' => $admin->id,
+                'verified_at' => now(),
+            ]);
+            $booking->update(['status' => BookingStatus::Paid, 'paid_at' => now(), 'expires_at' => null]);
+        });
+    }
+
+    public function reject(Booking $booking, User $admin, string $reason): void
+    {
+        $this->assertAwaitingVerification($booking);
+
+        DB::transaction(function () use ($booking, $admin, $reason): void {
+            $booking->payment->update([
+                'status' => PaymentStatus::Rejected,
+                'verified_by' => $admin->id,
+                'verified_at' => now(),
+                'reject_reason' => $reason,
+            ]);
+            $booking->slots()->delete();
+            $booking->update(['status' => BookingStatus::Rejected, 'expires_at' => null]);
+        });
+    }
+
+    private function assertAwaitingVerification(Booking $booking): void
+    {
+        $booking->refresh();
+
+        if ($booking->status !== BookingStatus::AwaitingVerification) {
+            throw new InvalidArgumentException('Booking ini tidak sedang menunggu verifikasi.');
+        }
+    }
+
+    /** Lonceng notifikasi di panel admin (WA ke grup admin menyusul bersama gateway WA). */
+    private function notifyAdmins(Booking $booking): void
+    {
+        $booking->loadMissing(['venue', 'payment']);
+        $admins = User::where('role', UserRole::Admin)->get();
+
+        if ($admins->isEmpty()) {
+            return;
+        }
+
+        Notification::make()
+            ->title("Bukti transfer baru: {$booking->code}")
+            ->body("{$booking->venue->name} · ".Money::rupiah($booking->payment->amount))
+            ->icon('heroicon-o-banknotes')
+            ->warning()
+            ->actions([
+                Action::make('cek')->label('Cek sekarang')->button()
+                    ->url(route('filament.admin.resources.bookings.view', $booking)),
+            ])
+            ->sendToDatabase($admins);
+    }
+}
