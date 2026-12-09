@@ -4,11 +4,14 @@ namespace App\Filament\Admin\Resources\Bookings\Schemas;
 
 use App\Enums\BookingSource;
 use App\Enums\BookingStatus;
+use App\Enums\WaMessageStatus;
+use App\Enums\WaMessageType;
 use App\Models\Booking;
 use App\Support\IndoDate;
 use App\Support\Money;
 use App\Support\Phone;
 use Filament\Infolists\Components\ImageEntry;
+use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
@@ -68,6 +71,27 @@ class BookingInfolist
                         TextEntry::make('service_fee')->label('Biaya layanan')->formatStateUsing(fn ($state) => Money::rupiah($state)),
                         TextEntry::make('commission')->label('Komisi platform')->formatStateUsing(fn ($state) => Money::rupiah($state)),
                         TextEntry::make('created_at')->label('Dibuat')->dateTime('d M Y H:i'),
+                    ]),
+                Section::make('Notifikasi WhatsApp')
+                    ->description('WA yang dikirim ke pemain, venue, dan admin untuk booking ini.')
+                    ->columnSpanFull()
+                    ->collapsible()
+                    ->schema([
+                        RepeatableEntry::make('waMessages')->hiddenLabel()
+                            ->placeholder('Belum ada WA untuk booking ini.')
+                            ->columns(4)
+                            ->schema([
+                                TextEntry::make('type')->label('Pesan')
+                                    ->formatStateUsing(fn (WaMessageType $state) => $state->label()),
+                                TextEntry::make('recipient')->label('Tujuan')->fontFamily('mono'),
+                                TextEntry::make('status')->label('Status')->badge()
+                                    ->formatStateUsing(fn (WaMessageStatus $state) => $state->label())
+                                    ->color(fn (WaMessageStatus $state) => $state->color()),
+                                TextEntry::make('sent_at')->label('Terkirim')->dateTime('d M Y H:i')
+                                    ->placeholder(fn ($record) => $record->attempts ? "{$record->attempts}x dicoba" : '–'),
+                                TextEntry::make('error')->label('Error')->color('danger')->columnSpanFull()
+                                    ->visible(fn ($record) => filled($record->error)),
+                            ]),
                     ]),
             ]),
         ]);

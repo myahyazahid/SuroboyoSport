@@ -257,7 +257,19 @@ Penting:
 
 - `APP_DEBUG=false` wajib di produksi. Kalau `true`, pesan error menampilkan isi `.env` (termasuk password DB) ke pengunjung.
 - `SESSION_SECURE_COOKIE` baru diubah ke `true` setelah SSL jalan (langkah 9). Kalau sudah `true` sementara situs masih `http://`, login akan gagal.
-- Kunci payment gateway (QRIS) dan WhatsApp nanti ditambahkan di `.env` yang sama begitu fiturnya masuk. Jangan pernah commit `.env` ke git.
+- Kunci payment gateway (QRIS) nanti ditambahkan di `.env` yang sama begitu fiturnya masuk. Jangan pernah commit `.env` ke git.
+- WhatsApp memakai [GOWA (go-whatsapp-web-multidevice)](https://github.com/aldinokemal/go-whatsapp-web-multidevice) yang kamu jalankan sendiri, sebaiknya di server yang sama dan hanya mendengarkan `127.0.0.1:3000` (jangan buka port 3000 ke internet). Setelah GOWA jalan dan nomor khusus sudah login (scan QR di dashboard GOWA), isi:
+
+  ```dotenv
+  WA_DRIVER=gowa
+  WA_GOWA_URL=http://127.0.0.1:3000
+  WA_GOWA_USERNAME=        # isi kalau GOWA dijalankan dengan --basic-auth=user:pass
+  WA_GOWA_PASSWORD=
+  WA_GOWA_DEVICE_ID=       # wajib kalau GOWA punya lebih dari satu device
+  WA_ADMIN_TARGET=         # nomor admin (0812...) atau ID grup (...@g.us), kosong = tidak dikabari
+  ```
+
+  Selama `WA_DRIVER=log`, pesan WA hanya ditulis ke `storage/logs/laravel.log`. WA dikirim lewat queue, jadi queue worker (bagian 10) wajib hidup. Riwayat dan error pengiriman terlihat di panel admin, halaman detail booking, bagian "Notifikasi WhatsApp".
 
 ```sh
 chmod 600 .env
@@ -456,7 +468,7 @@ cd /var/www/suroboyosport && php artisan optimize
 
 ## 10. Queue worker (Supervisor)
 
-Aplikasi memakai `QUEUE_CONNECTION=database`. Pekerjaan latar (misalnya notifikasi WhatsApp nanti) diproses oleh `queue:work` yang harus selalu hidup. Supervisor menyalakan ulang worker kalau mati atau server reboot.
+Aplikasi memakai `QUEUE_CONNECTION=database`. Pekerjaan latar (misalnya notifikasi WhatsApp) diproses oleh `queue:work` yang harus selalu hidup. Supervisor menyalakan ulang worker kalau mati atau server reboot.
 
 ```sh
 sudo apt install -y supervisor

@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 #[Fillable([
-    'code', 'venue_id', 'court_id', 'date', 'start_hour', 'end_hour', 'customer_name', 'customer_phone',
+    'code', 'ticket_token', 'venue_id', 'court_id', 'date', 'start_hour', 'end_hour', 'customer_name', 'customer_phone',
     'source', 'status', 'court_price', 'discount', 'service_fee', 'total', 'commission',
     'expires_at', 'paid_at', 'cancelled_at',
 ])]
@@ -31,6 +31,19 @@ class Booking extends Model
             'paid_at' => 'immutable_datetime',
             'cancelled_at' => 'immutable_datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (Booking $booking): void {
+            $booking->ticket_token = $booking->ticket_token ?: Str::random(32);
+        });
+    }
+
+    /** Link e-tiket tanpa login yang dikirim lewat WA. */
+    public function ticketUrl(): string
+    {
+        return route('tickets.show', $this->ticket_token);
     }
 
     /** Kode booking pendek yang gampang dibacakan, tanpa huruf mirip (0/O, 1/I). */
@@ -85,6 +98,12 @@ class Booking extends Model
     public function payment(): HasOne
     {
         return $this->hasOne(Payment::class)->latestOfMany();
+    }
+
+    /** @return HasMany<WaMessage, $this> */
+    public function waMessages(): HasMany
+    {
+        return $this->hasMany(WaMessage::class)->latest('id');
     }
 
     /** Verifikasi admin melewati batas waktu yang dijanjikan ke pemain. */

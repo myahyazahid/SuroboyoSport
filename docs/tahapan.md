@@ -81,19 +81,20 @@ Opsi pembayaran pertama, dipakai saat pilot.
 - [x] Status booking: `menunggu_pembayaran` → `menunggu_verifikasi` → `lunas` / `ditolak`
 - [x] Hold diperpanjang selama status `menunggu_verifikasi` (misal maks. 60 menit) supaya slot tidak lepas saat menunggu admin
 - [x] Admin melihat antrean verifikasi, cocokkan dengan mutasi rekening, klik **Approve** atau **Tolak** (dengan alasan)
-- [x] Notifikasi ke admin setiap ada bukti baru (badge + lonceng notifikasi di panel admin; WA ke grup admin menyusul di Tahap 5)
+- [x] Notifikasi ke admin setiap ada bukti baru (badge + lonceng notifikasi di panel admin, plus WA ke grup admin sejak Tahap 5)
 - [x] Tabel `payments` dengan kolom `method` (`manual` / `gateway`) agar Tahap 8 tinggal menambah metode baru
 
 **Selesai kalau:** booking bisa sampai lunas lewat approve admin, dan booking yang ditolak atau kedaluwarsa melepas slotnya.
 
 ## Tahap 5 — Konfirmasi WA & e-tiket
 
-- [ ] Integrasi gateway WA (nomor khusus) lewat queue
-- [ ] WA ke pemain saat booking lunas: kode booking, venue, jam, link e-tiket
-- [ ] WA ke pemain kalau pembayaran ditolak (dengan alasan)
-- [ ] WA ke venue setiap ada booking baru
-- [ ] Halaman e-tiket (link unik, tanpa login) + QR kode booking
-- [ ] Fallback: e-tiket tetap tampil di halaman sukses walau WA gagal
+- [x] Integrasi gateway WA (nomor khusus) lewat queue: GOWA (go-whatsapp-web-multidevice) yang di-host sendiri, `WA_DRIVER=gowa`. Riwayat WA tersimpan di tabel `wa_messages`, gagal dicoba ulang 3x
+- [x] WA ke pemain saat booking lunas: kode booking, venue, jam, link e-tiket
+- [x] WA ke pemain kalau pembayaran ditolak (dengan alasan)
+- [x] WA ke venue setiap ada booking baru (dikirim saat booking lunas, ke nomor WA venue)
+- [x] Halaman e-tiket (link unik `/tiket/{token}`, tanpa login) + QR
+- [x] Fallback: e-tiket tetap tampil di halaman booking walau WA gagal; admin bisa kirim ulang WA gagal dari detail booking
+- [x] Tambahan dari Tahap 4: WA ke nomor/grup admin setiap ada bukti transfer baru (`WA_ADMIN_TARGET`)
 
 **Selesai kalau:** setiap booking lunas menghasilkan WA + e-tiket yang bisa dicek penjaga venue.
 
