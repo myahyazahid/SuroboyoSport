@@ -1,7 +1,13 @@
 <?php
 
+use App\Providers\AppServiceProvider;
+use App\Providers\Filament\AdminPanelProvider;
+use App\Providers\Filament\MitraPanelProvider;
+use App\Providers\Filament\OrganizerPanelProvider;
+
 return [
-    App\Providers\AppServiceProvider::class,
-    App\Providers\Filament\AdminPanelProvider::class,
-    App\Providers\Filament\MitraPanelProvider::class,
+    AppServiceProvider::class,
+    AdminPanelProvider::class,
+    MitraPanelProvider::class,
+    OrganizerPanelProvider::class,
 ];

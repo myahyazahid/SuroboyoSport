@@ -8,6 +8,14 @@
 @endphp
 @if (! $b)
     <p class="ss-muted">Booking tidak ditemukan.</p>
+@elseif ($b->isBlock() && $b->tournament)
+    <dl class="ss-detail">
+        <div class="ss-detail-full"><dt>Turnamen</dt><dd>{{ $b->tournament->title }}</dd></div>
+        <div><dt>Penyelenggara</dt><dd>{{ $b->tournament->organizerName() }}</dd></div>
+        <div><dt>Status</dt><dd>{{ $b->tournament->status->label() }}</dd></div>
+        <div><dt>Lapangan</dt><dd>{{ $b->court->name }}</dd></div>
+        <div><dt>Jadwal</dt><dd>{{ IndoDate::long($b->day()) }}, {{ $b->timeLabel() }}</dd></div>
+    </dl>
 @elseif ($b->isBlock())
     <dl class="ss-detail">
         <div><dt>Lapangan</dt><dd>{{ $b->court->name }}</dd></div>

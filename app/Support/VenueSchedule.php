@@ -34,6 +34,7 @@ class VenueSchedule
         $this->bookings = Booking::where('venue_id', $venue->id)
             ->where('date', $date->toDateString())
             ->whereIn('status', collect(BookingStatus::cases())->filter->holdsSlots()->all())
+            ->with('tournament')
             ->orderBy('start_hour')
             ->get();
         $this->promos = Promo::where('venue_id', $venue->id)->runningOn($date)->get();

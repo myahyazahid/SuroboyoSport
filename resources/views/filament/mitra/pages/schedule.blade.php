@@ -72,6 +72,7 @@
                                             @php
                                                 $span = min($booking->end_hour, last($s->hours) + 1) - $hour;
                                                 $kind = match (true) {
+                                                    $booking->isBlock() && $booking->tournament_id => 'tournament',
                                                     $booking->isBlock() => 'block',
                                                     $booking->status !== BookingStatus::Paid => 'wait',
                                                     $booking->source === BookingSource::Offline => 'offline',
@@ -80,8 +81,11 @@
                                             @endphp
                                             <td rowspan="{{ $span }}" class="ss-cell-wrap">
                                                 <button type="button" class="ss-cell ss-cell-{{ $kind }}" wire:click="mountAction('bookingDetail', { booking: {{ $booking->id }} })"
-                                                    aria-label="{{ $booking->isBlock() ? 'Slot diblokir' : 'Booking '.$booking->customer_name }}, {{ $booking->timeLabel() }}">
-                                                    @if ($booking->isBlock())
+                                                    aria-label="{{ $booking->tournament_id ? 'Dipakai turnamen' : ($booking->isBlock() ? 'Slot diblokir' : 'Booking '.$booking->customer_name) }}, {{ $booking->timeLabel() }}">
+                                                    @if ($kind === 'tournament')
+                                                        <span class="ss-cell-title">Turnamen</span>
+                                                        <span class="ss-cell-meta">{{ $booking->tournament?->title }}</span>
+                                                    @elseif ($booking->isBlock())
                                                         <span class="ss-cell-title">Diblokir</span>
                                                         <span class="ss-cell-meta">{{ $booking->note }}</span>
                                                     @else
@@ -130,6 +134,7 @@
                 <span><i class="ss-dot ss-dot-wait"></i> Menunggu bayar</span>
                 <span><i class="ss-dot ss-dot-offline"></i> Offline</span>
                 <span><i class="ss-dot ss-dot-block"></i> Diblokir</span>
+                <span><i class="ss-dot ss-dot-tournament"></i> Turnamen</span>
                 <span><i class="ss-dot ss-dot-promo"></i> Kosong · promo jam sepi</span>
                 <span><x-filament::icon icon="heroicon-s-check-badge" class="ss-legend-icon" /> Sudah datang</span>
             </div>
