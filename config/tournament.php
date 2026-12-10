@@ -10,4 +10,10 @@ return [
 
     // Paling jauh turnamen bisa dijadwalkan.
     'max_days_ahead' => 180,
+
+    // Lama kuota dikunci untuk pendaftar selama menyelesaikan pembayaran.
+    'hold_minutes' => (int) env('TOURNAMENT_HOLD_MINUTES', 30),
+
+    // Biaya layanan per pendaftaran (dibayar pemain). Bisa diubah admin di Pengaturan pembayaran.
+    'service_fee' => 3000,
 ];

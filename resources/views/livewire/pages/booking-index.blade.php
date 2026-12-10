@@ -31,9 +31,15 @@
             @foreach ($tabs as $key => $label)
                 <x-header-tab wire:click="setTab('{{ $key }}')" :active="$tab === $key" :count="$key === 'aktif' ? $counts['aktif'] : null">{{ $label }}</x-header-tab>
             @endforeach
+            @if ($registrations->isNotEmpty())
+                <x-header-tab wire:click="setTab('turnamen')" :active="$tab === 'turnamen'">Turnamen</x-header-tab>
+            @endif
         </div>
     </x-page-header>
 
+    @if ($tab === 'turnamen')
+        @include('livewire.pages.partials.my-registrations')
+    @else
     @if ($next)
         @php $mapsQuery = $next->venue->latitude && $next->venue->longitude ? $next->venue->latitude.','.$next->venue->longitude : $next->venue->name.' '.$next->venue->address; @endphp
         <section class="relative mx-3.5 mt-3.5 overflow-hidden rounded-xl border border-line bg-surface" wire:key="next-{{ $next->id }}">
@@ -146,5 +152,6 @@
         </div>
     @else
         <div class="h-6"></div>
+    @endif
     @endif
 </div>

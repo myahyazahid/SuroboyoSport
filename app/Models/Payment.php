@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
-    'booking_id', 'method', 'status', 'amount', 'unique_code', 'proof_path', 'submitted_at',
+    'booking_id', 'tournament_registration_id', 'method', 'status', 'amount', 'unique_code', 'proof_path', 'submitted_at',
     'verified_by', 'verified_at', 'reject_reason', 'gateway_reference', 'gateway', 'qr_string', 'qr_url',
     'gateway_expires_at', 'paid_at',
 ])]
@@ -34,6 +34,17 @@ class Payment extends Model
     public function booking(): BelongsTo
     {
         return $this->belongsTo(Booking::class);
+    }
+
+    /** Pendaftaran turnamen yang dibayar (null = pembayaran booking lapangan). @return BelongsTo<TournamentRegistration, $this> */
+    public function registration(): BelongsTo
+    {
+        return $this->belongsTo(TournamentRegistration::class, 'tournament_registration_id');
+    }
+
+    public function isForRegistration(): bool
+    {
+        return $this->tournament_registration_id !== null;
     }
 
     /** @return BelongsTo<User, $this> */

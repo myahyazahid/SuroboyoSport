@@ -46,6 +46,7 @@ class PaymentSettings extends Page
             'manual_enabled' => Setting::get('payment.manual_enabled', '1') === '1',
             'support_whatsapp' => Setting::get('support.whatsapp'),
             'support_hours' => Setting::get('support.hours'),
+            'tournament_service_fee' => (int) Setting::get('tournament.service_fee', (string) config('tournament.service_fee')),
         ]);
     }
 
@@ -97,6 +98,12 @@ class PaymentSettings extends Page
                             }),
                         TextInput::make('support_hours')->label('Jam balas')->placeholder(SupportContact::DEFAULT_HOURS)->maxLength(40),
                     ]),
+                Section::make('Turnamen')
+                    ->description('Biaya layanan dibayar pemain per pendaftaran berbayar. Turnamen gratis tidak dikenai biaya layanan. Komisi platform '.config('tournament.commission_percent').'% dipotong dari biaya pendaftaran saat pencairan.')
+                    ->schema([
+                        TextInput::make('tournament_service_fee')->label('Biaya layanan per pendaftaran')->prefix('Rp')
+                            ->numeric()->integer()->minValue(0)->maxValue(100000)->required(),
+                    ]),
             ]);
     }
 
@@ -125,6 +132,7 @@ class PaymentSettings extends Page
         Setting::putMany([
             'support.whatsapp' => Phone::normalize($state['support_whatsapp'] ?? null),
             'support.hours' => filled($state['support_hours'] ?? null) ? trim($state['support_hours']) : null,
+            'tournament.service_fee' => (string) (int) ($state['tournament_service_fee'] ?? config('tournament.service_fee')),
         ]);
 
         Notification::make()->title('Pengaturan pembayaran disimpan')->success()->send();

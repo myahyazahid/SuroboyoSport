@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ParticipantType;
+use App\Enums\RegistrationStatus;
 use App\Enums\Sport;
 use App\Enums\TournamentFormat;
 use App\Enums\TournamentStatus;
@@ -112,6 +113,43 @@ class Tournament extends Model
     public function courtBlocks(): HasMany
     {
         return $this->hasMany(Booking::class);
+    }
+
+    /** @return HasMany<TournamentRegistration, $this> */
+    public function registrations(): HasMany
+    {
+        return $this->hasMany(TournamentRegistration::class);
+    }
+
+    /** Pendaftar yang masih memakan kuota (termasuk yang sedang membayar). */
+    public function takenSpots(): int
+    {
+        return $this->registrations()->whereIn('status', RegistrationStatus::holding())
+            ->where(fn ($q) => $q->where('status', '!=', RegistrationStatus::AwaitingPayment)->orWhere('expires_at', '>', now()))
+            ->count();
+    }
+
+    public function remainingSpots(): int
+    {
+        return max(0, $this->max_participants - $this->takenSpots());
+    }
+
+    /** Tayang di aplikasi pemain. */
+    public function isPublic(): bool
+    {
+        return in_array($this->status, [TournamentStatus::Open, TournamentStatus::RegistrationClosed, TournamentStatus::Ongoing, TournamentStatus::Finished], true);
+    }
+
+    /** Pendaftaran masih dibuka (belum lewat tanggal tutup). Kuota dicek terpisah. */
+    public function acceptsRegistrations(): bool
+    {
+        return $this->status === TournamentStatus::Open && today()->lte($this->registration_closes_on);
+    }
+
+    /** @param Builder<Tournament> $query */
+    public function scopePublic(Builder $query): void
+    {
+        $query->whereIn('status', [TournamentStatus::Open, TournamentStatus::RegistrationClosed, TournamentStatus::Ongoing, TournamentStatus::Finished]);
     }
 
     /** Turnamen yang dibuat venue sendiri (bukan EO). */

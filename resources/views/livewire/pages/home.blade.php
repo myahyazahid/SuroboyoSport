@@ -60,13 +60,15 @@
             <span class="flex size-11 items-center justify-center transition-transform group-hover:-translate-y-0.5"><x-menu-icon name="ulang" /></span>
             <span class="{{ $label }}">Main lagi</span>
         </a>
-        <span aria-disabled="true" title="Segera hadir" class="{{ $cell }}">
-            <span class="relative flex size-11 items-center justify-center opacity-70">
+        <a href="{{ route('tournaments.index') }}" wire:navigate class="{{ $cell }}">
+            <span class="relative flex size-11 items-center justify-center transition-transform group-hover:-translate-y-0.5">
                 <x-menu-icon name="turnamen" />
-                <span class="absolute -right-3 -top-1 rounded-[4px] bg-surface2 px-1 py-[3px] font-mono text-[8px] font-bold leading-none text-soft">SOON</span>
+                @if ($tournaments->isNotEmpty())
+                    <span class="absolute -right-2.5 -top-1 rounded-[4px] bg-badge-promo px-1 py-[3px] font-mono text-[8px] font-bold leading-none text-[#1A1206]">{{ $tournaments->count() }}</span>
+                @endif
             </span>
-            <span class="{{ $label }} text-muted">Turnamen</span>
-        </span>
+            <span class="{{ $label }}">Turnamen</span>
+        </a>
     </nav>
 
     @if ($promos->isNotEmpty())
@@ -89,6 +91,23 @@
                             <p class="text-xs">{{ $row['free'] }} slot kosong</p>
                         </div>
                     </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
+    @if ($tournaments->isNotEmpty())
+        <section class="pt-6" id="turnamen">
+            <div class="flex items-end justify-between px-4">
+                <div>
+                    <p class="eyebrow">Turnamen buka pendaftaran</p>
+                    <h2 class="mt-1 font-display text-xl font-semibold tracking-[-0.02em]">Ayo tanding bareng</h2>
+                </div>
+                <a href="{{ route('tournaments.index') }}" wire:navigate class="text-[13px] font-semibold text-label">Lihat semua</a>
+            </div>
+            <div class="mt-3 flex snap-x gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+                @foreach ($tournaments as $t)
+                    <x-tournament-card :tournament="$t" compact wire:key="home-t-{{ $t->id }}" />
                 @endforeach
             </div>
         </section>

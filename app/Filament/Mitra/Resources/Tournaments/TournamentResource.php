@@ -7,6 +7,7 @@ use App\Filament\Mitra\Resources\Tournaments\Pages\CreateTournament;
 use App\Filament\Mitra\Resources\Tournaments\Pages\EditTournament;
 use App\Filament\Mitra\Resources\Tournaments\Pages\ListTournaments;
 use App\Filament\Mitra\Resources\Tournaments\Pages\ViewTournament;
+use App\Filament\Shared\Tournaments\RegistrationsRelationManager;
 use App\Filament\Shared\Tournaments\TournamentActions;
 use App\Filament\Shared\Tournaments\TournamentForm;
 use App\Filament\Shared\Tournaments\TournamentInfolist;
@@ -119,6 +120,11 @@ class TournamentResource extends Resource
     public static function getNavigationBadgeTooltip(): ?string
     {
         return 'Permintaan EO menunggu tanggapan';
+    }
+
+    public static function getRelations(): array
+    {
+        return [RegistrationsRelationManager::class];
     }
 
     public static function getPages(): array
