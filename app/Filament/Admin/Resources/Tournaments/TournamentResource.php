@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\Tournaments;
 use App\Enums\TournamentStatus;
 use App\Filament\Admin\Resources\Tournaments\Pages\ListTournaments;
 use App\Filament\Admin\Resources\Tournaments\Pages\ViewTournament;
+use App\Filament\Shared\Tournaments\RegistrationsRelationManager;
 use App\Filament\Shared\Tournaments\TournamentActions;
 use App\Filament\Shared\Tournaments\TournamentInfolist;
 use App\Filament\Shared\Tournaments\TournamentsTable;
@@ -80,6 +81,11 @@ class TournamentResource extends Resource
     public static function getNavigationBadgeTooltip(): ?string
     {
         return 'Menunggu ditayangkan';
+    }
+
+    public static function getRelations(): array
+    {
+        return [RegistrationsRelationManager::class];
     }
 
     public static function getPages(): array

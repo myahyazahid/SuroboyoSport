@@ -4,6 +4,7 @@ namespace App\Livewire\Pages;
 
 use App\Enums\BookingStatus;
 use App\Models\Booking;
+use App\Models\TournamentRegistration;
 use App\Support\PlayerAuth;
 use App\Support\QrCode;
 use Illuminate\Contracts\View\View;
@@ -25,7 +26,7 @@ class BookingIndex extends Component
 
     public function setTab(string $tab): void
     {
-        $this->tab = in_array($tab, ['aktif', 'selesai', 'batal'], true) ? $tab : 'aktif';
+        $this->tab = in_array($tab, ['aktif', 'selesai', 'batal', 'turnamen'], true) ? $tab : 'aktif';
     }
 
     /** Booking pemain/perangkat ini, dikelompokkan per tab. @return array<string, Collection<int, Booking>> */
@@ -62,7 +63,10 @@ class BookingIndex extends Component
     {
         $player = PlayerAuth::player();
         $groups = $this->grouped();
-        $list = $groups[$this->tab];
+        $registrations = $player
+            ? TournamentRegistration::with('tournament.venue')->where('user_id', $player->id)->latest('id')->get()
+            : collect();
+        $list = $groups[$this->tab] ?? collect();
 
         // Kartu "Main berikutnya": booking lunas terdekat yang belum lewat.
         $next = $this->tab === 'aktif' ? $list->first(fn (Booking $b) => $b->status === BookingStatus::Paid) : null;
@@ -74,6 +78,7 @@ class BookingIndex extends Component
             'counts' => array_map(fn (Collection $c) => $c->count(), $groups),
             'total' => array_sum(array_map(fn (Collection $c) => $c->count(), $groups)),
             'player' => $player,
+            'registrations' => $registrations,
             'googleEnabled' => PlayerAuth::googleEnabled(),
         ])->title('Booking saya');
     }

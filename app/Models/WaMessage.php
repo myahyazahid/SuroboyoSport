@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['booking_id', 'type', 'recipient', 'body', 'status', 'attempts', 'provider_message_id', 'error', 'sent_at'])]
+#[Fillable(['booking_id', 'tournament_registration_id', 'type', 'recipient', 'body', 'status', 'attempts', 'provider_message_id', 'error', 'sent_at'])]
 class WaMessage extends Model
 {
     protected function casts(): array
