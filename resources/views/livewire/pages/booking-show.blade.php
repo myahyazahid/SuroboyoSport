@@ -11,27 +11,53 @@
     $qrActive = $waiting && $payment?->hasActiveQr();
 @endphp
 <div @if ($qrActive) wire:poll.5s="refreshStatus" @else wire:poll.15s="refreshStatus" @endif>
-    <header class="flex items-center gap-3 px-5 pt-5">
+    <header @class(['flex items-center gap-3 px-5', 'border-b border-line bg-surface py-3' => $waiting, 'pt-5' => ! $waiting])>
         <a href="{{ route('venues.show', $b->venue) }}" wire:navigate aria-label="Kembali ke venue" class="flex size-11 items-center justify-center rounded-md border border-line bg-surface text-ink">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
         </a>
-        <h1 class="flex-1 font-display text-lg font-semibold">Booking {{ $b->code }}</h1>
+        <h1 class="flex-1 font-display text-lg font-semibold">{{ $waiting ? 'Pembayaran' : 'Booking '.$b->code }}</h1>
+        @if ($waiting)
+            <span class="font-mono text-xs text-muted">{{ $b->code }}</span>
+        @endif
     </header>
 
+    @if ($waiting)
+        {{-- Total & batas waktu di paling atas, lalu cara bayar. Detail booking menyusul di bawah. --}}
+        <section class="border-b-8 border-off bg-surface px-5 py-4" wire:key="countdown-{{ $b->expires_at->timestamp }}"
+            x-data="{ t: null, end: {{ $b->expires_at->getTimestampMs() }}, left: 0, tick() { this.left = Math.max(0, Math.floor((this.end - Date.now()) / 1000)); if (this.left === 0) { clearInterval(this.t); $wire.refreshStatus(); } }, destroy() { clearInterval(this.t) } }"
+            x-init="t = setInterval(() => tick(), 1000); tick()">
+            <x-booking-status :status="$b->status" />
+            <div class="mt-3 flex items-end justify-between gap-3">
+                <div>
+                    <p class="text-[13px] text-muted">Total pembayaran</p>
+                    <p class="font-display text-[28px] font-bold leading-tight tracking-[-0.01em] text-label">{{ Money::rupiah($payment?->amount ?? $b->total) }}</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-muted">Bayar dalam</p>
+                    <p class="font-mono text-xl font-medium tabular-nums text-promo" x-text="String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0')">
+                        {{ sprintf('%02d:%02d', intdiv(max(0, (int) now()->diffInSeconds($b->expires_at, false)), 60), max(0, (int) now()->diffInSeconds($b->expires_at, false)) % 60) }}
+                    </p>
+                </div>
+            </div>
+            <p class="mt-2 text-xs text-muted">Jatuh tempo {{ IndoDate::short($b->expires_at) }} · {{ $b->expires_at->format('H:i') }} WIB. Lewat dari itu, slot dilepas otomatis.</p>
+        </section>
+
+        @if ($payment)
+        <section class="border-b-8 border-off bg-surface px-5 pb-5 pt-2" id="bayar" aria-label="Cara bayar">
+            @if (session('payment_notice'))
+                <p role="alert" class="mt-3 rounded-xl border border-promo-line bg-promo-bg p-3 text-sm text-promo-text">{{ session('payment_notice') }}</p>
+            @endif
+
+            @include('livewire.pages.partials.pay-methods', ['payment' => $payment, 'qrActive' => $qrActive, 'code' => $b->code, 'merchant' => 'Suroboyo Sport · '.$b->venue->name])
+        </section>
+        @endif
+    @endif
+
+    @unless ($waiting)
     <section class="px-5 pt-5">
         <x-booking-status :status="$b->status" />
 
-        @if ($waiting)
-            <div class="card mt-3 p-4" wire:key="countdown-{{ $b->expires_at->timestamp }}"
-                x-data="{ t: null, end: {{ $b->expires_at->getTimestampMs() }}, left: 0, tick() { this.left = Math.max(0, Math.floor((this.end - Date.now()) / 1000)); if (this.left === 0) { clearInterval(this.t); $wire.refreshStatus(); } } }"
-                x-init="tick(); t = setInterval(() => tick(), 1000)">
-                <p class="text-sm text-muted">Selesaikan pembayaran dalam</p>
-                <p class="mt-1 font-mono text-[32px] font-medium tabular-nums text-brand" x-text="String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0')">
-                    {{ sprintf('%02d:%02d', intdiv(max(0, now()->diffInSeconds($b->expires_at, false)), 60), max(0, (int) now()->diffInSeconds($b->expires_at, false)) % 60) }}
-                </p>
-                <p class="mt-1 text-xs text-muted">Slot dikunci untukmu sampai {{ $b->expires_at->format('H:i') }} WIB. Lewat dari itu, slot dilepas otomatis.</p>
-            </div>
-        @elseif ($b->status === BookingStatus::AwaitingVerification)
+        @if ($b->status === BookingStatus::AwaitingVerification)
             <div class="card mt-3 p-4">
                 <p class="font-semibold">Bukti transfer sudah kami terima</p>
                 <p class="mt-1 text-sm text-muted">Admin sedang mencocokkan pembayaranmu, biasanya kurang dari {{ config('booking.verification_minutes') }} menit. Slot tetap aman untukmu selama menunggu. Halaman ini berubah otomatis begitu lunas.</p>
@@ -73,6 +99,7 @@
             <p class="mt-3 rounded-xl border border-line bg-surface p-4 text-sm text-muted">Booking ini sudah kamu batalkan.</p>
         @endif
     </section>
+    @endunless
 
     <section class="px-5 pt-5">
         <div class="card p-4">
@@ -108,21 +135,31 @@
         </dl>
     </section>
 
-    @if ($waiting && $payment)
-        <section class="px-5 pt-4" id="bayar">
-            <h2 class="font-display text-lg font-semibold">Cara bayar</h2>
-
-            @if (session('payment_notice'))
-                <p role="alert" class="mt-3 rounded-xl border border-promo-line bg-promo-bg p-3 text-sm text-promo-text">{{ session('payment_notice') }}</p>
-            @endif
-
-            @include('livewire.pages.partials.pay-methods', ['payment' => $payment, 'qrActive' => $qrActive, 'code' => $b->code])
+    @if ($waiting)
+        <div class="px-5 pt-3">
             <button type="button" wire:click="cancel" wire:confirm="Batalkan booking ini? Slot akan dilepas."
-                class="mt-4 h-11 w-full text-sm text-muted underline">Batalkan booking</button>
-        </section>
+                class="h-11 w-full text-sm text-muted underline">Batalkan booking</button>
+        </div>
+    @endif
+
+    @if ($qrActive)
+        {{-- Tombol tetap di atas menu bawah --}}
+        <div class="fixed inset-x-0 bottom-[68px] z-30 mx-auto w-full max-w-[480px] border-t border-line bg-bar px-5 py-3">
+            @if ($statusNotice)
+                <p role="status" class="mb-2 text-center text-xs text-promo-text">{{ $statusNotice }}</p>
+            @endif
+            <button type="button" wire:click="checkStatus" wire:loading.attr="disabled" wire:target="checkStatus"
+                class="flex h-[50px] w-full items-center justify-center rounded-[14px] bg-brand-hover font-display text-base font-semibold text-white transition-colors hover:bg-soft disabled:opacity-60">
+                <span wire:loading.remove wire:target="checkStatus">Cek status pembayaran</span>
+                <span wire:loading wire:target="checkStatus">Mengecek…</span>
+            </button>
+        </div>
     @endif
 
     <p class="px-5 pb-6 pt-5 text-center text-xs text-muted">
         <a href="{{ route('bookings.index') }}" wire:navigate class="underline">Lihat semua booking saya</a>
     </p>
+    @if ($qrActive)
+        <div class="h-[76px]" aria-hidden="true"></div>
+    @endif
 </div>

@@ -6,6 +6,7 @@ use App\Enums\BookingSource;
 use App\Exceptions\InvalidPromoCodeException;
 use App\Exceptions\SlotUnavailableException;
 use App\Http\Controllers\VenueReferralController;
+use App\Models\BookingSlot;
 use App\Models\Court;
 use App\Models\Promo;
 use App\Models\PromoCode;
@@ -141,6 +142,42 @@ class SlotPicker extends Component
         })->all();
     }
 
+    /**
+     * Jumlah jam yang masih bisa dibooking per lapangan di tanggal terpilih, untuk kartu pilih lapangan.
+     * Jam terisi & promo diambil sekali untuk semua lapangan supaya venue besar tidak menambah query.
+     *
+     * @return array<int, array{open: bool, free: int, promo: int|null}>
+     */
+    #[Computed]
+    public function availability(): array
+    {
+        if ($this->courts->isEmpty()) {
+            return [];
+        }
+
+        $service = app(BookingService::class);
+        $service->releaseExpiredHolds();
+        $day = $this->day();
+        $promos = $service->promosOn($this->courts->first(), $day);
+        $taken = BookingSlot::whereIn('court_id', $this->courts->pluck('id'))
+            ->where('date', $day->toDateString())
+            ->get(['court_id', 'start_hour'])
+            ->groupBy('court_id');
+
+        return $this->courts->mapWithKeys(function (Court $court) use ($service, $day, $promos, $taken) {
+            $hours = $court->slotHoursOn($day);
+            $free = collect($hours)
+                ->diff($taken->get($court->id)?->pluck('start_hour') ?? [])
+                ->reject(fn (int $h) => $service->isPast($day, $h));
+
+            return [$court->id => [
+                'open' => $hours !== [],
+                'free' => $free->count(),
+                'promo' => $free->map(fn (int $h) => Promo::bestFor($promos, $court->id, $day, $h)?->discount_percent)->max(),
+            ]];
+        })->all();
+    }
+
     public function selectCourt(int $id): void
     {
         if ($this->courts->contains('id', $id)) {
@@ -187,10 +224,16 @@ class SlotPicker extends Component
         $this->picked = $picked;
     }
 
+    public function clearPicked(): void
+    {
+        $this->notice = null;
+        $this->resetSelection();
+    }
+
     /** Dipanggil wire:poll: buang pilihan yang barusan diambil orang lain. */
     public function refreshSlots(): void
     {
-        unset($this->grid);
+        unset($this->grid, $this->availability);
         $free = collect($this->grid)->where('state', 'free')->pluck('hour')->all();
 
         if ($this->picked && array_diff($this->picked, $free)) {
@@ -279,7 +322,7 @@ class SlotPicker extends Component
         } catch (SlotUnavailableException $e) {
             $this->checkout = false;
             $this->resetSelection();
-            unset($this->grid);
+            unset($this->grid, $this->availability);
             $this->notice = $e->getMessage();
 
             return null;

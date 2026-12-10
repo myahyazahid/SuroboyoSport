@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking B1 — tata letak lapangan &amp; halaman bayar QRIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E9E5F7;font-family:Inter,sans-serif;color:#140E2E}
+button{font:inherit;cursor:pointer}
+a{color:#4C3BB0}
+p{margin:0}
+.mono{font-family:'JetBrains Mono',monospace}
+.disp{font-family:'Space Grotesk',sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:40px 24px 80px}
+.wrap>h1{font-family:'Space Grotesk',sans-serif;font-size:32px;margin:0 0 6px;letter-spacing:-.02em}
+.lead{color:#5E5682;font-size:14px;max-width:780px;line-height:1.5}
+.part{margin-top:56px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#6A55E8}
+.row{margin-top:28px}
+.row>h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin:0}
+.note{margin:6px 0 20px;color:#5E5682;font-size:14px;line-height:1.5;max-width:820px}
+.screens{display:flex;flex-wrap:wrap;gap:32px}
+figure{margin:0}
+figcaption{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5E5682;margin-bottom:10px}
+.phone{position:relative;width:390px;height:844px;border-radius:28px;overflow:hidden;background:#F7F5FF;box-shadow:0 0 0 1px #D3CCEB,0 12px 32px rgba(20,14,46,.12)}
+.phone.white{background:#fff}
+
+/* header B1 */
+.hdr{background:#4C3BB0;color:#fff;padding:16px 20px 52px}
+.hdr-top{display:flex;align-items:center;gap:12px}
+.back{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:transparent}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#DCD5FF}
+.htitle{margin-top:2px;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600}
+.datecard{margin:-36px 12px 0;background:#fff;border-radius:18px;border:1px solid #E4DFF5;padding:10px;box-shadow:0 8px 20px rgba(20,14,46,.08);position:relative}
+.dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.d{height:56px;border-radius:12px;border:1px solid #E4DFF5;background:#fff;padding:0}
+.d small{display:block;font-size:11px;color:#5E5682}
+.d b{display:block;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;color:#140E2E}
+.d.on{background:#6A55E8;border-color:#6A55E8}
+.d.on small,.d.on b{color:#fff}
+.d.today small{color:#6A55E8;font-weight:600}
+
+/* timeline */
+.tl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tl li{display:flex;gap:12px}
+.tl .t{width:46px;padding-top:12px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#5E5682;flex-shrink:0}
+.slot{flex:1;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:13px;border:1px solid transparent}
+.promo{border-color:#F2C48A;background:#FFF1DD;color:#8A4B00}
+.free{border-color:#6CC3DB;background:#E6F7FC;color:#0B5C73}
+.off{background:#EEEBF6;color:#8A82AD}
+.slot.add{border:1px dashed #B4A6FC;background:#fff;color:#4C3BB0}
+.slot.pick{height:94px;border:0;border-radius:14px;background:#6A55E8;color:#fff;flex-direction:column;align-items:flex-start;padding:12px 14px;text-align:left}
+.tl .t2{display:flex;flex-direction:column;justify-content:space-between;padding:12px 0;color:#6A55E8}
+.cta{position:absolute;left:12px;right:12px;bottom:14px;background:#140E2E;color:#F5F3FF;border-radius:20px;padding:12px 12px 12px 18px;display:flex;align-items:center;gap:12px;z-index:2}
+.cta a{height:48px;padding:0 20px;border-radius:14px;background:#836EF9;color:#140E2E;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;display:flex;align-items:center;text-decoration:none}
+.sec{display:flex;justify-content:space-between;align-items:baseline}
+.sec h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600}
+.sec span{font-size:12px;color:#5E5682}
+
+/* thumbnail lapangan */
+.field{position:relative;border-radius:10px;background:#1F7A5A;overflow:hidden}
+.field::before{content:"";position:absolute;inset:6px;border:2px solid rgba(255,255,255,.5);border-radius:3px}
+.field::after{content:"";position:absolute;left:50%;top:6px;bottom:6px;border-left:2px solid rgba(255,255,255,.5)}
+
+/* halaman bayar */
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid #EEEBF6}
+.topbar h1{margin:0;flex:1;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:#140E2E;display:flex;align-items:center;justify-content:center}
+.band{height:8px;background:#F3F1F9}
+.qrislogo{display:inline-flex;align-items:center;gap:6px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:.04em;color:#140E2E}
+.qrislogo i{display:inline-block;width:20px;height:20px;border-radius:5px;background:#140E2E;position:relative}
+.qrislogo i::before{content:"";position:absolute;inset:4px;border:2px solid #fff;border-radius:2px}
+.btn-o{height:44px;padding:0 14px;border-radius:12px;border:1px solid #D3CCEB;background:#fff;color:#140E2E;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-p{height:50px;border-radius:14px;border:0;background:#6A55E8;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.dot{width:8px;height:8px;border-radius:50%;background:#08708C;flex-shrink:0;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #EEEBF6}
+.tabs button{height:44px;border:0;background:transparent;font-size:14px;font-weight:600;color:#5E5682;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:#6A55E8;border-bottom-color:#6A55E8}
+.steps{margin:0;padding:12px 16px 0 34px;font-size:13px;line-height:1.5;color:#140E2E;display:flex;flex-direction:column;gap:6px}
+.steps li::marker{color:#6A55E8;font-weight:700}
+.applist{list-style:none;margin:0;padding:0}
+.applist li{display:flex;align-items:center;gap:12px;padding:0 16px;height:56px;border-bottom:1px solid #F3F1F9;font-size:14px;font-weight:600}
+.applist .av{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="qr" viewBox="0 0 25 25">
+    <g fill="#140E2E"><path d="M0 0h7v7H0zM18 0h7v7h-7zM0 18h7v7H0z"/></g>
+    <g fill="#FFFFFF"><path d="M1 1h5v5H1zM19 1h5v5h-5zM1 19h5v5H1z"/></g>
+    <g fill="#140E2E"><path d="M2 2h3v3H2zM20 2h3v3h-3zM2 20h3v3H2zM9 1h1v1H9zM11 0h2v2h-2zM14 2h1v3h-1zM9 4h3v1H9zM10 6h2v2h-2zM13 7h3v1h-3zM8 9h2v2H8zM0 9h3v1H0zM4 9h2v2H4zM11 10h3v1h-3zM16 9h2v2h-2zM19 9h3v1h-3zM23 10h2v2h-2zM1 12h2v2H1zM5 13h3v1H5zM9 12h2v3H9zM13 12h1v2h-1zM15 13h3v2h-3zM20 12h2v2h-2zM0 15h2v1H0zM3 16h3v1H3zM8 16h4v1H8zM13 16h1v3h-1zM18 16h3v1h-3zM22 15h3v2h-3zM9 18h3v2H9zM15 18h2v2h-2zM19 18h2v3h-2zM22 19h3v1h-3zM8 21h2v2H8zM11 22h3v1h-3zM15 21h3v1h-3zM21 22h4v3h-4zM9 24h4v1H9zM15 23h2v2h-2z"/></g>
+  </symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></g></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></g></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<template id="hdr">
+  <div class="hdr-top">
+    <button type="button" class="back" aria-label="Kembali"><svg width="20" height="20" aria-hidden="true"><use href="#i-back"/></svg></button>
+    <div style="flex:1"><p class="eyebrow">Booking lapangan · 6 lapangan</p><p class="htitle">Arena Futsal Gubeng</p></div>
+  </div>
+</template>
+<template id="dates">
+  <button type="button" class="d today"><small>Hari ini</small><b>11</b></button>
+  <button type="button" class="d"><small>Jum</small><b>12</b></button>
+  <button type="button" class="d on" aria-pressed="true"><small>Min</small><b>13</b></button>
+  <button type="button" class="d"><small>Sen</small><b>14</b></button>
+  <button type="button" class="d"><small>Sel</small><b>15</b></button>
+  <button type="button" class="d"><small>Rab</small><b>16</b></button>
+  <button type="button" class="d"><small>Kam</small><b>17</b></button>
+</template>
+<template id="timeline">
+  <ul class="tl" aria-label="Jam tersedia">
+    <li><span class="t">16:00</span><div class="slot off">Sudah dibooking</div></li>
+    <li><span class="t">17:00</span><button type="button" class="slot free"><b>Kosong</b><b>200rb</b></button></li>
+    <li><span class="t t2"><span>18:00</span><span>19:00</span></span><button type="button" class="slot pick" aria-pressed="true"><span style="display:flex;width:100%;justify-content:space-between"><b>Pilihanmu · 2 jam</b><svg width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg></span><span class="disp" style="font-size:20px;font-weight:700">18:00 – 20:00</span></button></li>
+    <li><span class="t">20:00</span><button type="button" class="slot add"><b>+ Tambah 1 jam</b><b>200rb</b></button></li>
+  </ul>
+</template>
+<template id="cta">
+  <div class="cta">
+    <div style="flex:1"><p style="font-size:12px;color:#A79FC9">Lapangan B · Min, 13 Des · 2 jam</p><p class="disp" style="margin-top:2px;font-size:20px;font-weight:700">Rp400.000</p></div>
+    <a href="#">Lanjut</a>
+  </div>
+</template>
+
+<main class="wrap">
+<h1>B1 tata letak lapangan &amp; halaman bayar QRIS</h1>
+<p class="lead">Pilih jadwal memakai B·1 (kartu tanggal mengambang) dan B2 sudah disetujui. Bagian 1: 3 cara memilih lapangan kalau venue punya banyak lapangan (contoh 6). Bagian 2: 3 gaya halaman bayar QRIS ala aplikasi marketplace / e-wallet, latar putih. Data hanya contoh.</p>
+
+<p class="part">Bagian 1 · Tata letak lapangan (B1)</p>
+
+<!-- L1 -->
+<section class="row">
+  <h2>L1 — Kartu lapangan geser</h2>
+  <p class="note">Tiap lapangan jadi kartu kecil dengan gambar lapangan, jenis permukaan, dan jumlah jam kosong di tanggal terpilih. Digeser ke samping, jadi 6 atau 12 lapangan tetap muat. Pemain langsung tahu lapangan mana yang masih longgar.</p>
+  <div class="screens">
+    <figure><figcaption>L1 · Pilih jadwal</figcaption>
+      <div class="phone">
+        <header class="hdr" data-tpl="hdr"></header>
+        <div class="datecard"><div class="dates" data-tpl="dates"></div></div>
+        <div style="padding:16px 0 0 20px">
+          <div class="sec" style="padding-right:20px"><h2>Pilih lapangan</h2><span>Geser untuk lihat semua</span></div>
+          <div style="display:flex;gap:8px;overflow:hidden;margin-top:10px;padding-bottom:2px">
+            <button type="button" style="width:120px;flex-shrink:0;padding:8px;border-radius:14px;border:1px solid #E4DFF5;background:#fff;text-align:left">
+              <div class="field" style="height:44px"></div>
+              <p style="margin-top:8px;font-size:13px;font-weight:600">Lapangan A</p><p style="font-size:11px;color:#5E5682">Vinyl</p>
+              <p style="margin-top:6px;font-size:11px;font-weight:600;color:#8A82AD">Penuh</p>
+            </button>
+            <button type="button" aria-pressed="true" style="width:120px;flex-shrink:0;padding:7px;border-radius:14px;border:2px solid #6A55E8;background:#ECE8FF;text-align:left;position:relative">
+              <span style="position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:#6A55E8;color:#fff;display:flex;align-items:center;justify-content:center;z-index:1"><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg></span>
+              <div class="field" style="height:44px"></div>
+              <p style="margin-top:8px;font-size:13px;font-weight:600">Lapangan B</p><p style="font-size:11px;color:#5E5682">Vinyl</p>
+              <p style="margin-top:6px;font-size:11px;font-weight:600;color:#0B5C73">5 jam kosong</p>
+            </button>
+            <button type="button" style="width:120px;flex-shrink:0;padding:8px;border-radius:14px;border:1px solid #E4DFF5;background:#fff;text-align:left">
+              <div class="field" style="height:44px;background:#2D6A8F"></div>
+              <p style="margin-top:8px;font-size:13px;font-weight:600">Lapangan C</p><p style="font-size:11px;color:#5E5682">Rumput sintetis</p>
+              <p style="margin-top:6px;font-size:11px;font-weight:600;color:#8A4B00">3 jam · promo</p>
+            </button>
+          </div>
+        </div>
+        <div style="padding:16px 20px 0">
+          <div class="sec"><h2>Lapangan B · Minggu, 13 Des</h2></div>
+          <div data-tpl="timeline"></div>
+        </div>
+        <div data-tpl="cta"></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- L2 -->
+<section class="row">
+  <h2>L2 — Pemilih lapangan + lembar daftar</h2>
+  <p class="note">Header tetap ringkas: satu tombol "Lapangan B · Vinyl ▾". Ketuk untuk membuka lembar daftar semua lapangan, lengkap dengan filter permukaan, harga, dan bar ketersediaan per jam. Paling rapi untuk venue dengan 10+ lapangan.</p>
+  <div class="screens">
+    <figure><figcaption>L2 · Pilih jadwal</figcaption>
+      <div class="phone">
+        <header class="hdr" style="padding-bottom:52px">
+          <div data-tpl="hdr"></div>
+          <button type="button" style="margin-top:14px;width:100%;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;display:flex;align-items:center;gap:12px;padding:0 10px 0 8px;text-align:left">
+            <div class="field" style="width:36px;height:36px;border-radius:8px;flex-shrink:0"></div>
+            <span style="flex:1"><span style="display:block;font-size:14px;font-weight:600">Lapangan B · Vinyl</span><span style="display:block;font-size:11px;color:#DCD5FF">Ganti lapangan (6 tersedia)</span></span>
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-down"/></svg>
+          </button>
+        </header>
+        <div class="datecard"><div class="dates" data-tpl="dates"></div></div>
+        <div style="padding:16px 20px 0">
+          <div class="sec"><h2>Minggu, 13 Desember</h2><span>5 jam kosong</span></div>
+          <div data-tpl="timeline"></div>
+        </div>
+        <div data-tpl="cta"></div>
+      </div>
+    </figure>
+
+    <figure><figcaption>L2 · Lembar pilih lapangan</figcaption>
+      <div class="phone">
+        <header class="hdr" data-tpl="hdr"></header>
+        <div style="position:absolute;inset:0;background:rgba(14,10,31,.55)"></div>
+        <div role="dialog" aria-label="Pilih lapangan" style="position:absolute;left:0;right:0;bottom:0;height:690px;background:#fff;border-radius:24px 24px 0 0;padding:10px 0 0">
+          <div style="width:40px;height:4px;border-radius:4px;background:#D3CCEB;margin:0 auto"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px 0"><p class="disp" style="font-size:18px;font-weight:600">Pilih lapangan</p><span style="font-size:12px;color:#5E5682">Min, 13 Des</span></div>
+          <div style="display:flex;gap:6px;padding:12px 20px 4px">
+            <button type="button" aria-pressed="true" style="height:34px;padding:0 12px;border-radius:999px;border:0;background:#140E2E;color:#fff;font-size:12px;font-weight:600">Semua · 6</button>
+            <button type="button" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid #D3CCEB;background:#fff;color:#4C3BB0;font-size:12px;font-weight:600">Vinyl · 3</button>
+            <button type="button" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid #D3CCEB;background:#fff;color:#4C3BB0;font-size:12px;font-weight:600">Rumput · 2</button>
+            <button type="button" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid #D3CCEB;background:#fff;color:#4C3BB0;font-size:12px;font-weight:600">Interlock</button>
+          </div>
+          <ul style="list-style:none;margin:0;padding:8px 20px 0;display:flex;flex-direction:column;gap:8px">
+            <li><button type="button" style="width:100%;display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;border:1px solid #E4DFF5;background:#fff;text-align:left"><div class="field" style="width:52px;height:52px;flex-shrink:0"></div><span style="flex:1"><span style="display:flex;justify-content:space-between;font-size:14px;font-weight:600">Lapangan A <span style="font-size:12px;color:#8A82AD">Penuh</span></span><span style="display:block;font-size:12px;color:#5E5682">Vinyl · 200rb/jam</span><span style="display:flex;gap:2px;margin-top:6px"><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i></span></span></button></li>
+            <li><button type="button" aria-pressed="true" style="width:100%;display:flex;gap:12px;align-items:center;padding:9px;border-radius:14px;border:2px solid #6A55E8;background:#ECE8FF;text-align:left"><div class="field" style="width:52px;height:52px;flex-shrink:0"></div><span style="flex:1"><span style="display:flex;justify-content:space-between;font-size:14px;font-weight:600">Lapangan B <span style="font-size:12px;color:#0B5C73">5 jam kosong</span></span><span style="display:block;font-size:12px;color:#5E5682">Vinyl · 200rb/jam</span><span style="display:flex;gap:2px;margin-top:6px"><i style="flex:1;height:6px;border-radius:2px;background:#F2C48A"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#6CC3DB"></i><i style="flex:1;height:6px;border-radius:2px;background:#6CC3DB"></i><i style="flex:1;height:6px;border-radius:2px;background:#6CC3DB"></i><i style="flex:1;height:6px;border-radius:2px;background:#6CC3DB"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i></span></span></button></li>
+            <li><button type="button" style="width:100%;display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;border:1px solid #E4DFF5;background:#fff;text-align:left"><div class="field" style="width:52px;height:52px;flex-shrink:0;background:#2D6A8F"></div><span style="flex:1"><span style="display:flex;justify-content:space-between;font-size:14px;font-weight:600">Lapangan C <span style="font-size:12px;color:#8A4B00">Promo -30%</span></span><span style="display:block;font-size:12px;color:#5E5682">Rumput sintetis · 250rb/jam</span><span style="display:flex;gap:2px;margin-top:6px"><i style="flex:1;height:6px;border-radius:2px;background:#F2C48A"></i><i style="flex:1;height:6px;border-radius:2px;background:#F2C48A"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#6CC3DB"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i></span></span></button></li>
+            <li><button type="button" style="width:100%;display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;border:1px solid #E4DFF5;background:#fff;text-align:left"><div class="field" style="width:52px;height:52px;flex-shrink:0;background:#2D6A8F"></div><span style="flex:1"><span style="display:flex;justify-content:space-between;font-size:14px;font-weight:600">Lapangan D <span style="font-size:12px;color:#0B5C73">2 jam kosong</span></span><span style="display:block;font-size:12px;color:#5E5682">Rumput sintetis · 250rb/jam</span><span style="display:flex;gap:2px;margin-top:6px"><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#6CC3DB"></i><i style="flex:1;height:6px;border-radius:2px;background:#6CC3DB"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i></span></span></button></li>
+            <li><button type="button" style="width:100%;display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;border:1px solid #E4DFF5;background:#fff;text-align:left"><div class="field" style="width:52px;height:52px;flex-shrink:0;background:#7A4E1F"></div><span style="flex:1"><span style="display:flex;justify-content:space-between;font-size:14px;font-weight:600">Lapangan E <span style="font-size:12px;color:#0B5C73">4 jam kosong</span></span><span style="display:block;font-size:12px;color:#5E5682">Interlock · 150rb/jam</span><span style="display:flex;gap:2px;margin-top:6px"><i style="flex:1;height:6px;border-radius:2px;background:#6CC3DB"></i><i style="flex:1;height:6px;border-radius:2px;background:#6CC3DB"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#6CC3DB"></i><i style="flex:1;height:6px;border-radius:2px;background:#6CC3DB"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i><i style="flex:1;height:6px;border-radius:2px;background:#EEEBF6"></i></span></span></button></li>
+          </ul>
+          <p style="padding:10px 20px 0;font-size:11px;color:#5E5682;display:flex;gap:12px"><span>Bar = jam 15–23</span><span style="color:#0B5C73">■ kosong</span><span style="color:#8A4B00">■ promo</span><span style="color:#8A82AD">■ terisi</span></p>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- L3 -->
+<section class="row">
+  <h2>L3 — Jadwal semua lapangan (grid)</h2>
+  <p class="note">Semua lapangan tampil sekaligus: kolom = lapangan, baris = jam. Pemain yang cuma butuh "jam 18:00 di lapangan mana saja" langsung lihat kotak kosong tanpa pindah-pindah tab. Kolom digeser ke samping kalau lapangan lebih dari 4.</p>
+  <div class="screens">
+    <figure><figcaption>L3 · Pilih jadwal</figcaption>
+      <div class="phone">
+        <header class="hdr" data-tpl="hdr"></header>
+        <div class="datecard"><div class="dates" data-tpl="dates"></div></div>
+        <div style="padding:14px 20px 0">
+          <div class="sec"><h2>Semua lapangan · 13 Des</h2><button type="button" style="height:32px;padding:0 10px;border-radius:999px;border:1px solid #D3CCEB;background:#fff;color:#4C3BB0;font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px"><svg width="14" height="14" aria-hidden="true"><use href="#i-filter"/></svg>Vinyl</button></div>
+          <div style="margin-top:10px;border-radius:16px;border:1px solid #E4DFF5;background:#fff;overflow:hidden">
+            <div style="display:grid;grid-template-columns:52px repeat(4,minmax(0,1fr));font-size:12px;font-weight:600;text-align:center;border-bottom:1px solid #E4DFF5;background:#F7F5FF">
+              <span style="padding:10px 0"></span><span style="padding:10px 0">Lap A</span><span style="padding:10px 0;color:#6A55E8">Lap B</span><span style="padding:10px 0">Lap C</span><span style="padding:10px 0;color:#5E5682">Lap D →</span>
+            </div>
+            <div style="display:grid;grid-template-columns:52px repeat(4,minmax(0,1fr));gap:4px;padding:6px 6px 8px 0;font-size:11px;text-align:center">
+              <span class="mono" style="padding-top:12px;color:#5E5682">15:00</span><span class="off" style="border-radius:8px;height:38px"></span><span class="promo" style="border-radius:8px;height:38px;border:1px solid #F2C48A;padding-top:11px">-30%</span><span class="promo" style="border-radius:8px;height:38px;border:1px solid #F2C48A;padding-top:11px">-30%</span><span class="off" style="border-radius:8px;height:38px"></span>
+              <span class="mono" style="padding-top:12px;color:#5E5682">16:00</span><span class="off" style="border-radius:8px;height:38px"></span><span class="off" style="border-radius:8px;height:38px"></span><span class="free" style="border-radius:8px;height:38px;border:1px solid #6CC3DB"></span><span class="off" style="border-radius:8px;height:38px"></span>
+              <span class="mono" style="padding-top:12px;color:#5E5682">17:00</span><span class="off" style="border-radius:8px;height:38px"></span><span class="free" style="border-radius:8px;height:38px;border:1px solid #6CC3DB"></span><span class="off" style="border-radius:8px;height:38px"></span><span class="free" style="border-radius:8px;height:38px;border:1px solid #6CC3DB"></span>
+              <span class="mono" style="padding-top:12px;color:#6A55E8">18:00</span><span class="off" style="border-radius:8px;height:38px"></span><span style="grid-row:span 2;border-radius:10px;background:#6A55E8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600"><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>2 jam</span><span class="free" style="border-radius:8px;height:38px;border:1px solid #6CC3DB"></span><span class="free" style="border-radius:8px;height:38px;border:1px solid #6CC3DB"></span>
+              <span class="mono" style="padding-top:12px;color:#6A55E8">19:00</span><span class="off" style="border-radius:8px;height:38px"></span><span class="off" style="border-radius:8px;height:38px"></span><span class="free" style="border-radius:8px;height:38px;border:1px solid #6CC3DB"></span>
+              <span class="mono" style="padding-top:12px;color:#5E5682">20:00</span><span class="free" style="border-radius:8px;height:38px;border:1px solid #6CC3DB"></span><span class="free" style="border-radius:8px;height:38px;border:1px solid #6CC3DB"></span><span class="off" style="border-radius:8px;height:38px"></span><span class="off" style="border-radius:8px;height:38px"></span>
+              <span class="mono" style="padding-top:12px;color:#5E5682">21:00</span><span class="free" style="border-radius:8px;height:38px;border:1px solid #6CC3DB"></span><span class="off" style="border-radius:8px;height:38px"></span><span class="free" style="border-radius:8px;height:38px;border:1px solid #6CC3DB"></span><span class="free" style="border-radius:8px;height:38px;border:1px solid #6CC3DB"></span>
+            </div>
+          </div>
+          <p style="margin-top:8px;font-size:11px;color:#5E5682;display:flex;gap:12px"><span style="color:#0B5C73">■ kosong</span><span style="color:#8A4B00">■ promo</span><span>■ terisi</span><span>Ketuk kotak untuk pilih</span></p>
+        </div>
+        <div data-tpl="cta"></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<p class="part">Bagian 2 · Halaman bayar QRIS (latar putih)</p>
+
+<!-- Q1 -->
+<section class="row">
+  <h2>Q1 — Gaya marketplace</h2>
+  <p class="note">Pola yang sudah akrab dari aplikasi marketplace: total dan batas waktu di paling atas, kartu QRIS dengan nama merchant, tombol unduh/bagikan, lalu cara bayar per tab (e-wallet / m-banking). Tombol "Cek status pembayaran" selalu di bawah.</p>
+  <div class="screens">
+    <figure><figcaption>Q1 · Bayar</figcaption>
+      <div class="phone white">
+        <div class="topbar"><button type="button" class="iconbtn" aria-label="Kembali"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg></button><h1>Pembayaran</h1><button type="button" class="iconbtn" aria-label="Bantuan"><svg width="22" height="22" aria-hidden="true"><use href="#i-help"/></svg></button></div>
+        <div style="padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-end">
+          <div><p style="font-size:13px;color:#5E5682">Total pembayaran</p><p class="disp" style="margin-top:2px;font-size:26px;font-weight:700;color:#6A55E8">Rp364.000</p></div>
+          <div style="text-align:right"><p style="font-size:12px;color:#5E5682">Bayar dalam</p><p class="mono" style="margin-top:2px;font-size:18px;color:#B35F00">00:14:32</p></div>
+        </div>
+        <p style="margin:0 20px 14px;font-size:12px;color:#5E5682">Jatuh tempo Min, 13 Des 2026 · 17:42 WIB</p>
+        <div class="band"></div>
+        <div style="padding:16px 20px">
+          <div style="border:1px solid #E4DFF5;border-radius:16px;overflow:hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #F3F1F9"><span class="qrislogo"><i></i>QRIS</span><span style="font-size:12px;color:#5E5682">Semua e-wallet &amp; bank</span></div>
+            <div style="padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px">
+              <p style="font-size:13px;font-weight:600">SUROBOYO SPORT · ARENA FUTSAL GUBENG</p>
+              <svg role="img" aria-label="Kode QRIS" width="172" height="172" style="display:block" shape-rendering="crispEdges"><use href="#qr"/></svg>
+              <div style="display:flex;gap:8px"><button type="button" class="btn-o"><svg width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg>Unduh QR</button><button type="button" class="btn-o"><svg width="16" height="16" aria-hidden="true"><use href="#i-share"/></svg>Bagikan</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="band"></div>
+        <div>
+          <p style="padding:14px 20px 0;font-size:14px;font-weight:600">Cara pembayaran</p>
+          <div class="tabs" role="tablist" style="margin:6px 20px 0"><button type="button" role="tab" aria-selected="true">E-wallet</button><button type="button" role="tab" aria-selected="false">M-banking</button></div>
+          <ol class="steps" style="padding-left:40px"><li>Buka GoPay, OVO, DANA, ShopeePay, atau LinkAja.</li><li>Pilih Bayar / Scan, lalu scan QR di atas atau unggah dari galeri.</li></ol>
+        </div>
+        <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 18px;background:#fff;border-top:1px solid #EEEBF6"><button type="button" class="btn-p">Cek status pembayaran</button></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Q2 -->
+<section class="row">
+  <h2>Q2 — Gaya e-wallet</h2>
+  <p class="note">Nominal besar di tengah seperti layar checkout e-wallet, QR di kartu putih berbayang dengan pil timer. Di bawahnya daftar "Bayar pakai aplikasi" untuk pemain yang membuka dari HP yang sama (tidak bisa scan layar sendiri): simpan QR lalu buka aplikasi.</p>
+  <div class="screens">
+    <figure><figcaption>Q2 · Bayar</figcaption>
+      <div class="phone white">
+        <div class="topbar" style="border:0"><button type="button" class="iconbtn" aria-label="Tutup"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg></button><h1 style="text-align:center">Bayar dengan QRIS</h1><span style="width:44px"></span></div>
+        <div style="padding:4px 20px 0;display:flex;flex-direction:column;align-items:center;text-align:center">
+          <div style="width:44px;height:44px;border-radius:50%;background:#4C3BB0;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700">SS</div>
+          <p style="margin-top:8px;font-size:13px;color:#5E5682">Arena Futsal Gubeng · Lap. B · 18:00–20:00</p>
+          <p class="disp" style="margin-top:4px;font-size:34px;font-weight:700;letter-spacing:-.02em">Rp364.000</p>
+          <span style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:#FFF1DD;color:#8A4B00;font-size:12px;font-weight:600"><svg width="14" height="14" aria-hidden="true"><use href="#i-clock"/></svg>Selesaikan dalam <span class="mono">14:32</span></span>
+        </div>
+        <div style="margin:16px 32px 0;padding:16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #EEEBF6,0 12px 32px rgba(20,14,46,.10);display:flex;flex-direction:column;align-items:center;gap:10px">
+          <span class="qrislogo"><i></i>QRIS</span>
+          <svg role="img" aria-label="Kode QRIS" width="170" height="170" style="display:block" shape-rendering="crispEdges"><use href="#qr"/></svg>
+          <div style="display:flex;gap:24px;font-size:12px;font-weight:600;color:#4C3BB0">
+            <button type="button" style="border:0;background:transparent;color:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;min-height:44px"><svg width="20" height="20" aria-hidden="true"><use href="#i-dl"/></svg>Simpan</button>
+            <button type="button" style="border:0;background:transparent;color:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:44px;min-height:44px"><svg width="20" height="20" aria-hidden="true"><use href="#i-share"/></svg>Bagikan</button>
+          </div>
+        </div>
+        <div style="margin-top:16px" class="band"></div>
+        <p style="padding:14px 20px 4px;font-size:14px;font-weight:600">Bayar dari HP ini? Simpan QR, lalu buka:</p>
+        <ul class="applist">
+          <li><span class="av" style="background:#0B5C73">Go</span><span style="flex:1">GoPay</span><svg width="18" height="18" aria-hidden="true" style="color:#8A82AD"><use href="#i-right"/></svg></li>
+          <li><span class="av" style="background:#4C3BB0">OV</span><span style="flex:1">OVO</span><svg width="18" height="18" aria-hidden="true" style="color:#8A82AD"><use href="#i-right"/></svg></li>
+          <li style="color:#4C3BB0"><span class="av" style="background:#ECE8FF;color:#4C3BB0">+3</span><span style="flex:1">DANA, ShopeePay, m-banking</span><svg width="18" height="18" aria-hidden="true" style="color:#8A82AD"><use href="#i-down"/></svg></li>
+        </ul>
+        <div style="position:absolute;left:0;right:0;bottom:0;padding:10px 20px 18px;background:#fff;display:flex;align-items:center;gap:8px;font-size:12px;color:#0B5C73;justify-content:center"><span class="dot"></span>Menunggu pembayaran, status update otomatis</div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- Q3 -->
+<section class="row">
+  <h2>Q3 — Ringkas + status langkah</h2>
+  <p class="note">Pita timer di atas, kartu QR dengan nominal yang bisa disalin, lalu status tiga langkah (Booking dibuat → Menunggu bayar → E-tiket dikirim) supaya pemain tahu apa yang terjadi setelah bayar. Rincian pesanan dilipat.</p>
+  <div class="screens">
+    <figure><figcaption>Q3 · Bayar</figcaption>
+      <div class="phone white">
+        <div class="topbar"><button type="button" class="iconbtn" aria-label="Kembali"><svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg></button><h1>Menunggu pembayaran</h1></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:#FFF1DD;color:#8A4B00;font-size:13px"><span>Slot dikunci sampai <b>17:42 WIB</b></span><span class="mono" style="font-size:16px">14:32</span></div>
+        <div style="padding:16px 20px 0">
+          <div style="border:1px solid #E4DFF5;border-radius:20px;padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="qrislogo"><i></i>QRIS</span><span class="mono" style="font-size:12px;color:#5E5682">SS-7K2Q9</span></div>
+            <div style="margin:14px auto 0;width:212px;padding:10px;border-radius:16px;background:#F7F5FF"><svg role="img" aria-label="Kode QRIS" width="192" height="192" style="display:block;background:#fff;border-radius:8px" shape-rendering="crispEdges"><use href="#qr"/></svg></div>
+            <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:#F7F5FF">
+              <div><p style="font-size:12px;color:#5E5682">Total bayar</p><p class="disp" style="font-size:22px;font-weight:700">Rp364.000</p></div>
+              <button type="button" class="btn-o" style="height:40px"><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg>Salin</button>
+            </div>
+            <button type="button" class="btn-o" style="width:100%;margin-top:10px"><svg width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg>Simpan QR ke galeri</button>
+          </div>
+        </div>
+        <ol aria-label="Status" style="list-style:none;margin:18px 20px 0;padding:0;display:flex;flex-direction:column;gap:0">
+          <li style="display:flex;gap:12px"><span style="display:flex;flex-direction:column;align-items:center"><span style="width:22px;height:22px;border-radius:50%;background:#137A43;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span><span style="width:2px;height:18px;background:#137A43"></span></span><span style="font-size:13px;padding-top:2px"><b>Booking dibuat</b> · Lap. B, Min 13 Des 18:00–20:00</span></li>
+          <li style="display:flex;gap:12px"><span style="display:flex;flex-direction:column;align-items:center"><span style="width:22px;height:22px;border-radius:50%;border:2px solid #6A55E8;display:flex;align-items:center;justify-content:center"><span class="dot" style="background:#6A55E8"></span></span><span style="width:2px;height:18px;background:#E4DFF5"></span></span><span style="font-size:13px;padding-top:2px;color:#6A55E8"><b>Menunggu pembayaran</b> · cek otomatis</span></li>
+          <li style="display:flex;gap:12px"><span style="width:22px;height:22px;border-radius:50%;border:2px solid #D3CCEB"></span><span style="font-size:13px;padding-top:2px;color:#5E5682">E-tiket dikirim ke WhatsApp</span></li>
+        </ol>
+        <div style="position:absolute;left:0;right:0;bottom:0;padding:10px 20px 18px;background:#fff;border-top:1px solid #EEEBF6;display:flex;gap:8px"><button type="button" class="btn-o" style="height:50px;flex:1">Batalkan</button><button type="button" class="btn-p" style="flex:2">Cek status</button></div>
+      </div>
+    </figure>
+  </div>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-tpl]').forEach(function (el) {
+  el.appendChild(document.getElementById(el.getAttribute('data-tpl')).content.cloneNode(true));
+});
+</script>
+</body>
+</html>

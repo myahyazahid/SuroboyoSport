@@ -37,7 +37,8 @@
 
     <livewire:booking.slot-picker :venue="$venue" />
 
-    <section class="px-5 pb-6 pt-8" id="lapangan">
+    {{-- Ruang ekstra di bawah selama kartu nominal booking mengambang. --}}
+    <section class="px-5 pb-6 pt-8 [#jadwal:has([data-booking-bar])~&]:pb-28" id="lapangan">
         <h2 class="font-display text-lg font-semibold">Lapangan</h2>
         <div class="mt-3 flex flex-col gap-2.5">
             @forelse ($courts as $court)

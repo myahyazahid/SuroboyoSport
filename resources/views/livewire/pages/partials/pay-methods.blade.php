@@ -6,30 +6,64 @@
 {{-- Pilihan bayar (QRIS otomatis / transfer manual + unggah bukti). Dipakai halaman booking & pendaftaran turnamen.
      Komponen Livewire induk menyediakan: payWithQris, payManually, simulatePaid, submitProof, $proof, $error. --}}
 @if ($qrActive)
-    <div class="card mt-3 p-4 text-center" wire:key="qr-{{ $payment->id }}">
-        <p class="eyebrow text-left">QRIS otomatis · semua e-wallet & m-banking</p>
-        <div class="mx-auto mt-3 w-full max-w-[260px] rounded-xl bg-white p-2 [&_svg]:block [&_svg]:h-auto [&_svg]:w-full">
-            @if ($payment->qr_string)
-                {!! \App\Support\QrCode::svg($payment->qr_string) !!}
-            @else
-                <img src="{{ $payment->qr_url }}" alt="Kode QRIS pembayaran booking {{ $code }}" class="w-full">
-            @endif
+    <div class="mt-3 overflow-hidden rounded-2xl border border-line bg-surface" wire:key="qr-{{ $payment->id }}" x-data="qrisCard('qris-{{ $code }}.png')">
+        <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+            <span class="font-display text-lg font-bold tracking-[0.04em]">QRIS</span>
+            <span class="text-right text-xs text-muted">QRIS otomatis · semua e-wallet & bank</span>
         </div>
-        <p class="mt-3 text-sm text-muted">Total bayar</p>
-        <p class="font-display text-[28px] font-semibold tracking-[-0.01em]">{{ Money::rupiah($payment->amount) }}</p>
-        <ol class="mt-3 space-y-1 text-left text-sm text-muted">
-            <li>1. Buka GoPay, OVO, DANA, ShopeePay, atau m-banking.</li>
-            <li>2. Pilih bayar / scan QRIS, arahkan ke kode di atas. Bisa juga screenshot lalu unggah dari galeri.</li>
-            <li>3. Bayar. Nominal sudah terisi otomatis.</li>
-        </ol>
-        <p class="mt-3 flex items-center justify-center gap-2 rounded-lg bg-surface2 px-3 py-2 text-sm">
-            <span class="relative flex size-2.5" aria-hidden="true"><span class="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60"></span><span class="relative inline-flex size-2.5 rounded-full bg-brand"></span></span>
-            Menunggu pembayaran. Halaman ini berubah sendiri begitu lunas.
+        <div class="flex flex-col items-center p-4 text-center">
+            <p class="text-sm font-semibold">{{ $merchant ?? 'Suroboyo Sport' }}</p>
+            <div x-ref="qr" class="mt-2 w-full max-w-[232px] bg-white [&_svg]:block [&_svg]:h-auto [&_svg]:w-full">
+                @if ($payment->qr_string)
+                    {!! \App\Support\QrCode::svg($payment->qr_string) !!}
+                @else
+                    <img src="{{ $payment->qr_url }}" alt="Kode QRIS pembayaran {{ $code }}" class="w-full">
+                @endif
+            </div>
+            <p class="mt-1 text-xs text-muted">Nominal <b class="text-ink">{{ Money::rupiah($payment->amount) }}</b> sudah terisi otomatis</p>
+            <div class="mt-3 flex w-full max-w-[280px] gap-2">
+                @if ($payment->qr_string)
+                    <button type="button" x-on:click="download()" class="btn-secondary h-11 flex-1 px-3 text-[13px]">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+                        Unduh QR
+                    </button>
+                    <button type="button" x-cloak x-show="canShare" x-on:click="share()" class="btn-secondary h-11 flex-1 px-3 text-[13px]">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+                        Bagikan
+                    </button>
+                @else
+                    <a href="{{ $payment->qr_url }}" target="_blank" rel="noopener" class="btn-secondary h-11 flex-1 px-3 text-[13px]">Buka gambar QR</a>
+                @endif
+            </div>
+            <p x-cloak x-show="failed" role="alert" class="mt-2 text-xs text-danger">Gambar belum bisa disimpan. Screenshot halaman ini sebagai gantinya.</p>
+        </div>
+        <p class="flex items-center justify-center gap-2 border-t border-line bg-free-bg px-3 py-2.5 text-xs text-free">
+            <span class="relative flex size-2" aria-hidden="true"><span class="absolute inline-flex size-full animate-ping rounded-full bg-cyan opacity-60 motion-reduce:animate-none"></span><span class="relative inline-flex size-2 rounded-full bg-cyan"></span></span>
+            Menunggu pembayaran, halaman ini update otomatis
         </p>
-        @if (PaymentMethods::canSimulate())
-            <button type="button" wire:click="simulatePaid" class="btn-secondary mt-3 h-11 w-full text-sm">Simulasikan bayar (mode uji)</button>
-        @endif
     </div>
+
+    <div class="mt-5" x-data="{ tab: 'wallet' }">
+        <h3 class="text-sm font-semibold">Cara pembayaran</h3>
+        <div class="mt-1 grid grid-cols-2 border-b border-line" role="group" aria-label="Cara pembayaran">
+            @foreach (['wallet' => 'E-wallet', 'bank' => 'M-banking'] as $key => $label)
+                <button type="button" x-on:click="tab = '{{ $key }}'" x-bind:aria-pressed="tab === '{{ $key }}'"
+                    class="-mb-px h-11 border-b-2 text-sm font-semibold" x-bind:class="tab === '{{ $key }}' ? 'border-brand-hover text-label' : 'border-transparent text-muted'">{{ $label }}</button>
+            @endforeach
+        </div>
+        @foreach ([
+            'wallet' => ['Buka GoPay, OVO, DANA, ShopeePay, atau LinkAja.', 'Pilih Bayar / Scan, lalu scan QR di atas.', 'Bayar dari HP ini? Unduh QR dulu, lalu pilih gambarnya dari galeri di aplikasi e-wallet.', 'Cek nominalnya, lalu konfirmasi.'],
+            'bank' => ['Buka aplikasi m-banking dan pilih menu QRIS.', 'Scan QR di atas, atau unduh lalu pilih gambarnya dari galeri.', 'Cek nominalnya, lalu masukkan PIN.'],
+        ] as $key => $steps)
+            <ol x-show="tab === '{{ $key }}'" @if ($key !== 'wallet') x-cloak @endif class="mt-3 list-decimal space-y-1.5 pl-5 text-[13px] text-muted marker:font-semibold marker:text-label">
+                @foreach ($steps as $step) <li>{{ $step }}</li> @endforeach
+            </ol>
+        @endforeach
+    </div>
+
+    @if (PaymentMethods::canSimulate())
+        <button type="button" wire:click="simulatePaid" class="btn-secondary mt-4 h-11 w-full text-sm">Simulasikan bayar (mode uji)</button>
+    @endif
     @if ($error) <p class="mt-2 text-xs text-danger">{{ $error }}</p> @endif
     @if (PaymentMethods::manualEnabled())
         <button type="button" wire:click="payManually" class="mt-3 h-11 w-full text-sm font-semibold text-brand underline">Bayar dengan transfer manual saja</button>
