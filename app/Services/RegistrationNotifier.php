@@ -129,6 +129,38 @@ class RegistrationNotifier
         }
     }
 
+    /** Turnamen dibatalkan admin: kabari kapten, sebutkan refund kalau sudah bayar. */
+    public function tournamentCancelled(TournamentRegistration $reg, bool $refund): void
+    {
+        $reg->loadMissing('tournament');
+        $t = $reg->tournament;
+
+        $this->wa->send(WaMessageType::TournamentUpdate, $reg->captain_phone, implode("\n", array_filter([
+            "Halo {$reg->captain_name}, mohon maaf, *{$t->title}* dibatalkan.",
+            $t->cancel_reason ? "Alasan: {$t->cancel_reason}" : null,
+            '',
+            $refund
+                ? 'Uang pendaftaran *'.Money::rupiah($reg->refundableAmount()).'* dikembalikan penuh. Admin akan menghubungimu lewat WA ini untuk tujuan transfer.'
+                : 'Tagihan pendaftaranmu sudah kami batalkan, tidak perlu dibayar.',
+            '',
+            '_Suroboyo Sport_',
+        ], fn ($l) => $l !== null)), $reg->id);
+    }
+
+    public function refunded(TournamentRegistration $reg): void
+    {
+        $reg->loadMissing('tournament');
+
+        $this->wa->send(WaMessageType::TournamentRefunded, $reg->captain_phone, implode("\n", array_filter([
+            "Halo {$reg->captain_name}, refund pendaftaran *{$reg->code}* ({$reg->tournament->title}) sudah kami transfer 💸",
+            '',
+            'Jumlah: *'.Money::rupiah($reg->refund_amount).'*',
+            $reg->refund_note ? "Catatan: {$reg->refund_note}" : null,
+            '',
+            '_Suroboyo Sport_',
+        ], fn ($l) => $l !== null)), $reg->id);
+    }
+
     /** Kabar bebas ke semua kapten peserta terdaftar (mis. jadwal pertandingan, batal). */
     public function broadcast(TournamentRegistration $reg, string $text): void
     {

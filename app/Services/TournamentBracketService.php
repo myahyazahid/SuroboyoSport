@@ -348,6 +348,7 @@ class TournamentBracketService
         }
 
         $t->update(['status' => TournamentStatus::Finished, 'finished_at' => now(), 'champion_registration_id' => $champion->id]);
+        app(TournamentPayoutService::class)->createPayouts($t);
 
         foreach ($t->confirmedRegistrations()->get() as $reg) {
             $this->notifier->broadcast($reg, "*{$t->title}* sudah selesai. Selamat untuk juara: *{$champion->team_name}*! Terima kasih sudah ikut bertanding. Hasil lengkap: ".route('tournaments.bracket', $t));

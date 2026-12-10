@@ -182,6 +182,8 @@ class TournamentService
             }
         }
 
+        $wasPublic = $tournament->isPublic();
+
         DB::transaction(function () use ($tournament, $reason): void {
             $this->releaseCourts($tournament);
             $tournament->update([
@@ -191,6 +193,10 @@ class TournamentService
                 'is_featured' => false,
             ]);
         });
+
+        if ($wasPublic) {
+            app(TournamentPayoutService::class)->handleCancellation($tournament);
+        }
 
         return $tournament;
     }

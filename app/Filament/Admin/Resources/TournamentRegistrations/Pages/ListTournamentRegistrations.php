@@ -25,12 +25,20 @@ class ListTournamentRegistrations extends ListRecords
         return [
             'verify' => Tab::make('Perlu verifikasi')->badge($waiting ?: null)->badgeColor('warning')
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('status', RegistrationStatus::AwaitingVerification)),
+            'refund' => Tab::make('Perlu refund')->badge(TournamentRegistration::awaitingRefund()->count() ?: null)->badgeColor('danger')
+                ->modifyQueryUsing(fn (Builder $query) => $query->awaitingRefund()),
+            'refunded' => Tab::make('Sudah direfund')
+                ->modifyQueryUsing(fn (Builder $query) => $query->where('status', RegistrationStatus::Refunded)),
             'all' => Tab::make('Semua'),
         ];
     }
 
     public function getDefaultActiveTab(): string|int|null
     {
-        return TournamentRegistration::where('status', RegistrationStatus::AwaitingVerification)->exists() ? 'verify' : 'all';
+        return match (true) {
+            TournamentRegistration::where('status', RegistrationStatus::AwaitingVerification)->exists() => 'verify',
+            TournamentRegistration::awaitingRefund()->exists() => 'refund',
+            default => 'all',
+        };
     }
 }

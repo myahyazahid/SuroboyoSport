@@ -17,6 +17,8 @@ enum WaMessageType: string
     case TournamentPaymentRejected = 'tournament_payment_rejected';
     case TournamentDeclined = 'tournament_declined';
     case TournamentUpdate = 'tournament_update';
+    case TournamentRefunded = 'tournament_refunded';
+    case TournamentPayout = 'tournament_payout';
 
     public function label(): string
     {
@@ -34,6 +36,8 @@ enum WaMessageType: string
             self::TournamentPaymentRejected => 'Pemain · bayar turnamen ditolak',
             self::TournamentDeclined => 'Pemain · ditolak panitia turnamen',
             self::TournamentUpdate => 'Pemain · kabar turnamen',
+            self::TournamentRefunded => 'Pemain · refund turnamen',
+            self::TournamentPayout => 'Penyelenggara/venue · pencairan turnamen',
         };
     }
 }

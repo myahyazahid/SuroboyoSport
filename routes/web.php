@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\PaymentProofController;
 use App\Http\Controllers\PaymentWebhookController;
 use App\Http\Controllers\SettlementProofController;
+use App\Http\Controllers\TournamentPayoutProofController;
 use App\Http\Controllers\VenueReferralController;
 use App\Livewire\Pages\Account;
 use App\Livewire\Pages\BookingIndex;
@@ -45,3 +46,4 @@ Route::post('/webhooks/payment/{gateway}', PaymentWebhookController::class)
     ->middleware('throttle:120,1')->name('webhooks.payment');
 Route::get('/bukti-bayar/{payment}', PaymentProofController::class)->middleware('auth')->name('payments.proof');
 Route::get('/bukti-settlement/{settlement}', SettlementProofController::class)->middleware('auth')->name('settlements.proof');
+Route::get('/bukti-pencairan-turnamen/{payout}', TournamentPayoutProofController::class)->middleware('auth')->name('tournament-payouts.proof');
