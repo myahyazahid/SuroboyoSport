@@ -7,6 +7,7 @@ enum UserRole: string
     case Admin = 'admin';
     case Partner = 'partner';
     case Player = 'player';
+    case Organizer = 'organizer';
 
     public function label(): string
     {
@@ -14,6 +15,7 @@ enum UserRole: string
             self::Admin => 'Admin',
             self::Partner => 'Mitra venue',
             self::Player => 'Pemain',
+            self::Organizer => 'Penyelenggara',
         };
     }
 }

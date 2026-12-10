@@ -63,6 +63,10 @@ class VenueBookingService
             throw new InvalidArgumentException('Hanya booking offline atau blokir slot yang bisa dibatalkan dari jadwal.');
         }
 
+        if ($booking->tournament_id) {
+            throw new InvalidArgumentException('Slot ini dipakai turnamen. Batalkan lewat menu Turnamen.');
+        }
+
         if ($booking->checked_in_at) {
             throw new InvalidArgumentException('Pemain sudah datang, booking tidak bisa dibatalkan.');
         }
