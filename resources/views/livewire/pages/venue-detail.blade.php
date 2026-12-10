@@ -38,24 +38,5 @@
     <livewire:booking.slot-picker :venue="$venue" />
 
     {{-- Ruang ekstra di bawah selama kartu nominal booking mengambang. --}}
-    <section class="px-5 pb-6 pt-8 [#jadwal:has([data-booking-bar])~&]:pb-28" id="lapangan">
-        <h2 class="font-display text-lg font-semibold">Lapangan</h2>
-        <div class="mt-3 flex flex-col gap-2.5">
-            @forelse ($courts as $court)
-                <div class="card flex items-center justify-between gap-3 p-3.5" wire:key="court-{{ $court->id }}">
-                    <div class="min-w-0">
-                        <p class="font-semibold">{{ $court->name }}</p>
-                        <p class="mt-0.5 text-xs text-muted">{{ $court->sport->label() }}{{ $court->surface ? ' · '.$court->surface : '' }} · {{ $court->is_indoor ? 'Indoor' : 'Outdoor' }}</p>
-                        <p class="mt-0.5 font-mono text-[11px] text-label">{{ \App\Livewire\Pages\VenueDetail::hoursLabel($court, $today) }}</p>
-                    </div>
-                    <p class="shrink-0 text-right text-sm">
-                        <span class="block text-xs text-muted">mulai</span>
-                        <b class="font-display">{{ \App\Support\Money::rupiah(collect([$court->base_price, ...$court->priceRules->pluck('price')])->min()) }}</b>
-                    </p>
-                </div>
-            @empty
-                <p class="text-sm text-muted">Venue ini belum menambahkan lapangan.</p>
-            @endforelse
-        </div>
-    </section>
+    <div class="h-6 [#jadwal:has([data-booking-bar])~&]:h-28" aria-hidden="true"></div>
 </div>
