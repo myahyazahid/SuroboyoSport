@@ -8,6 +8,7 @@ use App\Exceptions\TournamentException;
 use App\Filament\Admin\Resources\Bookings\VerificationActions;
 use App\Filament\Admin\Resources\TournamentRegistrations\Pages\ListTournamentRegistrations;
 use App\Models\TournamentRegistration;
+use App\Services\TournamentPayoutService;
 use App\Services\TournamentRegistrationService;
 use App\Support\Money;
 use App\Support\Phone;
@@ -15,6 +16,7 @@ use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;
@@ -69,7 +71,7 @@ class TournamentRegistrationResource extends Resource
                 SelectFilter::make('status')->label('Status')->options(RegistrationStatus::options()),
                 SelectFilter::make('tournament_id')->label('Turnamen')->relationship('tournament', 'title')->searchable(),
             ])
-            ->recordActions([self::approveAction(), self::rejectAction()])
+            ->recordActions([self::approveAction(), self::rejectAction(), self::refundAction()])
             ->emptyStateHeading('Belum ada pendaftaran');
     }
 
@@ -117,9 +119,34 @@ class TournamentRegistrationResource extends Resource
             });
     }
 
+    public static function refundAction(): Action
+    {
+        return Action::make('markRefunded')
+            ->label('Tandai sudah direfund')
+            ->icon('heroicon-o-arrow-uturn-left')
+            ->color('warning')
+            ->visible(fn (TournamentRegistration $r) => $r->isAwaitingRefund())
+            ->modalHeading(fn (TournamentRegistration $r) => "Refund {$r->code}")
+            ->modalDescription(fn (TournamentRegistration $r) => 'Transfer kembali ke '.$r->captain_name.' ('.Phone::display($r->captain_phone).'). Tanyakan rekening tujuan lewat WA, lalu catat di sini.')
+            ->fillForm(fn (TournamentRegistration $r) => ['amount' => $r->refundableAmount()])
+            ->schema([
+                TextInput::make('amount')->label('Nominal refund')->prefix('Rp')->numeric()->integer()->minValue(1)->required(),
+                TextInput::make('note')->label('Catatan (mis. ke BCA 123… a.n. …)')->maxLength(200),
+            ])
+            ->action(function (TournamentRegistration $r, array $data, TournamentPayoutService $service): void {
+                try {
+                    $service->markRefunded($r, auth()->user(), (int) $data['amount'], $data['note'] ?? null);
+                    Notification::make()->title("Refund {$r->code} dicatat")->success()->send();
+                } catch (TournamentException $e) {
+                    Notification::make()->title($e->getMessage())->danger()->send();
+                }
+            });
+    }
+
     public static function getNavigationBadge(): ?string
     {
-        $count = TournamentRegistration::where('status', RegistrationStatus::AwaitingVerification)->count();
+        $count = TournamentRegistration::where('status', RegistrationStatus::AwaitingVerification)->count()
+            + TournamentRegistration::awaitingRefund()->count();
 
         return $count ? (string) $count : null;
     }
@@ -131,7 +158,7 @@ class TournamentRegistrationResource extends Resource
 
     public static function getNavigationBadgeTooltip(): ?string
     {
-        return 'Bukti transfer menunggu dicek';
+        return 'Bukti transfer menunggu dicek / refund belum diproses';
     }
 
     public static function getPages(): array

@@ -4,6 +4,8 @@ namespace App\Filament\Shared\Tournaments;
 
 use App\Enums\TournamentStatus;
 use App\Models\Tournament;
+use App\Models\TournamentPayout;
+use App\Services\TournamentPayoutService;
 use App\Support\Money;
 use App\Support\Phone;
 use Filament\Infolists\Components\ImageEntry;
@@ -46,6 +48,14 @@ class TournamentInfolist
                             ->placeholder('Belum ada poster'),
                     ]),
             ]),
+            Section::make('Ringkasan dana')
+                ->description(fn (Tournament $record) => $record->status === TournamentStatus::Finished
+                    ? 'Dicairkan admin setelah turnamen selesai, ke rekening yang terdaftar.'
+                    : 'Perkiraan dari peserta yang sudah lunas. Dana ditahan sampai turnamen selesai.')
+                ->columns(['default' => 2, 'md' => 4])
+                ->columnSpanFull()
+                ->visible(fn (Tournament $record) => $record->isPublic() && $record->entry_fee > 0)
+                ->schema(fn (Tournament $record) => self::moneyEntries($record)),
             Section::make('Info turnamen')
                 ->columns(['default' => 1, 'md' => 3])
                 ->columnSpanFull()
@@ -80,5 +90,32 @@ class TournamentInfolist
                         ->state(fn (Tournament $record) => $record->scheduleLabel()),
                 ]),
         ]);
+    }
+
+    /** @return list<TextEntry> */
+    private static function moneyEntries(Tournament $record): array
+    {
+        $s = app(TournamentPayoutService::class)->summary($record);
+        $payouts = $record->payouts()->get()->keyBy('recipient');
+        $status = fn (string $recipient) => match (true) {
+            ! $payouts->has($recipient) => $record->status === TournamentStatus::Finished ? null : 'Cair setelah turnamen selesai',
+            $payouts[$recipient]->isTransferred() => 'Ditransfer '.$payouts[$recipient]->transferred_at->format('d M Y'),
+            default => 'Menunggu transfer admin',
+        };
+
+        return array_values(array_filter([
+            TextEntry::make('money_gross')->label('Biaya daftar terkumpul')->state(Money::rupiah($s['gross']))
+                ->helperText($s['participants'].' peserta lunas'),
+            TextEntry::make('money_commission')->label('Komisi platform ('.$record->commission_percent.'%)')->state('− '.Money::rupiah($s['commission'])),
+            TextEntry::make('money_venue')->label($record->isVenueRun() ? 'Diterima venue' : 'Sewa lapangan ke venue')
+                ->state(Money::rupiah($s['venue_amount']))->weight($record->isVenueRun() ? 'bold' : null)
+                ->helperText($status(TournamentPayout::TO_VENUE))
+                ->color($s['shortfall'] > 0 ? 'warning' : null),
+            $record->isVenueRun() ? null : TextEntry::make('money_organizer')->label('Bagian penyelenggara')
+                ->state(Money::rupiah($s['organizer_amount']))->weight('bold')
+                ->helperText($s['shortfall'] > 0
+                    ? 'Biaya daftar belum menutup sewa (kurang '.Money::rupiah($s['shortfall']).').'
+                    : $status(TournamentPayout::TO_ORGANIZER)),
+        ]));
     }
 }

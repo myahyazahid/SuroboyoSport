@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Enums\PaymentStatus;
 use App\Enums\RegistrationStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -85,5 +87,27 @@ class TournamentRegistration extends Model
     public function organizerAmount(): int
     {
         return $this->entry_fee - $this->commission;
+    }
+
+    /** Uang yang dikembalikan: nominal yang benar-benar dibayar (termasuk kode unik). */
+    public function refundableAmount(): int
+    {
+        $paid = $this->payments()->whereIn('status', [PaymentStatus::Approved, PaymentStatus::RefundDue, PaymentStatus::Submitted])->latest('id')->value('amount');
+
+        return (int) ($paid ?? $this->total);
+    }
+
+    /** Sudah bayar tapi uangnya harus dikembalikan (ditolak panitia, bayar telat, turnamen batal). */
+    public function scopeAwaitingRefund(Builder $query): Builder
+    {
+        return $query->whereNull('refunded_at')->where('total', '>', 0)
+            ->where(fn ($q) => $q->where('status', RegistrationStatus::NeedsRefund)
+                ->orWhere(fn ($q) => $q->where('status', RegistrationStatus::Declined)->whereNotNull('paid_at')));
+    }
+
+    public function isAwaitingRefund(): bool
+    {
+        return $this->refunded_at === null && $this->total > 0
+            && ($this->status === RegistrationStatus::NeedsRefund || ($this->status === RegistrationStatus::Declined && $this->paid_at !== null));
     }
 }

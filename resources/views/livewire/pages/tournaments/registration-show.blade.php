@@ -57,7 +57,7 @@
             </div>
         @elseif ($r->status === S::NeedsRefund)
             <div class="mt-3 rounded-xl bg-promo-bg p-4 text-promo-text">
-                <p class="font-semibold">Pembayaran diterima, tapi slot sudah tidak tersedia</p>
+                <p class="font-semibold">{{ $r->tournament->status === \App\Enums\TournamentStatus::Cancelled ? 'Turnamen dibatalkan' : 'Pembayaran diterima, tapi slot sudah tidak tersedia' }}</p>
                 <p class="mt-1 text-sm">Uangmu dikembalikan penuh. Admin akan menghubungimu lewat WhatsApp.</p>
             </div>
         @elseif ($r->status === S::Refunded)

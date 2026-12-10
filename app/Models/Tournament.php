@@ -129,6 +129,11 @@ class Tournament extends Model
         return $this->hasMany(TournamentMatch::class);
     }
 
+    public function payouts(): HasMany
+    {
+        return $this->hasMany(TournamentPayout::class);
+    }
+
     public function champion(): BelongsTo
     {
         return $this->belongsTo(TournamentRegistration::class, 'champion_registration_id');

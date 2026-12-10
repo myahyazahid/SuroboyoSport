@@ -2,6 +2,7 @@
 
 namespace App\Filament\Shared\Tournaments;
 
+use App\Enums\RegistrationStatus;
 use App\Enums\TournamentStatus;
 use App\Exceptions\TournamentException;
 use App\Models\Tournament;
@@ -46,7 +47,13 @@ class TournamentActions
                 ? ! in_array($record->status, [TournamentStatus::Finished, TournamentStatus::Cancelled], true)
                 : in_array($record->status, [TournamentStatus::Draft, TournamentStatus::AwaitingVenue, TournamentStatus::AwaitingApproval, TournamentStatus::Rejected], true))
             ->modalHeading(fn (Tournament $record) => "Batalkan {$record->title}?")
-            ->modalDescription('Lapangan yang sudah ditutup akan dibuka lagi. Tindakan ini tidak bisa diurungkan.')
+            ->modalDescription(function (Tournament $record) {
+                $paid = $record->registrations()->whereNotNull('paid_at')->where('total', '>', 0)
+                    ->whereIn('status', [RegistrationStatus::Confirmed, RegistrationStatus::AwaitingApproval])->count();
+
+                return 'Lapangan yang sudah ditutup akan dibuka lagi. Tindakan ini tidak bisa diurungkan.'
+                    .($paid ? " {$paid} peserta yang sudah bayar masuk antrean refund penuh dan dikabari lewat WA." : '');
+            })
             ->schema([
                 Textarea::make('reason')->label('Alasan')->required()->rows(2)->maxLength(250),
             ])
