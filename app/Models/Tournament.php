@@ -24,6 +24,7 @@ use Illuminate\Support\Str;
     'entry_fee', 'commission_percent', 'registration_closes_on', 'court_ids', 'schedule', 'starts_on', 'ends_on',
     'status', 'venue_rent', 'venue_note', 'venue_responded_at', 'venue_responded_by', 'rejection_note',
     'submitted_at', 'approved_at', 'approved_by', 'is_featured', 'cancelled_at', 'cancel_reason',
+    'bracket_generated_at', 'finished_at', 'champion_registration_id',
 ])]
 class Tournament extends Model
 {
@@ -46,6 +47,8 @@ class Tournament extends Model
             'submitted_at' => 'immutable_datetime',
             'approved_at' => 'immutable_datetime',
             'cancelled_at' => 'immutable_datetime',
+            'bracket_generated_at' => 'immutable_datetime',
+            'finished_at' => 'immutable_datetime',
         ];
     }
 
@@ -121,6 +124,27 @@ class Tournament extends Model
         return $this->hasMany(TournamentRegistration::class);
     }
 
+    public function matches(): HasMany
+    {
+        return $this->hasMany(TournamentMatch::class);
+    }
+
+    public function champion(): BelongsTo
+    {
+        return $this->belongsTo(TournamentRegistration::class, 'champion_registration_id');
+    }
+
+    /** Peserta yang ikut bertanding (sudah lunas dan disetujui). */
+    public function confirmedRegistrations(): HasMany
+    {
+        return $this->registrations()->where('status', RegistrationStatus::Confirmed);
+    }
+
+    public function hasBracket(): bool
+    {
+        return $this->bracket_generated_at !== null;
+    }
+
     /** Pendaftar yang masih memakan kuota (termasuk yang sedang membayar). */
     public function takenSpots(): int
     {
@@ -156,6 +180,13 @@ class Tournament extends Model
     public function isVenueRun(): bool
     {
         return $this->organizer_id === null;
+    }
+
+    /** Panitia: admin, staf venue (turnamen venue), atau akun EO pemilik turnamen. */
+    public function isManagedBy(User $user): bool
+    {
+        return $user->isAdmin()
+            || ($this->isVenueRun() ? $user->isPartner() && $user->venue_id === $this->venue_id : $this->organizer?->user_id === $user->id);
     }
 
     public function organizerName(): string

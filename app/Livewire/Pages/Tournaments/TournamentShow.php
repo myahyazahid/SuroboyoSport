@@ -24,7 +24,7 @@ class TournamentShow extends Component
 
     public function render(): View
     {
-        $t = $this->tournament->loadMissing(['venue', 'organizer']);
+        $t = $this->tournament->loadMissing(['venue', 'organizer', 'champion']);
         $player = PlayerAuth::player();
 
         $mine = $player

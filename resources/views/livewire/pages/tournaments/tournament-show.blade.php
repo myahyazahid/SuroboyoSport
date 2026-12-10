@@ -68,6 +68,24 @@
         @endif
     </section>
 
+    @if ($t->hasBracket())
+        <section class="px-4 pt-4">
+            <a href="{{ route('tournaments.bracket', $t) }}" wire:navigate class="flex items-center gap-3 rounded-[16px] border border-line bg-surface p-3.5">
+                <x-menu-icon name="turnamen" />
+                <div class="min-w-0 flex-1">
+                    @if ($t->status === TournamentStatus::Finished && $t->champion)
+                        <p class="text-sm font-semibold">Juara: {{ $t->champion->team_name }}</p>
+                        <p class="text-xs text-muted">Lihat bagan dan semua hasil pertandingan.</p>
+                    @else
+                        <p class="text-sm font-semibold">Bagan & jadwal pertandingan</p>
+                        <p class="text-xs text-muted">Cek lawan, jam main, dan skor terbaru.</p>
+                    @endif
+                </div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-label" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+        </section>
+    @endif
+
     @if ($t->prize)
         <section class="px-4 pt-5">
             <h2 class="font-display text-[17px] font-semibold">Hadiah</h2>
@@ -127,6 +145,8 @@
             <a href="{{ route('tournaments.register', $t) }}" wire:navigate class="btn-primary flex h-12 w-full items-center justify-center gap-2">
                 Daftar sekarang <span class="font-normal opacity-90">· {{ $t->entry_fee ? Money::rupiah($t->entry_fee + $serviceFee) : 'Gratis' }}</span>
             </a>
+        @elseif ($t->hasBracket())
+            <a href="{{ route('tournaments.bracket', $t) }}" wire:navigate class="btn-primary flex h-12 w-full items-center justify-center">Lihat bagan & jadwal</a>
         @else
             <p class="flex h-12 items-center justify-center rounded-[14px] bg-surface2 text-sm font-semibold text-muted">
                 {{ $open ? 'Kuota peserta sudah penuh' : ($t->status === TournamentStatus::Finished ? 'Turnamen sudah selesai' : 'Pendaftaran sudah ditutup') }}

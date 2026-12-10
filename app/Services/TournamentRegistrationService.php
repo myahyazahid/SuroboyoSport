@@ -382,6 +382,9 @@ class TournamentRegistrationService
         if (! in_array($reg->tournament->status, [TournamentStatus::Open, TournamentStatus::RegistrationClosed], true)) {
             throw new TournamentException('Peserta tidak bisa ditolak setelah turnamen dimulai.');
         }
+        if ($reg->tournament->hasBracket() && $reg->status === RegistrationStatus::Confirmed) {
+            throw new TournamentException('Bagan sudah dibuat. Hapus bagan dulu sebelum menolak peserta.');
+        }
 
         $reg->update(['status' => RegistrationStatus::Declined, 'declined_at' => now(), 'decline_reason' => $reason]);
         $this->notifier->declined($reg);
@@ -427,11 +430,7 @@ class TournamentRegistrationService
 
     private function authorizeOrganizer(User $actor, TournamentRegistration $reg): void
     {
-        $t = $reg->tournament;
-        $ok = $actor->isAdmin()
-            || ($t->isVenueRun() ? $actor->venue_id === $t->venue_id && $actor->isPartner() : $t->organizer?->user_id === $actor->id);
-
-        if (! $ok) {
+        if (! $reg->tournament->isManagedBy($actor)) {
             throw new TournamentException('Kamu tidak punya akses ke turnamen ini.');
         }
     }
