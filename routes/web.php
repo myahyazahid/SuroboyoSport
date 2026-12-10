@@ -14,6 +14,7 @@ use App\Livewire\Pages\NotificationList;
 use App\Livewire\Pages\PromoList;
 use App\Livewire\Pages\TicketShow;
 use App\Livewire\Pages\Tournaments\RegistrationShow;
+use App\Livewire\Pages\Tournaments\TournamentBracket;
 use App\Livewire\Pages\Tournaments\TournamentList;
 use App\Livewire\Pages\Tournaments\TournamentRegister;
 use App\Livewire\Pages\Tournaments\TournamentShow;
@@ -35,6 +36,7 @@ Route::livewire('/notifikasi', NotificationList::class)->name('notifications.ind
 Route::livewire('/turnamen', TournamentList::class)->name('tournaments.index');
 Route::livewire('/turnamen/{tournament:slug}', TournamentShow::class)->name('tournaments.show');
 Route::livewire('/turnamen/{tournament:slug}/daftar', TournamentRegister::class)->name('tournaments.register');
+Route::livewire('/turnamen/{tournament:slug}/bagan', TournamentBracket::class)->name('tournaments.bracket');
 Route::livewire('/pendaftaran/{registration:code}', RegistrationShow::class)->name('tournament-registrations.show');
 Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->middleware('throttle:20,1')->name('auth.google');
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->middleware('throttle:20,1')->name('auth.google.callback');

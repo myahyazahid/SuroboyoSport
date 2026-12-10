@@ -5,6 +5,7 @@ namespace App\Filament\Admin\Resources\Tournaments;
 use App\Enums\TournamentStatus;
 use App\Filament\Admin\Resources\Tournaments\Pages\ListTournaments;
 use App\Filament\Admin\Resources\Tournaments\Pages\ViewTournament;
+use App\Filament\Shared\Tournaments\MatchesRelationManager;
 use App\Filament\Shared\Tournaments\RegistrationsRelationManager;
 use App\Filament\Shared\Tournaments\TournamentActions;
 use App\Filament\Shared\Tournaments\TournamentInfolist;
@@ -85,7 +86,7 @@ class TournamentResource extends Resource
 
     public static function getRelations(): array
     {
-        return [RegistrationsRelationManager::class];
+        return [RegistrationsRelationManager::class, MatchesRelationManager::class];
     }
 
     public static function getPages(): array
