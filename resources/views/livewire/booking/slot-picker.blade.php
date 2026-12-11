@@ -5,11 +5,10 @@
     $court = $this->court;
     $quote = $this->quote;
     $availability = $this->availability;
-    // Jam yang sudah lewat tidak ditampilkan supaya timeline hari ini langsung mulai dari jam yang relevan.
+    // Jam yang sudah lewat tidak ditampilkan supaya papan hari ini mulai dari jam yang masih relevan.
     $slots = collect($this->grid)->where('state', '!=', 'past')->values();
     $freeCount = $slots->where('state', 'free')->count();
     $range = $picked ? sprintf('%02d:00 – %02d:00', min($picked), max($picked) + 1) : null;
-    $canExtend = $picked && count($picked) < (int) config('booking.max_hours');
 @endphp
 <section class="pt-6" id="jadwal" wire:poll.10s="refreshSlots">
     @if ($this->courts->isEmpty())
@@ -18,27 +17,41 @@
             <p class="mt-3 text-sm text-muted">Venue ini belum menambahkan lapangan.</p>
         </div>
     @else
-        {{-- Pita ungu + kartu tanggal mengambang (14 hari, digeser) --}}
-        <div class="bg-soft px-5 pb-[52px] pt-5 text-white">
-            <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-lavender">Booking lapangan{{ $this->courts->count() > 1 ? ' · '.$this->courts->count().' lapangan' : '' }}</p>
-            <h2 class="mt-1 font-display text-xl font-semibold">Pilih jadwal main</h2>
-        </div>
-        <div class="relative mx-3 -mt-9 overflow-hidden rounded-[18px] border border-line bg-surface shadow-[0_8px_20px_rgba(20,14,46,0.08)]">
-            <div class="flex snap-x gap-1.5 overflow-x-auto p-2.5 [scrollbar-width:none]" role="group" aria-label="Pilih tanggal">
-                @foreach ($this->days() as $d)
-                    @php $active = $d->isSameDay($day); @endphp
-                    <button type="button" wire:click="selectDate('{{ $d->toDateString() }}')" wire:key="day-{{ $d->toDateString() }}"
-                        aria-pressed="{{ $active ? 'true' : 'false' }}" aria-label="{{ IndoDate::long($d) }}"
-                        @class([
-                            'h-14 w-[50px] shrink-0 snap-start rounded-md border text-center transition-colors',
-                            'border-brand-hover bg-brand-hover text-white' => $active,
-                            'border-line bg-surface text-ink hover:border-brand-border' => ! $active,
-                        ])>
-                        <span @class(['block whitespace-nowrap text-[11px]', 'text-muted' => ! $active && ! $d->isToday(), 'font-semibold text-label' => ! $active && $d->isToday()])>{{ $d->isToday() ? 'Hari ini' : IndoDate::dayShort($d) }}</span>
-                        <span class="block font-display text-lg font-semibold leading-tight">{{ $d->day }}</span>
-                    </button>
-                @endforeach
-            </div>
+        {{-- Strip tanggal per minggu: 7 hari selalu muat selebar layar, pindah minggu pakai panah. --}}
+        @php
+            $weeks = array_chunk($this->days(), 7);
+            $activeWeek = (int) collect($weeks)->search(fn (array $w) => collect($w)->contains(fn ($d) => $d->isSameDay($day)));
+        @endphp
+        <div class="px-5" x-data="{ week: {{ $activeWeek }} }" role="group" aria-label="Pilih tanggal">
+            @foreach ($weeks as $i => $week)
+                <div x-show="week === {{ $i }}" @if ($i !== $activeWeek) x-cloak @endif wire:key="week-{{ $week[0]->toDateString() }}">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="font-display text-lg font-semibold">{{ IndoDate::range($week[0], $week[count($week) - 1]) }}</h2>
+                        <div class="-mr-2.5 flex shrink-0">
+                            <button type="button" x-on:click="week--" @disabled($i === 0) aria-label="Minggu sebelumnya" class="flex size-11 items-center justify-center rounded-md text-soft hover:bg-surface2 disabled:pointer-events-none disabled:text-line2">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                            </button>
+                            <button type="button" x-on:click="week++" @disabled($i === count($weeks) - 1) aria-label="Minggu berikutnya" class="flex size-11 items-center justify-center rounded-md text-soft hover:bg-surface2 disabled:pointer-events-none disabled:text-line2">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-7 border-b border-line2">
+                        @foreach ($week as $d)
+                            @php $active = $d->isSameDay($day); @endphp
+                            <button type="button" wire:click="selectDate('{{ $d->toDateString() }}')" wire:key="day-{{ $d->toDateString() }}"
+                                aria-pressed="{{ $active ? 'true' : 'false' }}" aria-label="{{ IndoDate::long($d) }}{{ $d->isToday() ? ', hari ini' : '' }}"
+                                @class(['relative pb-2.5 pt-1.5 text-center transition-colors', 'text-label' => $active, 'text-ink hover:text-label' => ! $active])>
+                                <span @class(['block text-[13px]', 'text-muted' => ! $active])>{{ IndoDate::dayShort($d) }}</span>
+                                <span class="block font-display text-[19px] font-semibold leading-tight">{{ $d->day }}</span>
+                                @if ($active)
+                                    <span aria-hidden="true" class="absolute inset-x-2 -bottom-px h-[3px] rounded-t-[3px] bg-brand-hover"></span>
+                                @endif
+                            </button>
+                        @endforeach
+                    </div>
+                </div>
+            @endforeach
         </div>
 
         {{-- Kartu lapangan geser --}}
@@ -59,7 +72,7 @@
                                 ! $info['open'] => ['Tutup', 'text-muted'],
                                 $info['free'] === 0 => ['Penuh', 'text-muted'],
                                 $info['promo'] !== null => [$info['free'].' jam · promo', 'text-promo-text'],
-                                default => [$info['free'].' jam kosong', 'text-free'],
+                                default => [$info['free'].' jam kosong', 'text-ok'],
                             };
                         @endphp
                         <button type="button" wire:click="selectCourt({{ $c->id }})" wire:key="court-card-{{ $c->id }}"
@@ -87,7 +100,7 @@
             </div>
         @endif
 
-        {{-- Timeline jam --}}
+        {{-- Papan slot: jam di kiri, status + harga di kanan --}}
         <div class="px-5 pt-5">
             <div class="flex items-baseline justify-between gap-3">
                 <h3 class="min-w-0 truncate font-display text-base font-semibold">{{ $court->name }} · {{ IndoDate::short($day) }}</h3>
@@ -105,74 +118,48 @@
             @elseif ($slots->isEmpty())
                 <p class="mt-3 rounded-xl border border-line bg-surface p-4 text-sm text-muted">Semua jam hari ini sudah lewat. Coba tanggal lain.</p>
             @else
-                <ul class="mt-2.5 flex flex-col gap-1.5" aria-label="Pilih jam">
+                <ul class="mt-2.5 overflow-hidden rounded-lg border border-line bg-surface" aria-label="Pilih jam">
                     @foreach ($slots as $slot)
                         @php
                             $hour = $slot['hour'];
-                            $on = in_array($hour, $picked, true);
-                            $label = sprintf('%02d:00', $hour);
+                            $label = sprintf('%02d:00–%02d:00', $hour, $hour + 1);
                             $free = $slot['state'] === 'free';
-                            $extends = $canExtend && ($hour === min($picked) - 1 || $hour === max($picked) + 1);
-                            $note = match (true) {
-                                ! $free => 'Terisi',
-                                $extends => $slot['promo'] ? '+ 1 jam' : '+ Tambah 1 jam',
-                                (bool) $slot['promo'] => 'Promo',
-                                default => 'Kosong',
+                            $on = in_array($hour, $picked, true);
+                            [$note, $tone] = match (true) {
+                                $on => ['Dipilih', 'bg-brand-hover text-white'],
+                                ! $free => ['Booked', 'bg-slot-booked text-slot-booked-text'],
+                                (bool) $slot['promo'] => ['Promo', 'bg-badge-promo text-slot-promo-text'],
+                                default => ['Kosong', 'bg-slot-free text-slot-free-text'],
                             };
                         @endphp
-                        @if ($on)
-                            {{-- Semua jam terpilih digambar sebagai satu blok, di baris jam pertamanya. --}}
-                            @continue($hour !== min($picked))
-                            <li class="flex gap-3" wire:key="picked-{{ $courtId }}-{{ $date }}">
-                                <div class="w-[46px] shrink-0 font-mono text-[13px] text-label" aria-hidden="true">
-                                    @foreach ($picked as $h)
-                                        <span @class(['flex h-11 items-center', 'mt-1.5' => ! $loop->first])>{{ sprintf('%02d:00', $h) }}</span>
-                                    @endforeach
-                                </div>
-                                <div class="flex min-w-0 flex-1 flex-col justify-between gap-1 rounded-[14px] bg-brand-hover py-1.5 pl-3.5 pr-1.5 text-white">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <div class="min-w-0">
-                                            <p class="text-[13px] font-semibold">Pilihanmu · {{ count($picked) }} jam</p>
-                                            <p class="font-display text-xl font-bold leading-tight">{{ $range }}</p>
-                                        </div>
-                                        <button type="button" wire:click="clearPicked" aria-label="Hapus pilihan jam" class="flex size-11 shrink-0 items-center justify-center rounded-[10px] text-white hover:bg-white/15">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-                                        </button>
-                                    </div>
-                                    @if (count($picked) > 1)
-                                        <button type="button" wire:click="pickHour({{ max($picked) }})" class="h-9 self-start rounded-[10px] text-xs font-semibold text-white underline underline-offset-2">Kurangi 1 jam</button>
-                                    @endif
-                                </div>
-                            </li>
-                        @else
-                            <li class="flex gap-3" wire:key="slot-{{ $courtId }}-{{ $date }}-{{ $hour }}">
-                                <span class="flex h-11 w-[46px] shrink-0 items-center font-mono text-[13px] text-muted" aria-hidden="true">{{ $label }}</span>
-                                <button type="button" wire:click="pickHour({{ $hour }})" @disabled(! $free)
-                                    aria-label="{{ $label }}, {{ $note }}{{ $free ? ', '.Money::rupiah($slot['final']) : '' }}{{ $slot['promo'] && $free ? ', diskon '.$slot['promo'].' persen' : '' }}"
-                                    @class([
-                                        'flex h-11 min-w-0 flex-1 items-center justify-between gap-2 rounded-md border px-3.5 text-[13px] transition-colors',
-                                        'cursor-not-allowed border-off bg-off text-muted' => ! $free,
-                                        'border-dashed border-brand-border bg-surface text-soft hover:border-brand-hover' => $free && $extends,
-                                        'border-promo-line bg-promo-bg text-promo-text hover:border-promo' => $free && ! $extends && $slot['promo'],
-                                        'border-free-line bg-free-bg text-free hover:border-cyan' => $free && ! $extends && ! $slot['promo'],
-                                    ])>
-                                    <span class="flex min-w-0 items-center gap-1.5">
-                                        <span @class(['truncate', 'font-semibold' => $free])>{{ $note }}</span>
-                                        @if ($free && $slot['promo'])
-                                            <span aria-hidden="true" class="shrink-0 rounded-full bg-badge-promo px-1.5 py-px font-mono text-[11px] font-semibold text-[#1A1206]">-{{ $slot['promo'] }}%</span>
+                        <li wire:key="slot-{{ $courtId }}-{{ $date }}-{{ $hour }}" class="border-t border-line first:border-t-0">
+                            <button type="button" wire:click="pickHour({{ $hour }})" @disabled(! $free) aria-pressed="{{ $on ? 'true' : 'false' }}"
+                                aria-label="{{ $label }}, {{ $note }}{{ $free ? ', '.Money::rupiah($slot['final']) : '' }}{{ $slot['promo'] && $free ? ', diskon '.$slot['promo'].' persen' : '' }}"
+                                @class(['group grid w-full grid-cols-[108px_minmax(0,1fr)] text-left text-[13px] disabled:cursor-not-allowed', 'bg-surface2' => $on])>
+                                <span @class(['flex items-center whitespace-nowrap border-r border-line pl-3 font-mono text-xs', 'text-muted' => ! $free])>{{ $label }}</span>
+                                <span class="block px-2 py-[5px]">
+                                    <span class="flex h-9 items-center justify-between gap-2 rounded-sm px-3 font-semibold {{ $tone }}">
+                                        <span class="flex items-center gap-1.5">
+                                            @unless ($free)
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                                            @endunless
+                                            {{ $note }}
+                                            @if ($free && $slot['promo'])
+                                                <span class="font-mono text-xs">-{{ $slot['promo'] }}%</span>
+                                            @endif
+                                        </span>
+                                        @if ($free)
+                                            <span class="flex items-center gap-1.5 whitespace-nowrap font-bold">
+                                                {{ Money::rupiah($slot['final']) }}
+                                                @if ($on)
+                                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+                                                @endif
+                                            </span>
                                         @endif
                                     </span>
-                                    @if ($free)
-                                        <span class="flex shrink-0 items-baseline gap-1.5">
-                                            @if ($slot['promo'])
-                                                <s class="text-xs">{{ Money::rupiah($slot['price']) }}</s>
-                                            @endif
-                                            <b>{{ Money::rupiah($slot['final']) }}</b>
-                                        </span>
-                                    @endif
-                                </button>
-                            </li>
-                        @endif
+                                </span>
+                            </button>
+                        </li>
                     @endforeach
                 </ul>
             @endif
@@ -188,7 +175,7 @@
         <div data-booking-bar class="fixed inset-x-0 bottom-[calc(68px+12px)] z-30 mx-auto w-full max-w-[480px] px-3">
             <div class="flex items-center gap-3 rounded-[20px] border border-brand-border bg-surface py-3 pl-[18px] pr-3 shadow-[0_12px_32px_rgba(76,59,176,0.22)]">
                 <div class="min-w-0 flex-1">
-                    <p class="truncate text-xs text-muted">{{ count($picked) }} jam · {{ IndoDate::short($day) }} · {{ $court->name }}</p>
+                    <p class="truncate text-xs text-muted">{{ count($picked) }} jam · {{ $range }} · {{ $court->name }}</p>
                     <p class="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 font-display text-[22px] font-bold leading-tight text-soft">
                         {{ Money::rupiah($quote['court_price'] - $quote['discount']) }}
                         @if ($quote['discount'])

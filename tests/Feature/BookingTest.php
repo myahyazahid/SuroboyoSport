@@ -10,6 +10,7 @@ use App\Livewire\Pages\BookingShow;
 use App\Models\Booking;
 use App\Models\Court;
 use App\Services\BookingService;
+use App\Support\IndoDate;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -151,7 +152,7 @@ class BookingTest extends TestCase
 
         Livewire::test(SlotPicker::class, ['venue' => $venue])
             ->call('selectDate', '2026-12-10')
-            ->assertSee('Terisi')
+            ->assertSee('Booked')
             ->call('pickHour', 19)
             ->assertSet('picked', [])
             ->call('pickHour', 18)
@@ -182,16 +183,26 @@ class BookingTest extends TestCase
         $this->assertFalse($availability[$closed->id]['open']);
     }
 
-    public function test_slot_picker_can_clear_selection(): void
+    public function test_slot_picker_labels_slots_and_shows_week_with_year(): void
     {
         Livewire::test(SlotPicker::class, ['venue' => $this->court->venue])
+            ->assertSee('9–15 Desember 2026')
+            ->assertSee('16–22 Desember 2026')
             ->call('selectDate', '2026-12-10')
+            ->assertSee('Kosong')
+            ->assertDontSee('Dipilih')
             ->call('pickHour', 19)
-            ->call('pickHour', 20)
-            ->assertSee('19:00 – 21:00')
-            ->call('clearPicked')
-            ->assertSet('picked', [])
-            ->assertDontSee('Pilihanmu');
+            ->assertSee('Dipilih')
+            ->call('pickHour', 19)
+            ->assertDontSee('Dipilih');
+    }
+
+    public function test_date_range_label_across_month_and_year(): void
+    {
+        $range = fn (string $a, string $b) => IndoDate::range(CarbonImmutable::parse($a), CarbonImmutable::parse($b));
+
+        $this->assertSame('28 Nov – 4 Des 2026', $range('2026-11-28', '2026-12-04'));
+        $this->assertSame('28 Des 2026 – 3 Jan 2027', $range('2026-12-28', '2027-01-03'));
     }
 
     public function test_slot_picker_uses_venue_link_source_when_referral_cookie_exists(): void

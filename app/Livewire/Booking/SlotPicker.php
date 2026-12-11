@@ -224,12 +224,6 @@ class SlotPicker extends Component
         $this->picked = $picked;
     }
 
-    public function clearPicked(): void
-    {
-        $this->notice = null;
-        $this->resetSelection();
-    }
-
     /** Dipanggil wire:poll: buang pilihan yang barusan diambil orang lain. */
     public function refreshSlots(): void
     {
