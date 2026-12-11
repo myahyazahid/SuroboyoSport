@@ -32,7 +32,7 @@ trait AppliesSuroboyoTheme
             ->brandName('Suroboyo Sport '.$label)
             ->brandLogo(fn (): View => view('filament.partials.brand'))
             ->brandLogoHeight('2.25rem')
-            ->favicon(asset('icons/icon.svg'))
+            ->favicon(asset('icons/icon.svg').'?v=2')
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->sidebarWidth('16rem')
             ->darkMode(true)

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opsi logo Suroboyo Sport</title>
+<meta name="claude:search" content="Dinding berisi 30 opsi logo untuk Suroboyo Sport, aplikasi booking lapangan olahraga di Surabaya. Logo dikelompokkan menjadi Sura dan Baya, ikon kota, huruf S, olahraga, dan tulisan. Warna dasar bisa diganti, tiap logo bisa dibuka untuk melihat contoh pemakaian, dan favorit bisa disimpan. Juga dikenal sebagai logo exploration atau logo sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE kerja kreatif: lembar eksplorasi logo untuk dipilih
+   IDEA dinding poster: tiap logo satu bidang warna flat
+   PICTURE dindingnya sendiri, 30 logo rapat
+   COLOUR token Suroboyo Sport: ungu, tinta, lavender, oranye promo, putih; tema terang saja seperti aplikasinya
+   TYPE Space Grotesk + Inter
+   LAYOUT judul dan kontrol ringkas, lalu dinding; HP dua kolom */
+:root{color-scheme:light;--brand:#6A55E8;--deep:#4C3BB0;--bg:#F7F5FF;--card:#fff;--tint:#ECE8FF;--line:#D3CCEB;--ink:#140E2E;--muted:#5E5682}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3,.nm{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #836EF9;outline-offset:2px}
+.w{max-width:1280px;margin:0 auto;padding:0 max(16px,3vw)}
+header{padding:32px 0 20px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+.top p{color:var(--muted);max-width:62ch;margin-top:10px}
+.now{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.4;max-width:270px;color:var(--muted)}
+.now svg{width:56px;height:56px;flex:none}
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:12px;font-size:14px;font-weight:500}
+.seg button:hover{border-color:var(--brand)}
+.seg button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px;box-shadow:0 0 0 1px #0003}
+section{padding-top:30px}
+section>h2{font-size:24px;font-weight:600}
+section>p{color:var(--muted);margin:4px 0 14px;max-width:88ch}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 12px}
+.c{position:relative;display:flex;flex-direction:column}
+.tile{display:block;width:100%;aspect-ratio:1;border:0;border-radius:18px;padding:17%;background:var(--k);color:var(--f);box-shadow:inset 0 0 0 1px #140e2e14}
+.tile.wide{padding:9%}.tile[data-open=E3]{padding:20% 17% 14%}
+.tile svg{display:block;width:100%;height:100%;transition:transform .18s}
+.tile:hover svg{transform:scale(1.06)}
+.nm{font-size:16px;font-weight:600;margin-top:10px;line-height:1.25}
+.c p{font-size:13.5px;line-height:1.4;color:var(--muted);margin-top:3px}
+.sv{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;padding:10px;color:var(--f)}
+.sv svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.sv[aria-pressed=true] svg{fill:currentColor}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pick button{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.pick button:hover{border-color:var(--brand)}
+.pick .ic{width:104px;height:104px;border-radius:24px;padding:17px}
+.pick b{font:600 18px/1.2 "Space Grotesk",sans-serif;display:block}
+.pick span{font-size:14px;line-height:1.45;color:var(--muted);display:block;margin-top:4px}
+.ic{display:block;background:var(--k);color:var(--f);flex:none;box-shadow:inset 0 0 0 1px #140e2e14}
+.ic svg{display:block;width:100%;height:100%}
+#fav{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:5}
+#fav .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+#fav button{flex:none;min-height:44px;border:0;border-radius:12px;background:#fff;color:var(--ink);padding:0 16px;font-weight:600;font-size:15px;white-space:nowrap}
+#fav button:disabled{opacity:.45;cursor:default}
+#favt{font-size:15px;line-height:1.35}
+dialog{border:0;padding:0;width:min(1040px,100vw - 24px);max-height:calc(100dvh - 24px);border-radius:24px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#140e2ecc}
+.d{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.big{background:var(--k);color:var(--f);display:grid;place-items:center;padding:14%;min-height:320px}
+.big svg{width:100%;max-width:340px;max-height:340px}
+.info{padding:22px 24px 24px;display:grid;gap:16px;align-content:start}
+.hd{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.hd h2{font-size:26px;font-weight:600}
+.hd p{color:var(--muted);font-size:15px;margin-top:4px}
+.x{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:12px;background:none;font-size:22px;line-height:1}
+.use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.u{border-radius:16px;background:var(--bg);padding:14px;min-height:124px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.lk{font:700 19px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.act button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;font-size:14px}
+.act .pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+footer{color:var(--muted);font-size:14px;padding-top:32px;max-width:75ch}
+@media(max-width:1060px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.pick{grid-template-columns:minmax(0,1fr)}.d{grid-template-columns:minmax(0,1fr)}.big{padding:28px;min-height:0}.big svg{height:200px}}
+@media(max-width:600px){.use{grid-template-columns:minmax(0,1fr)}.u{min-height:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}.now{max-width:none}.info{padding:18px 16px}.seg button{padding:0 12px}.pick button{grid-template-columns:84px minmax(0,1fr)}.pick .ic{width:84px;height:84px;border-radius:20px;padding:14px}}
+@media(prefers-reduced-motion:reduce){.tile svg{transition:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <div class="top">
+    <div><h1>30 opsi logo Suroboyo Sport</h1>
+    <p>Ketuk logo untuk melihatnya sebagai ikon aplikasi, kop, dan foto profil WhatsApp. Tandai yang kamu suka, lalu salin kodenya ke chat.</p></div>
+    <div class="now"><svg viewBox="0 0 32 32" role="img" aria-label="Logo sekarang"><rect width="32" height="32" rx="9" fill="#836EF9"/><circle cx="16" cy="16" r="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 16h16M16 8c-3 3-3 13 0 16M16 8c3 3 3 13 0 16" fill="none" stroke="#fff" stroke-width="1.5"/></svg><span>Logo sekarang. Lebih terbaca sebagai ikon globe daripada olahraga atau Surabaya.</span></div>
+  </div>
+  <div class="bar">
+    <div class="seg" id="pal" role="group" aria-label="Warna dasar"></div>
+    <div class="seg" id="fam" role="group" aria-label="Kelompok logo"></div>
+  </div>
+</header>
+<section id="rec"><h2>Tiga yang paling aku sarankan</h2><p>Dinilai dari tiga hal: terasa Surabaya, tetap terbaca di ukuran ikon HP, dan nyambung dengan olahraga atau booking.</p><div class="pick" id="pick"></div></section>
+<main id="wall"></main>
+<footer>Semua logo ini masih tahap konsep. Setelah satu dipilih, bentuknya dirapikan lagi, tulisannya diubah jadi kurva, dan kemiripannya dengan merek terdaftar perlu dicek sebelum dipakai resmi.</footer>
+</div>
+<div id="fav"><div class="w"><span id="favt" role="status"></span><button id="copy">Salin pilihan</button></div></div>
+<dialog id="dlg" aria-labelledby="dn"></dialog>
+<script>
+{
+const P={ungu:['#6A55E8','#FFFFFF','#FFB347','Ungu'],putih:['#FFFFFF','#6A55E8','#FFB347','Putih'],gelap:['#140E2E','#FFFFFF','#9C8BFF','Gelap'],lav:['#DCD5FF','#4C3BB0','#140E2E','Lavender'],oranye:['#FFB347','#140E2E','#6A55E8','Oranye'],satu:['#FFFFFF','#140E2E','#140E2E','Satu warna']};
+const f='currentColor',a='var(--a)',k='var(--k)';
+let uid=0;
+const p=(d,c=f,x='')=>`<path d="${d}" fill="${c}" ${x}/>`;
+const s=(d,w,c=f,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`;
+const c=(x,y,r,q=f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${q}"/>`;
+const ring=(x,y,r,w,q=f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${q}" stroke-width="${w}"/>`;
+const g=(t,h)=>`<g transform="${t}">${h}</g>`;
+const R='stroke-linecap="round" stroke-linejoin="round"';
+const n=v=>+v.toFixed(1);
+/* pita dengan tebal berubah di sepanjang kurva bezier */
+const sample=(b,N=40)=>{const o=[];b.forEach((q,i)=>{for(let j=i?1:0;j<=N;j++){const t=j/N,u=1-t,m=h=>u*u*u*q[h]+3*u*u*t*q[h+2]+3*u*t*t*q[h+4]+t*t*t*q[h+6],e=h=>3*u*u*(q[h+2]-q[h])+6*u*t*(q[h+4]-q[h+2])+3*t*t*(q[h+6]-q[h+4]);const X=e(0),Y=e(1),L=Math.hypot(X,Y)||1;o.push([m(0),m(1),-Y/L,X/L])}});return o};
+const ribbon=(b,w)=>{const z=sample(b),M=z.length-1,l=[],r=[];z.forEach((q,i)=>{const h=w(i/M)/2;l.push(n(q[0]+q[2]*h)+' '+n(q[1]+q[3]*h));r.unshift(n(q[0]-q[2]*h)+' '+n(q[1]-q[3]*h))});return 'M'+l.concat(r).join('L')+'Z'};
+const SB=[[76,27,64,10,27,12,27,34],[27,54,73,46,73,68],[73,90,40,92,22,78]];
+SB[1]=[27,34,27,54,73,46,73,68];SB[2]=[73,68,73,90,40,92,22,78];
+const SP='M82 19H35A15.5 15.5 0 0 0 35 50H65A15.5 15.5 0 0 1 65 81H18';
+/* huruf monoline buatan sendiri, tinggi x = 28 */
+const O='M14 0A14 14 0 1 1 14 28A14 14 0 1 1 14 0Z';
+const G={s:[24,'M23 0H7A7 7 0 0 0 7 14H17A7 7 0 0 1 17 28H1'],u:[28,'M0 -4V14A14 14 0 0 0 28 14V-4M28 14V32'],r:[15,'M0 32V14A14 14 0 0 1 15 0'],o:[28,O],b:[28,O+'M0 -18V14'],y:[28,'M0 -4V14A14 14 0 0 0 28 14V-4M28 14V28A14 14 0 0 1 4 37'],p:[28,O+'M28 14M0 14V46'],t:[16,'M6 -14V20A8 8 0 0 0 16 28M-3 0H16'],e:[28,'M1 14H28A14 14 0 1 0 23 25'],k:[22,'M0 -18V32M21 -3L2 15L22 32']};
+const word=(t,w,gap,fn)=>{let x=0,h='';[...t].forEach((q,i)=>{h+=`<g transform="translate(${x})">${fn&&fn(q,i)||s(G[q][1],w,f,'stroke-linejoin="round"')}</g>`;x+=G[q][0]+gap});return [h,x-gap]};
+const tx=(t,x,y,z,o='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" ${o}>${t}</text>`;
+const AR='font-family="Archivo,Arial Black,sans-serif" font-weight="900" style="font-stretch:125%"';
+const tugu=(q,kk)=>p('M50 4L56 12L62 80H38L44 12Z',q)+s('M47.5 18L45.6 78M52.5 18L54.4 78',2.2,kk);
+const fin='M14 64C36 60 44 26 74 12C67 34 70 52 86 64Z';
+
+const M={
+A1:['Sirip Sura','Sirip hiu membelah ombak. Paling sederhana dan cepat dikenali.','ungu',()=>g('translate(0 4)',p(fin)+s('M9 78q10.2-10 20.5 0t20.5 0t20.5 0t20.5 0',7.5,a,R))],
+A2:['Sura lawan Baya','Hiu dan buaya saling melingkar membentuk satu bola.','gelap',()=>{let t='';for(let i=0;i<5;i++){const d=(-52+i*23);t+=g(`rotate(${d} 50 50)`,p('M84 43L96 50L84 57Z',a))}return t+p('M19 41C8 36 3 26 3 14C15 14 27 20 33 29Z')+p('M50 13A37 37 0 0 0 50 87A18.5 18.5 0 0 0 50 50A18.5 18.5 0 0 1 50 13Z')+p('M50 13A37 37 0 0 1 50 87A18.5 18.5 0 0 0 50 50A18.5 18.5 0 0 1 50 13Z',a)+s('M50 10A20 20 0 0 0 50 50A20 20 0 0 1 50 90',5,k)+c(39,69,4.6,k)+c(61,31,4.6,k)}],
+A3:['Rahang Baya','Buaya menggigit bola. Galak, cocok untuk turnamen.','oranye',()=>g('rotate(-17 18 54)',p('M8 54C6 38 16 29 30 30C33 20 46 20 49 31L89 38C96 40 96 50 89 51L82 51L78 59L74 51L66 51L62 59L58 51L50 51L46 59L42 52L30 56Z')+c(39,32,4,k))+p('M8 56L30 60L42 66L46 59L50 67L88 72C95 74 94 85 87 85H32C17 85 8 73 8 56Z')+c(77,55,10.5,a)],
+A4:['Wajah Sura','Kepala hiu dari depan. Bisa jadi maskot.','lav',()=>p('M50 6C73 22 89 48 87 73C74 94 26 94 13 73C11 48 27 22 50 6Z')+p('M24 67C36 55 64 55 76 67C70 85 30 85 24 67Z',k)+p('M27 64.5L33 74L39 60.5L45 72L50 59L55 72L61 60.5L67 74L73 64.5C62 54 38 54 27 64.5Z')+p('M26 45L42 50C40 57 29 55 26 45ZM74 45L58 50C60 57 71 55 74 45Z',k)],
+A5:['S hiu','Badan hiu meliuk jadi huruf S.','putih',()=>p(ribbon(SB,t=>t<.12?9+t*90:19.8-11*Math.max(0,(t-.4)/.6)))+p('M69 15C82 14 92 23 97 37C87 38 76 38 68 35Z')+p('M33 24C32 11 41 3 54 1C50 8 52 13 57 19Z',a)+p('M30 82L5 62C9 71 10 76 8 80C7 87 5 91 2 97C14 94 24 90 32 86Z')+c(80,25,2.8,k)],
+A6:['S buaya','S dengan sisik punggung buaya, ekornya meruncing.','ungu',()=>{const z=sample(SB),N=z.length-1;let t='';for(let i=8;i<N-12;i+=9){const q=z[i],h=10-5*i/N,e=h+8-3*i/N,w=5.4-1.6*i/N,o=i<N/2?1:-1;t+=p(`M${n(q[0]-q[2]*h*o*-1+q[3]*w)} ${n(q[1]-q[3]*h*o*-1-q[2]*w)}L${n(q[0]-q[2]*e*o*-1)} ${n(q[1]-q[3]*e*o*-1)}L${n(q[0]-q[2]*h*o*-1-q[3]*w)} ${n(q[1]-q[3]*h*o*-1+q[2]*w)}Z`,a)}return t+p(ribbon(SB,t=>21-18*t*t))+p('M66 16C78 12 84 18 98 24C100 31 97 36 90 36L68 37Z')+c(78,22,3,k)}],
+B1:['Tugu Pahlawan','Tugu berdiri di titik tengah lapangan.','ungu',()=>s('M16 81A34 34 0 0 1 84 81',8,a)+p('M41 4H59L68 84H32Z',k)+tugu(f,k)+p('M6 81H94V89H6Z')],
+B2:['Suramadu','Kabel jembatan yang sekaligus terlihat seperti net.','gelap',()=>{let t='';for(let i=0;i<6;i++){const y=14+i*6,d=45-i*7;t+=`M50 ${y}L${50-d} 70M50 ${y}L${50+d} 70`}return s(t,2.8)+p('M46 6H54L57 92H43Z')+s('M2 73H98',8,a)}],
+B3:['Semanggi','Daun semanggi khas Surabaya, satu daun menyala.','putih',()=>{let t='';for(let i=0;i<4;i++)t+=g(`rotate(${45+i*90} 50 50)`,p('M50 47C33 38 26 25 31 14C36 4 47 6 50 14C53 6 64 4 69 14C74 25 67 38 50 47Z',i?f:a));return t+c(50,50,9,k)+c(50,50,5)}],
+B4:['Bambu runcing','Lima bambu dari Monumen Bambu Runcing, naik seperti grafik.','oranye',()=>[[8,40],[26,24],[44,6],[62,24],[80,40]].map(([x,y],i)=>p(`M${x} ${y+13}L${x+13} ${y}V92H${x}Z`,i==2?a:f)+s(`M${x-1} ${y+25}H${x+14}M${x-1} 79H${x+14}`,3,k)).join('')],
+B5:['Pin lapangan','Penanda lokasi berisi lapangan. Langsung bilang: cari tempat main.','lav',()=>p('M50 97C50 97 88 62 88 40A38 38 0 0 0 12 40C12 62 50 97 50 97Z')+s('M27 24H73V56H27ZM50 24V56M27 34H34V46H27M73 34H66V46H73',3.6,k)+c(50,40,7.5,a)],
+B6:['Ombak Kenjeran','Bola terbit di atas ombak Pantai Kenjeran.','ungu',()=>{const i='q'+uid++;return `<clipPath id="${i}"><circle cx="50" cy="50" r="44"/></clipPath>`+`<g clip-path="url(#${i})">`+c(50,46,25,a)+s('M31 30Q48 46 31 62M69 30Q52 46 69 62',3.4,k)+p('M-2 56q13-13 26 0t26 0t26 0t26 0V100H-2Z',k)+s('M-2 62q13-13 26 0t26 0t26 0t26 0M-2 76q13-13 26 0t26 0t26 0t26 0M-2 90q13-13 26 0t26 0t26 0t26 0',7.5)+'</g>'}],
+C1:['S lapangan','S dari garis lapangan, lengkap dengan lingkaran tengah.','ungu',()=>s(SP,16)+c(50,50,16,k)+ring(50,50,10,6.5,a)],
+C2:['S lintasan','S tiga jalur seperti lintasan lari.','gelap',()=>{const d='M90 18H36A16 16 0 0 0 36 50H64A16 16 0 0 1 64 82H10';return s(d,28)+s(d,19,k)+s(d,8,a)}],
+C3:['S ganda','Dua S bertumpuk: Suroboyo dan Sport.','lav',()=>g('translate(19 13) scale(.8)',s(SP,15,a))+g('translate(1 4) scale(.8)',s(SP,25,k)+s(SP,15))],
+C4:['S cepat','S patah dan miring, kesannya ngebut.','oranye',()=>g('translate(9 0) skewX(-10)',s('M94 19H37L24 37L76 63L63 81H6',17,f,'stroke-miterlimit="8"'))+g('translate(9 0) skewX(-10)',p('M88 72.5H98L92 89.5H76Z',a))],
+C5:['S belah bola','Jahitan bola tenis yang jatuhnya jadi huruf S.','putih',()=>c(50,50,44)+s('M84 13C54 4 27 20 35 38C42 53 58 47 65 62C73 80 46 96 16 87',9,k)],
+C6:['S slot','S dari kotak jadwal, satu slot milikmu. Paling dekat dengan fungsi aplikasi.','ungu',()=>['111','100','111','001','111'].map((r,y)=>[...r].map((v,x)=>`<rect x="${17+x*23}" y="${2+y*19.6}" width="20" height="16.8" rx="4" fill="${x==1&&y==2?a:f}" ${+v?'':'opacity=".22"'}/>`).join('')).join('')],
+D1:['Kok','Kok bulu tangkis, bidang tegas.','lav',()=>g('rotate(38 50 50)',[[8,24,38,43],[28,44,44,48.8],[56,72,51.2,56],[76,92,57,62]].map(([x,y,u,v])=>p(`M${x} 14Q${(x+y)/2} 2 ${y} 10L${v} 66H${u}Z`)).join('')+s('M18 42H82',4,k)+p('M36 70H64V78A14 14 0 0 1 36 78Z',a))],
+D2:['Centang lompat','Centang dan bola yang terbaca seperti orang melompat. Artinya slot aman.','ungu',()=>s('M12 54L38 80L90 24',17,f,R)+c(41,25,14.5,a)],
+D3:['Lapangan miring','Lapangan dilihat dari tribun.','gelap',()=>p('M50 34L98 60L50 86L2 60Z',a)+p('M50 14L98 40L50 66L2 40Z')+s('M74 27L26 53M14 33.5L27 40.5L15 47M86 46.5L73 39.5L85 33',3.2,k)+`<ellipse cx="50" cy="40" rx="12" ry="6.6" fill="${f}" stroke="${k}" stroke-width="3.2"/>`],
+D4:['Tiket main','Tiket dengan garis lapangan di dalamnya.','oranye',()=>g('rotate(-14 50 50)',p('M3 22H97V40A10 10 0 0 0 97 60V78H3V60A10 10 0 0 0 3 40Z')+s('M70 26V76',3.6,k,'stroke-dasharray="6 5"')+s('M37 22V78',3.6,k)+c(37,50,14)+ring(37,50,12,3.6,k)+c(37,50,5,a))],
+D5:['Peluit','Tanda mulai main.','putih',()=>p('M38 32H95V52H68A30 30 0 1 1 38 32Z')+c(38,62,14,k)+c(38,62,8,a)+s('M40 21V7M56 21L62 9M24 21L18 9',6,a,R)],
+D6:['Bola empat cabang','Basket, tenis, futsal, dan voli dalam satu bola.','gelap',()=>{const q=(x,y,col,h)=>{const i='q'+uid++,X=x?53:5,Y=y?53:5;return `<clipPath id="${i}"><rect x="${X}" y="${Y}" width="42" height="42"/></clipPath><g clip-path="url(#${i})">`+c(50,50,45,col)+h+'</g>'};return q(0,0,f,s('M14 8Q42 26 34 52M2 34L50 34',4,k))+q(1,0,a,s('M60 2Q62 38 98 40',5,k))+q(0,1,a,p('M47 53V70L33 76L22 66L26 53Z',k)+s('M33 76L34 98M22 66L2 64',4,k))+q(1,1,f,s('M53 68Q76 66 88 48M53 82Q80 80 98 58',4,k))}],
+E1:['Suroboyo bola','Tiga huruf O jadi tiga bola. Hurufnya digambar sendiri.','putih',()=>{const [h]=word('suroboyo',8,12,(q,i)=>q=='o'?c(14,14,18,a)+[s('M-4 14H32M14 -4V32M2 1Q12 14 2 27M26 1Q16 14 26 27',2.6,k),s('M0 2Q16 14 0 26M28 2Q12 14 28 26',3,k),p('M14 7L21 12L18 20H10L7 12Z',k)+s('M14 7V-4M21 12L31 8M18 20L25 29M10 20L3 29M7 12L-3 8',2.6,k)][i==3?0:i==5?1:2]:'');const w=word('sport',5,10);return h+g('translate(164 62) scale(.6)',w[0])},'-8 -26 300 132'],
+E2:['SBY Sport','Singkatan yang sudah dipakai orang Surabaya sehari-hari.','ungu',()=>g('skewX(-8)',tx('SBY',8,64,74,AR+' textLength="172" lengthAdjust="spacingAndGlyphs"')+p('M8 74H180V79H8Z',a)+tx('SPORT',8,108,31,AR+' textLength="172"')),'-12 0 192 116'],
+E3:['Rek!','Balon obrolan khas Suroboyo. Santai dan akrab.','oranye',()=>p('M22 4H128A20 20 0 0 1 148 24V76A20 20 0 0 1 128 96H62L34 120V96H22A20 20 0 0 1 2 76V24A20 20 0 0 1 22 4Z')+`<g style="color:var(--k)">${g('translate(22 38) ',word('rek',9.5,11)[0])}</g>`+s('M130 22V56',9.5,k)+c(130,71,6.5,k),'0 0 150 122'],
+E4:['Emblem bundar','Cap klub. Bagus untuk stiker, jersey, dan piala.','gelap',()=>{const i='q'+uid++;return c(50,50,49)+ring(50,50,32,1.6,k)+`<path id="${i}" d="M50 10.5A39.5 39.5 0 1 1 49.9 10.5" fill="none"/><text fill="${k}" font-size="9.6" ${AR.replace('125%','110%')}><textPath href="#${i}" textLength="242" startOffset="1">SUROBOYO SPORT ● SURABAYA ● </textPath></text>`+g('translate(26 27) scale(.48)',p(fin,k)+s('M9 80q10.2-10 20.5 0t20.5 0t20.5 0t20.5 0',8,a,R))}],
+E5:['Perisai klub','Tugu di dalam perisai, gaya lambang tim.','lav',()=>{const i='q'+uid++,d='M8 8Q30 12 50 3Q70 12 92 8V50C92 74 72 90 50 98C28 90 8 74 8 50Z';return `<clipPath id="${i}"><path d="${d}"/></clipPath><g clip-path="url(#${i})">`+p('M0 0H100V100H0Z')+s('M22 0V100M78 0V100',11,a)+g('translate(8 12) scale(.84 .74)',p('M50 0L58 10L67 82H33L42 10Z')+tugu(k,f))+p('M0 71H100V77H0Z',k)+'</g>'}],
+E6:['Papan nama','Nama lengkap di atas garis tengah lapangan.','ungu',()=>`<rect x="3" y="3" width="214" height="114" rx="8" fill="none" stroke="${f}" stroke-width="5"/>`+s('M3 60H217',4,a)+tx('SUROBOYO',17,48,30,AR+' textLength="186" lengthAdjust="spacingAndGlyphs"')+tx('SPORT',17,102,36,AR+' textLength="186" lengthAdjust="spacingAndGlyphs"'),'0 0 220 120']};
+const F={A:['Sura dan Baya','Hiu dan buaya, asal nama kota ini. Karakternya kuat dan bisa dikembangkan jadi maskot.'],B:['Ikon kota','Bangunan dan tanda yang langsung dikenali orang Surabaya.'],C:['Huruf S','Paling aman untuk ikon kecil, dan mudah dipasangkan dengan nama lengkap.'],D:['Olahraga dan booking','Menjelaskan fungsi aplikasi, tidak terikat ke satu kota.'],E:['Tulisan dan emblem','Namanya sendiri yang jadi logo. Untuk ikon aplikasi perlu versi ringkasnya.']};
+const svg=q=>`<svg viewBox="${M[q][4]||'0 0 100 100'}" overflow="visible" aria-hidden="true">${M[q][3]()}</svg>`;
+let pal='campur',fam='semua',cur='A1',fav=[];
+try{fav=JSON.parse(localStorage.getItem('ss-logo')||'[]').filter(q=>M[q])}catch(e){}
+const pv=(q,z)=>{const c=P[z||(pal=='campur'?M[q][2]:pal)];return `--k:${c[0]};--f:${c[1]};--a:${c[2]}`};
+const $=q=>document.getElementById(q);
+const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';
+const draw=()=>{
+ $('pal').innerHTML=[['campur','Campur'],...Object.entries(P).map(([q,v])=>[q,v[3],v[0]])].map(([q,t,h])=>`<button data-pal="${q}" aria-pressed="${pal==q}">${h&&q!='satu'?`<i class="dot" style="background:${h}"></i>`:''}${t}</button>`).join('');
+ $('fam').innerHTML=[['semua','Semua'],...Object.entries(F).map(([q,v])=>[q,v[0]])].map(([q,t])=>`<button data-fam="${q}" aria-pressed="${fam==q}">${t}</button>`).join('');
+ $('rec').hidden=fam!='semua';
+ $('pick').innerHTML=REC.map(([q,t])=>`<button data-open="${q}"><i class="ic" style="${pv(q,'ungu')}">${svg(q)}</i><div><b>${q} ${M[q][0]}</b><span>${t}</span></div></button>`).join('');
+ $('wall').innerHTML=Object.entries(F).filter(([q])=>fam=='semua'||fam==q).map(([q,v])=>`<section><h2>${v[0]}</h2><p>${v[1]}</p><div class="grid">${Object.keys(M).filter(m=>m[0]==q).map(m=>`<div class="c" style="${pv(m)}"><button class="tile${M[m][4]?' wide':''}" data-open="${m}" aria-label="Lihat ${m} ${M[m][0]}">${svg(m)}</button><button class="sv" data-fav="${m}" aria-pressed="${fav.includes(m)}" aria-label="Simpan ${m}">${star}</button><h3 class="nm">${m} ${M[m][0]}</h3><p>${M[m][1]}</p></div>`).join('')}</div></section>`).join('');
+ favs()};
+const favs=()=>{document.querySelectorAll('[data-fav]').forEach(b=>b.setAttribute('aria-pressed',fav.includes(b.dataset.fav)));$('favt').textContent=fav.length?`Pilihanmu: ${fav.join(', ')}`:'Belum ada pilihan. Ketuk tanda simpan di pojok logo.';$('copy').disabled=!fav.length;try{localStorage.setItem('ss-logo',JSON.stringify(fav))}catch(e){}};
+const tog=q=>{fav=fav.includes(q)?fav.filter(x=>x!=q):[...fav,q].sort();favs()};
+const ic=(q,z,r,pl)=>`<i class="ic" style="${pv(q,pl)};width:${z}px;height:${z}px;border-radius:${r};padding:${Math.round(z*.17)}px">${svg(q)}</i>`;
+const show=q=>{cur=q;const w=!!M[q][4],name='<span class="lk">Suroboyo Sport</span>',on=fav.includes(q);
+ $('dlg').innerHTML=`<div class="d"><div class="big" style="${pv(q)}">${svg(q)}</div><div class="info"><div class="hd"><div><h2 id="dn">${q} ${M[q][0]}</h2><p>${M[q][1]}</p></div><button class="x" data-x aria-label="Tutup">×</button></div>
+ <div class="use"><div class="u"><div class="row">${ic(q,64,'16px','ungu')}${ic(q,64,'16px','putih')}</div>Ikon aplikasi</div>
+ <div class="u"><div class="row">${ic(q,64,'50%','gelap')}<span style="font-weight:600;font-size:15px">Suroboyo Sport</span></div>Foto profil WhatsApp</div>
+ <div class="u"><div class="row">${ic(q,40,'11px','ungu')}${w?'<span class="lk" style="font-size:17px">Suroboyo Sport</span>':name}</div>Kop aplikasi</div>
+ <div class="u"><div class="row" style="align-items:end">${ic(q,48,'12px','ungu')}${ic(q,32,'8px','ungu')}${ic(q,24,'6px','ungu')}${ic(q,16,'4px','ungu')}</div>48, 32, 24, dan 16 piksel</div></div>
+ <div class="act"><button class="pri" data-dfav>${on?'Hapus dari pilihan':'Simpan ke pilihan'}</button><button data-svg>Salin SVG</button><button data-step="-1">Sebelumnya</button><button data-step="1">Berikutnya</button></div></div></div>`;
+ if(!$('dlg').open)$('dlg').showModal()};
+const code=q=>{const c=P[pal=='campur'?M[q][2]:pal];return svg(q).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replaceAll('var(--k)',c[0]).replaceAll('var(--a)',c[2]).replace(/<g style="color:(#\w+)">/g,'<g color="$1">').replace('<svg ',`<svg color="${c[1]}" `)};
+const cp=(t,b)=>{const o=b.textContent;navigator.clipboard.writeText(t).then(()=>b.textContent='Tersalin',()=>b.textContent='Gagal menyalin').then(()=>setTimeout(()=>b.textContent=o,1500))};
+const REC=[['A1','Dua bentuk saja, jadi tetap jelas di 16 piksel. Hiunya langsung bilang Surabaya.'],['C6','Satu-satunya yang menggabungkan nama dan fungsi: huruf S yang tersusun dari slot jadwal.'],['B1','Tugu Pahlawan paling mudah dikenali warga Surabaya, dan lengkungnya terbaca sebagai garis lapangan.']];
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target==$('dlg'))$('dlg').close();return}const d=b.dataset,K=Object.keys(M);
+ if(d.pal){pal=d.pal;draw();document.querySelector(`[data-pal=${pal}]`).focus()}
+ else if(d.fam){fam=d.fam;draw();document.querySelector(`[data-fam=${fam}]`).focus()}
+ else if(d.open)show(d.open);else if(d.fav)tog(d.fav);
+ else if('x' in d)$('dlg').close();
+ else if('dfav' in d){tog(cur);b.textContent=fav.includes(cur)?'Hapus dari pilihan':'Simpan ke pilihan'}
+ else if('svg' in d)cp(code(cur),b);
+ else if(d.step)show(K[(K.indexOf(cur)+ +d.step+K.length)%K.length]);
+ else if(b.id=='copy')cp('Logo pilihanku: '+fav.map(q=>q+' '+M[q][0]).join(', '),b)});
+draw();
+}
+</script>
+</body>
+</html>

@@ -7,12 +7,8 @@
     @endphp
 
     <header class="bg-brand px-4 pb-14 pt-4 text-white">
-        <div class="flex items-center gap-2">
-            <form action="{{ route('venues.index') }}" method="get" role="search" class="flex h-[42px] min-w-0 flex-1 items-center gap-2 rounded-md bg-white px-3">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#836EF9" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-                <input type="search" name="q" aria-label="Cari lapangan" placeholder="Cari venue atau kecamatan…"
-                       class="min-w-0 flex-1 border-0 bg-transparent text-sm font-medium text-[#140E2E] outline-none placeholder:text-[#140E2E]/55">
-            </form>
+        <div class="flex items-center justify-between gap-3">
+            <x-logo class="h-11 w-auto text-white" line="var(--brand)" />
 
             <a href="{{ route('notifications.index') }}" wire:navigate
                aria-label="Notifikasi{{ $unreadNotifications ? ', '.$unreadNotifications.' belum dibaca' : '' }}"
@@ -23,6 +19,12 @@
                 @endif
             </a>
         </div>
+
+        <form action="{{ route('venues.index') }}" method="get" role="search" class="mt-3 flex h-[42px] items-center gap-2 rounded-md bg-white px-3">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#836EF9" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input type="search" name="q" aria-label="Cari lapangan" placeholder="Cari venue atau kecamatan…"
+                   class="min-w-0 flex-1 border-0 bg-transparent text-sm font-medium text-[#140E2E] outline-none placeholder:text-[#140E2E]/55">
+        </form>
 
         <div class="mt-3 flex items-center justify-between gap-3 text-[13px]">
             <p class="flex items-center gap-1.5">

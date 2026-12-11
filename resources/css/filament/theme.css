@@ -54,31 +54,24 @@
     height: 100%;
 }
 
-.ss-brand-mark {
-    width: 32px;
-    height: 32px;
+/* Garis di dalam bola logo mengikuti warna latar tempat logo dipasang. */
+.ss-brand-logo {
+    --ss-logo-line: var(--bar);
+    height: 100%;
+    width: auto;
     flex-shrink: 0;
+    color: var(--label);
 }
 
-.ss-brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-}
-
-.ss-brand-name {
-    font-family: var(--ss-display);
-    font-weight: 700;
-    font-size: 16px;
-    color: var(--text);
+.fi-simple-main .ss-brand-logo {
+    --ss-logo-line: var(--surface);
 }
 
 .ss-brand-label {
-    margin-top: 2px;
     font-family: var(--ss-mono);
     font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--label);
+    letter-spacing: 0.06em;
+    color: var(--muted);
 }
 
 /* ---------- Sidebar ---------- */

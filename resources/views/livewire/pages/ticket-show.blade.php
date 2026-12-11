@@ -15,10 +15,7 @@
         @if ($valid)
             <article class="card overflow-hidden p-0">
                 <div class="flex items-center justify-between gap-3 px-5 pt-5">
-                    <div class="flex items-center gap-2">
-                        <x-logo-mark class="size-6" />
-                        <span class="font-display text-sm font-semibold">Suroboyo Sport</span>
-                    </div>
+                    <x-logo class="h-10 w-auto shrink-0 text-label" />
                     @if ($finished)
                         <span class="inline-flex items-center rounded-full border border-line2 bg-off px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">Sudah dipakai</span>
                     @else
