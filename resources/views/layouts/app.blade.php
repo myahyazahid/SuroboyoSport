@@ -10,8 +10,8 @@
 
     <meta name="theme-color" content="#836EF9">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
-    <link rel="icon" href="{{ asset('icons/icon.svg') }}?v=2" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}?v=2">
+    <link rel="icon" href="{{ asset('icons/favicon.svg') }}?v=3" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}?v=3">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Suroboyo Sport">

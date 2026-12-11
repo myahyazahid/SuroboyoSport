@@ -4,7 +4,7 @@
  * - Aset build (/build/*), ikon, dan font: cache dulu, karena namanya sudah ber-hash.
  * - Panel /admin, /mitra, dan request Livewire tidak disentuh.
  */
-const VERSION = 'ss-v2';
+const VERSION = 'ss-v3';
 const SHELL = ['/offline.html', '/icons/icon.svg', '/icons/icon-192.png', '/manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

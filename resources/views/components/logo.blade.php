@@ -1,7 +1,7 @@
 {{--
     Logo tulisan "suroboyo sport" (rasio 301:110). Atur ukurannya lewat tinggi, misalnya class="h-10 w-auto".
     Warna huruf ikut currentColor. Garis bola harus sama dengan warna latar: isi lewat prop `line`.
-    File lepasnya: public/icons/logo.svg. Versi ikon kotak: public/icons/icon.svg.
+    File lepasnya: public/icons/logo.svg. Ikon aplikasi (SBY Sport): public/icons/icon.svg; ikon tab browser (SBY saja): public/icons/favicon.svg.
 --}}
 @props(['line' => 'var(--surface)'])
 <svg {{ $attributes->merge(['viewBox' => '-5 -19 301 110', 'role' => 'img', 'aria-label' => 'Suroboyo Sport', 'fill' => 'none']) }}>
