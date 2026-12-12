@@ -54,31 +54,24 @@
     height: 100%;
 }
 
-.ss-brand-mark {
-    width: 32px;
-    height: 32px;
+/* Garis di dalam bola logo mengikuti warna latar tempat logo dipasang. */
+.ss-brand-logo {
+    --ss-logo-line: var(--bar);
+    height: 100%;
+    width: auto;
     flex-shrink: 0;
+    color: var(--label);
 }
 
-.ss-brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-}
-
-.ss-brand-name {
-    font-family: var(--ss-display);
-    font-weight: 700;
-    font-size: 16px;
-    color: var(--text);
+.fi-simple-main .ss-brand-logo {
+    --ss-logo-line: var(--surface);
 }
 
 .ss-brand-label {
-    margin-top: 2px;
     font-family: var(--ss-mono);
     font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--label);
+    letter-spacing: 0.06em;
+    color: var(--muted);
 }
 
 /* ---------- Sidebar ---------- */
@@ -300,6 +293,8 @@
     border-radius: 16px;
     background: var(--surface);
     border: 1px solid var(--line);
+    min-width: 0;
+    container-type: inline-size;
 }
 
 .ss-kpi-label,
@@ -319,7 +314,9 @@
 .ss-kpi-value {
     margin-top: 8px;
     font-family: var(--ss-display);
-    font-size: 30px;
+    /* Mengecil mengikuti lebar kartu supaya nominal jutaan tetap muat di HP. */
+    font-size: clamp(18px, 15cqi, 30px);
+    overflow-wrap: anywhere;
     font-weight: 600;
     color: var(--text);
 }
@@ -349,6 +346,11 @@
     border-radius: 16px;
     background: var(--surface2);
     border: 1px dashed var(--line2);
+}
+
+.ss-callout-danger {
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+    background: color-mix(in srgb, var(--danger) 6%, var(--surface2));
 }
 
 .ss-callout-title {
@@ -510,6 +512,11 @@ button.ss-cell:focus-visible { outline: 2px solid var(--brand); outline-offset: 
     border-color: var(--line2);
 }
 .ss-cell-block .ss-cell-title { color: var(--muted); }
+.ss-cell-tournament {
+    background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--brand) 16%, var(--surface)), color-mix(in srgb, var(--brand) 16%, var(--surface)) 8px, color-mix(in srgb, var(--brand) 9%, var(--surface)) 8px, color-mix(in srgb, var(--brand) 9%, var(--surface)) 16px);
+    border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+}
+.ss-cell-tournament .ss-cell-title { color: var(--label); }
 
 .ss-cell-free { align-items: center; justify-content: center; background: transparent; border: 1px dashed var(--line); color: var(--muted2); }
 .ss-cell-free:hover { border-color: var(--brand-border); background: color-mix(in srgb, var(--brand) 5%, transparent); color: var(--label); }
@@ -529,6 +536,7 @@ button.ss-cell:focus-visible { outline: 2px solid var(--brand); outline-offset: 
 .ss-dot-wait { background: var(--promoBg); border: 1px dashed var(--promoLine); }
 .ss-dot-offline { background: var(--okBg); border-color: color-mix(in srgb, var(--ok) 30%, transparent); }
 .ss-dot-block { background: repeating-linear-gradient(-45deg, var(--off), var(--off) 3px, var(--line2) 3px, var(--line2) 4px); }
+.ss-dot-tournament { background: color-mix(in srgb, var(--brand) 22%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent); }
 .ss-dot-promo { background: var(--promoBg); border: 1px dashed var(--promoLine); }
 
 /* Detail booking (modal) */
@@ -554,7 +562,7 @@ button.ss-cell:focus-visible { outline: 2px solid var(--brand); outline-offset: 
 .ss-chip-promo { background: var(--promoBg); color: var(--promoText); border-color: var(--promoLine); }
 
 /* Tabel sederhana (settlement) */
-.ss-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 14px; }
+.ss-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
 .ss-table th { padding: 12px 16px; text-align: left; font-family: var(--ss-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
 .ss-table td { padding: 12px 16px; color: var(--text); border-bottom: 1px solid var(--line); }
 .ss-table tr:last-child td { border-bottom: 0; }
@@ -569,6 +577,7 @@ button.ss-cell:focus-visible { outline: 2px solid var(--brand); outline-offset: 
 .ss-list { display: flex; flex-direction: column; gap: 8px; }
 .ss-list-row { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); text-align: left; cursor: pointer; }
 .ss-list-row:hover { border-color: var(--brand-border); }
+a.ss-list-row { color: inherit; text-decoration: none; }
 .ss-list-time { flex: none; width: 92px; font-family: var(--ss-mono); font-size: 12px; color: var(--muted); }
 .ss-list-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .ss-list-name { font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -581,3 +590,90 @@ button.ss-cell:focus-visible { outline: 2px solid var(--brand); outline-offset: 
 .ss-bar-today { background: var(--brand); }
 .ss-bar-label { font-size: 11px; color: var(--muted); white-space: nowrap; }
 @media (max-width: 640px) { .ss-list-time { width: 76px; font-size: 11px; } }
+
+/* ---------- Responsif HP (< 640px) ---------- */
+@media (max-width: 639px) {
+    /* Tabel Filament tampil sebagai kartu (stackedOnMobile): label kiri, isi kanan. */
+    .fi-ta-table-stacked-on-mobile > tbody > tr {
+        padding-block: 8px;
+    }
+    .fi-ta-table-stacked-on-mobile > tbody > tr > td.fi-ta-cell:has(> .fi-ta-cell-label) {
+        display: grid;
+        grid-template-columns: 6.75rem minmax(0, 1fr);
+        column-gap: 12px;
+        align-items: baseline;
+    }
+    .fi-ta-table-stacked-on-mobile .fi-ta-cell-label {
+        font-family: var(--ss-mono);
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+    .fi-ta-table-stacked-on-mobile .fi-ta-cell-content .fi-ta-col,
+    .fi-ta-table-stacked-on-mobile .fi-ta-cell-content > * {
+        padding-block: 4px;
+    }
+    /* Kolom pertama jadi judul kartu: tanpa label, teks lebih tebal. */
+    .fi-ta-table-stacked-on-mobile > tbody > tr > td.fi-ta-cell:first-of-type:has(> .fi-ta-cell-label) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .fi-ta-table-stacked-on-mobile > tbody > tr > td.fi-ta-cell:first-of-type > .fi-ta-cell-label {
+        display: none;
+    }
+    .fi-ta-table-stacked-on-mobile > tbody > tr > td.fi-ta-cell:first-of-type .fi-ta-text-item {
+        font-weight: 600;
+        font-size: 15px;
+    }
+    /* Tombol aksi ikon diberi teks (di layar sentuh tooltip tidak muncul). */
+    .fi-ta-table-stacked-on-mobile .fi-ta-actions {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px;
+        padding-top: 4px;
+    }
+    .fi-ta-table-stacked-on-mobile .fi-ta-actions .fi-icon-btn[aria-label] {
+        width: auto;
+        height: 34px;
+        gap: 6px;
+        padding-inline: 10px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        margin-inline-end: 6px;
+    }
+    .fi-ta-table-stacked-on-mobile .fi-ta-actions .fi-icon-btn[aria-label]::after {
+        content: attr(aria-label);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* Tabel settlement mitra jadi kartu juga. */
+    .ss-board-wrap:has(> .ss-table) { overflow: visible; }
+    .ss-table { min-width: 0; }
+    .ss-table thead { display: none; }
+    .ss-table, .ss-table tbody, .ss-table tr, .ss-table td { display: block; }
+    .ss-table tr { padding: 10px 16px; border-bottom: 1px solid var(--line); }
+    .ss-table tr:last-child { border-bottom: 0; }
+    .ss-table td {
+        display: grid;
+        grid-template-columns: 6.75rem minmax(0, 1fr);
+        column-gap: 12px;
+        align-items: baseline;
+        padding: 4px 0;
+        border: 0;
+    }
+    .ss-table td::before {
+        content: attr(data-label);
+        font-family: var(--ss-mono);
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+    .ss-table td:first-child { grid-template-columns: minmax(0, 1fr); font-weight: 600; font-size: 15px; }
+    .ss-table td:first-child::before { display: none; }
+    .ss-table .ss-num { text-align: left; }
+    .ss-table td > * { justify-self: start; }
+}

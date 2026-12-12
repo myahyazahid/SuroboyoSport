@@ -6,11 +6,13 @@ use App\Enums\BookingSource;
 use App\Enums\BookingStatus;
 use App\Exceptions\SlotUnavailableException;
 use App\Livewire\Booking\SlotPicker;
+use App\Livewire\Pages\BookingShow;
 use App\Models\Booking;
 use App\Models\Court;
-use App\Models\Venue;
 use App\Services\BookingService;
+use App\Support\IndoDate;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -79,7 +81,7 @@ class BookingTest extends TestCase
     {
         $booking = $this->service()->create($this->court, $this->tomorrow, [19], 'Budi', '6281234567890', BookingSource::Platform);
 
-        $this->expectException(\Illuminate\Database\UniqueConstraintViolationException::class);
+        $this->expectException(UniqueConstraintViolationException::class);
         $booking->slots()->create(['court_id' => $this->court->id, 'date' => '2026-12-10', 'start_hour' => 19, 'price' => 1]);
     }
 
@@ -150,7 +152,7 @@ class BookingTest extends TestCase
 
         Livewire::test(SlotPicker::class, ['venue' => $venue])
             ->call('selectDate', '2026-12-10')
-            ->assertSee('Terisi')
+            ->assertSee('Booked')
             ->call('pickHour', 19)
             ->assertSet('picked', [])
             ->call('pickHour', 18)
@@ -159,6 +161,48 @@ class BookingTest extends TestCase
             ->set('phone', '12345')
             ->call('book')
             ->assertHasErrors('phone');
+    }
+
+    public function test_slot_picker_shows_free_hours_per_court_on_selected_date(): void
+    {
+        $venue = $this->court->venue;
+        $full = Court::factory()->for($venue)->openDaily(8, 10)->create(['name' => 'Lapangan Penuh']);
+        $closed = Court::factory()->for($venue)->create(['name' => 'Lapangan Tutup']);
+        $this->service()->create($this->court, $this->tomorrow, [19, 20], 'Budi', '6281234567890', BookingSource::Platform);
+        $this->service()->create($full, $this->tomorrow, [8, 9], 'Andi', '6281234567891', BookingSource::Platform);
+
+        $picker = Livewire::test(SlotPicker::class, ['venue' => $venue]);
+
+        // Hari ini jam 09:30: slot 8 dan 9 sudah lewat, sisa 10–22.
+        $this->assertSame(13, $picker->instance()->availability[$this->court->id]['free']);
+
+        $picker->call('selectDate', '2026-12-10')->assertSee('13 jam kosong')->assertSee('Penuh')->assertSee('Tutup');
+        $availability = $picker->instance()->availability;
+        $this->assertSame(13, $availability[$this->court->id]['free']);
+        $this->assertSame(['open' => true, 'free' => 0, 'promo' => null], $availability[$full->id]);
+        $this->assertFalse($availability[$closed->id]['open']);
+    }
+
+    public function test_slot_picker_labels_slots_and_shows_week_with_year(): void
+    {
+        Livewire::test(SlotPicker::class, ['venue' => $this->court->venue])
+            ->assertSee('9–15 Desember 2026')
+            ->assertSee('16–22 Desember 2026')
+            ->call('selectDate', '2026-12-10')
+            ->assertSee('Kosong')
+            ->assertDontSee('Dipilih')
+            ->call('pickHour', 19)
+            ->assertSee('Dipilih')
+            ->call('pickHour', 19)
+            ->assertDontSee('Dipilih');
+    }
+
+    public function test_date_range_label_across_month_and_year(): void
+    {
+        $range = fn (string $a, string $b) => IndoDate::range(CarbonImmutable::parse($a), CarbonImmutable::parse($b));
+
+        $this->assertSame('28 Nov – 4 Des 2026', $range('2026-11-28', '2026-12-04'));
+        $this->assertSame('28 Des 2026 – 3 Jan 2027', $range('2026-12-28', '2027-01-03'));
     }
 
     public function test_slot_picker_uses_venue_link_source_when_referral_cookie_exists(): void
@@ -174,7 +218,7 @@ class BookingTest extends TestCase
     {
         $booking = $this->service()->create($this->court, $this->tomorrow, [19], 'Budi', '6281234567890', BookingSource::Platform);
 
-        Livewire::test(\App\Livewire\Pages\BookingShow::class, ['booking' => $booking])->call('cancel');
+        Livewire::test(BookingShow::class, ['booking' => $booking])->call('cancel');
 
         $this->assertSame(BookingStatus::Cancelled, $booking->fresh()->status);
         $this->assertSame(0, $booking->slots()->count());

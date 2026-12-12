@@ -3,6 +3,8 @@
 namespace App\Livewire\Pages;
 
 use App\Enums\Sport;
+use App\Enums\TournamentStatus;
+use App\Models\Tournament;
 use App\Models\Venue;
 use App\Services\PromoFeed;
 use App\Support\PlayerNotifications;
@@ -29,6 +31,9 @@ class Home extends Component
     {
         return view('livewire.pages.home', [
             'promos' => app(PromoFeed::class)->today(6),
+            'tournaments' => Tournament::with(['venue', 'organizer'])->where('status', TournamentStatus::Open)
+                ->whereDate('registration_closes_on', '>=', today())
+                ->orderByDesc('is_featured')->orderBy('starts_on')->limit(6)->get(),
             'unreadNotifications' => PlayerNotifications::current()->unreadCount(),
             'sports' => $this->sports(),
             'venues' => Venue::query()->active()->whereHas('activeCourts')

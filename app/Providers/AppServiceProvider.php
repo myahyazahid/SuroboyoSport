@@ -8,6 +8,7 @@ use App\Services\Payments\QrisGateway;
 use App\Services\WhatsApp\GowaGateway;
 use App\Services\WhatsApp\LogGateway;
 use App\Services\WhatsApp\WhatsAppGateway;
+use Filament\Tables\Table;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -40,6 +41,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Di HP (< 640px) baris tabel panel admin & mitra tampil sebagai kartu: label di kiri, isi di kanan.
+        Table::configureUsing(fn (Table $table) => $table->stackedOnMobile());
     }
 }

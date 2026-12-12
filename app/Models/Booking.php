@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
 
 #[Fillable([
     'code', 'ticket_token', 'venue_id', 'court_id', 'user_id', 'date', 'start_hour', 'end_hour', 'customer_name', 'customer_phone', 'note', 'created_by',
-    'source', 'status', 'court_price', 'discount', 'promo_code_id', 'code_discount', 'service_fee', 'total', 'commission', 'settlement_id',
+    'source', 'status', 'court_price', 'discount', 'promo_code_id', 'code_discount', 'service_fee', 'total', 'commission', 'settlement_id', 'tournament_id',
     'expires_at', 'paid_at', 'cancelled_at', 'checked_in_at', 'refunded_at', 'refund_amount', 'refund_note', 'refunded_by',
 ])]
 class Booking extends Model
@@ -158,6 +158,12 @@ class Booking extends Model
     public function venueAmount(): int
     {
         return $this->court_price - $this->discount - $this->commission;
+    }
+
+    /** Turnamen yang menutup slot ini (khusus booking "blocked" dari turnamen). @return BelongsTo<Tournament, $this> */
+    public function tournament(): BelongsTo
+    {
+        return $this->belongsTo(Tournament::class);
     }
 
     /** @return BelongsTo<User, $this> */

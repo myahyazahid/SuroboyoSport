@@ -16,4 +16,10 @@ class BookingSlot extends Model
     {
         return $this->belongsTo(Booking::class);
     }
+
+    /** @return BelongsTo<Court, $this> */
+    public function court(): BelongsTo
+    {
+        return $this->belongsTo(Court::class);
+    }
 }

@@ -18,7 +18,7 @@ trait ManagesVenueBookings
     public function bookingDetailAction(): Action
     {
         return Action::make('bookingDetail')
-            ->modalHeading(fn (array $arguments) => $this->venueBooking($arguments)?->isBlock() ? 'Slot diblokir' : 'Booking '.$this->venueBooking($arguments)?->code)
+            ->modalHeading(fn (array $arguments) => $this->venueBooking($arguments)?->tournament_id ? 'Dipakai turnamen' : ($this->venueBooking($arguments)?->isBlock() ? 'Slot diblokir' : 'Booking '.$this->venueBooking($arguments)?->code))
             ->modalWidth('md')
             ->modalContent(fn (array $arguments) => view('filament.mitra.partials.booking-detail', ['booking' => $this->venueBooking($arguments)]))
             ->modalSubmitAction(false)
@@ -71,6 +71,7 @@ trait ManagesVenueBookings
     {
         return $booking
             && $booking->source === BookingSource::Offline
+            && $booking->tournament_id === null
             && $booking->checked_in_at === null
             && $booking->status->holdsSlots();
     }

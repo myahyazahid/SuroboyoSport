@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -49,6 +50,17 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(Booking::class);
     }
 
+    /** Profil komunitas / EO untuk akun penyelenggara. @return HasOne<Organizer, $this> */
+    public function organizer(): HasOne
+    {
+        return $this->hasOne(Organizer::class);
+    }
+
+    public function isOrganizer(): bool
+    {
+        return $this->role === UserRole::Organizer;
+    }
+
     public function isPlayer(): bool
     {
         return $this->role === UserRole::Player;
@@ -71,6 +83,7 @@ class User extends Authenticatable implements FilamentUser
 
     /**
      * Panel /admin hanya untuk admin. Panel /mitra untuk staf venue, admin juga boleh masuk untuk membantu.
+     * Panel /penyelenggara khusus akun komunitas / EO.
      * Pemain (login Google) tidak pernah bisa masuk panel mana pun.
      */
     public function canAccessPanel(Panel $panel): bool
@@ -78,6 +91,7 @@ class User extends Authenticatable implements FilamentUser
         return match ($panel->getId()) {
             'admin' => $this->isAdmin(),
             'mitra' => $this->isPartner() || $this->isAdmin(),
+            'penyelenggara' => $this->isOrganizer(),
             default => false,
         };
     }

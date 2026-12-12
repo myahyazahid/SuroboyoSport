@@ -301,4 +301,19 @@ class QrisPaymentTest extends TestCase
             ->call('simulatePaid')
             ->assertSee('Pembayaran lunas');
     }
+
+    public function test_check_status_button_reports_pending_then_paid(): void
+    {
+        $booking = $this->book();
+        app(QrisPaymentService::class)->start($booking);
+
+        $page = Livewire::test(BookingShow::class, ['booking' => $booking->fresh()])
+            ->assertSee('Cek status pembayaran')
+            ->call('checkStatus')
+            ->assertSee('Pembayaran belum masuk');
+
+        app(QrisPaymentService::class)->simulatePaid($booking->payment()->first());
+
+        $page->call('checkStatus')->assertSet('statusNotice', null)->assertSee('Pembayaran lunas');
+    }
 }

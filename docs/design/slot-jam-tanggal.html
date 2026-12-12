@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slot jam dan tanggal</title>
+<meta name="claude:search" content="Mockup interaktif halaman pilih jadwal untuk aplikasi booking lapangan olahraga. Berisi tiga opsi tampilan tanggal dan daftar slot jam berlabel status (Kosong, Promo, Dikunci, Terisi, Dipilih) di layar HP berwarna ungu. Tanggal, lapangan, dan jam bisa diketuk untuk dicoba.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE kerja: perbandingan desain untuk dipilih
+   IDEA papan jadwal lapangan: jam di kiri, status di kanan
+   PICTURE tiga layar HP yang hidup, berdampingan
+   COLOUR token Suroboyo Sport (docs/token.md), tema terang saja seperti aplikasinya
+   TYPE Space Grotesk + Inter, JetBrains Mono untuk jam
+   LAYOUT judul ringkas, arti status, lalu tiga layar; di HP ditumpuk */
+:root{color-scheme:light;
+--brand:#6A55E8;--deep:#4C3BB0;--line3:#B4A6FC;--bg:#F7F5FF;--card:#fff;--tint:#ECE8FF;--line:#E4DFF5;--line2:#D3CCEB;
+--ink:#140E2E;--muted:#5E5682;--off:#EEEBF6;--freeBg:#E6F7FC;--freeLine:#6CC3DB;--free:#0B5C73;
+--promoBg:#FFF1DD;--promoLine:#F2C48A;--promo:#8A4B00;--badge:#FFB347}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#DCD5FF;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+svg{display:block;flex:none}
+.m{font-family:'JetBrains Mono',ui-monospace,monospace}
+main{max-width:1288px;margin:0 auto;padding:40px 16px 64px}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.05;text-wrap:balance;max-width:20ch}
+.lead{margin-top:12px;max-width:66ch}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 36px;padding:0;list-style:none;font-size:14px}
+.key li{display:flex;align-items:center;gap:8px}
+.key b{min-width:74px;text-align:center;border-radius:10px;padding:3px 10px;font-size:13px;border:1px solid transparent}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px 24px;align-items:start}
+.opt{max-width:410px;width:100%;margin:0 auto}
+.opt>h2{font-size:24px;line-height:1.15}
+.opt>p{font-size:14px;margin:6px 0 16px;min-height:88px}
+/* layar */
+.phone{background:var(--bg);border-radius:28px;overflow:hidden;border:1px solid var(--line3);font-size:14px;line-height:1.45}
+.hero{background:#1F7A5A;height:84px;position:relative;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.info{padding:14px 16px 0}
+.info h3{font-size:22px;line-height:1.15}
+.info p{font-size:13px;color:var(--muted);margin-top:2px}
+.blk{padding:20px 16px 0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.hd h4{margin:0;font:600 16px/1.3 'Space Grotesk',system-ui,sans-serif}
+.hd span{font-size:13px;color:var(--muted);white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px}
+/* lapangan */
+.courts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.court{display:flex;gap:10px;align-items:center;text-align:left;padding:8px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.court[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--brand)}
+.court i{width:36px;height:36px;border-radius:8px;background:#1F7A5A;box-shadow:inset 0 0 0 5px #1F7A5A,inset 0 0 0 6.5px #ffffff99;flex:none}
+.court b,.court small{display:block;line-height:1.3}
+.court small{font-size:13px;color:var(--muted)}
+/* tanggal: kalender 2 minggu */
+.cal{padding:10px 8px 8px}
+.wk,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wk span{text-align:center;font-size:13px;color:var(--muted);padding-bottom:4px}
+.day{height:44px;display:grid;place-items:center;position:relative}
+.day b{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:600 17px/1 'Space Grotesk',system-ui,sans-serif}
+.day:hover b{background:var(--tint)}
+.day[aria-pressed=true] b{background:var(--brand);color:#fff}
+.day.now b{box-shadow:inset 0 0 0 1.5px var(--line3)}
+.day.pr::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--badge)}
+.foot{display:flex;gap:16px;padding:4px 10px 2px;font-size:13px;color:var(--muted)}
+.foot span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--badge);margin-right:6px;vertical-align:1px}
+/* tanggal: strip minggu */
+.week{border-bottom:1px solid var(--line2);display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wd{padding:6px 0 10px;text-align:center;position:relative}
+.wd small{display:block;font-size:13px;color:var(--muted)}
+.wd b{display:block;font:600 19px/1.25 'Space Grotesk',system-ui,sans-serif}
+.wd[aria-pressed=true] small,.wd[aria-pressed=true] b{color:var(--brand)}
+.wd[aria-pressed=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--brand)}
+.nav{display:flex;gap:4px}
+.ar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--deep)}
+.ar:hover{background:var(--tint)}
+.ar:disabled{color:var(--line2);cursor:default;background:none}
+/* tanggal: satu baris */
+.one{display:flex;align-items:center;padding:5px}
+.one .mid{flex:1;text-align:center;min-height:48px;border-radius:12px}
+.one .mid:hover{background:var(--tint)}
+.one .mid b{display:block;font:600 16px/1.3 'Space Grotesk',system-ui,sans-serif}
+.one .mid small{font-size:13px;color:var(--muted)}
+.quick{display:flex;gap:8px;margin-top:8px}
+.quick button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-weight:600;font-size:13px;color:var(--deep)}
+.quick button[aria-pressed=true]{background:var(--tint);border-color:var(--brand)}
+/* status */
+.s-free{background:var(--freeBg);color:var(--free);border-color:var(--freeLine)!important}
+.s-promo{background:var(--promoBg);color:var(--promo);border-color:var(--promoLine)!important}
+.s-hold{background:#fff;color:var(--muted);border:1px dashed #8A82AD!important}
+.s-taken{background:var(--off);color:var(--muted)}
+.s-on{background:var(--brand);color:#fff}
+/* slot: papan status */
+.board{overflow:hidden}
+.r{display:grid;grid-template-columns:112px 1fr;width:100%;text-align:left;border-top:1px solid var(--line)}
+.r:first-child{border-top:0}
+.r .t{display:flex;align-items:center;padding-left:12px;font-size:13px;border-right:1px solid var(--line);white-space:nowrap}
+.r .c{padding:5px 8px}
+.pill{display:flex;align-items:center;justify-content:space-between;gap:8px;height:34px;padding:0 12px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:13px;white-space:nowrap}
+.pill span{display:flex;align-items:center;gap:6px}
+.pill em,.tag em{font:500 13px/1 'JetBrains Mono',monospace;background:var(--badge);color:#1A1206;border-radius:99px;padding:3px 6px}
+.r[aria-pressed=true]{background:var(--tint)}
+button:disabled{cursor:not-allowed}
+.r:not(:disabled):hover .pill:not(.s-on){filter:brightness(.97)}
+/* slot: tabel tiga kolom + tab waktu */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--tint);border-radius:14px;padding:4px;margin-bottom:8px}
+.tabs button{min-height:48px;border-radius:10px;font-weight:600;line-height:1.25;color:var(--muted)}
+.tabs small{display:block;font-weight:400;font-size:13px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #140e2e1f}
+.q{display:grid;grid-template-columns:58px 1fr auto 24px;align-items:center;gap:8px;width:100%;height:50px;padding:0 12px;border-top:1px solid var(--line);text-align:left}
+.q:first-child{border-top:0}
+.tag{justify-self:start;display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;border:1px solid transparent}
+.q .p{font-weight:700;white-space:nowrap}
+.q[aria-pressed=true]{background:var(--tint)}
+.box{width:22px;height:22px;border-radius:7px;border:1.5px solid #8A82AD;display:grid;place-items:center;color:#fff}
+.q[aria-pressed=true] .box{background:var(--brand);border-color:var(--brand)}
+/* slot: dua kolom */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;grid-auto-flow:column}
+.g{display:flex;justify-content:space-between;align-items:center;height:44px;border-radius:12px;border:1px solid transparent;padding:0 12px;font-size:13px;font-weight:600;white-space:nowrap}
+/* kartu nominal */
+.pay{margin:20px 12px 12px;background:#fff;border:1px solid var(--line3);border-radius:20px;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:10px;min-height:76px}
+.pay div{flex:1}
+.pay p{font-size:13px;color:var(--muted)}
+.pay .d{font-size:22px;font-weight:700;color:var(--deep);line-height:1.2}
+.go{height:48px;padding:0 18px;border-radius:14px;background:var(--brand);color:#fff;font:600 16px/1 'Space Grotesk',system-ui,sans-serif}
+.go:hover{background:var(--deep)}
+.go:disabled{background:var(--off);color:var(--muted)}
+.msg{font-size:13px;color:var(--promo);padding:8px 2px 0}
+.after{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px}
+.after h2{font-size:20px;margin-bottom:4px}
+.small{font-size:14px;margin-top:32px}
+@media(max-width:780px){.opt>p{min-height:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Slot jam jadi papan status, tanggal tidak terpotong</h1>
+<p class="lead">Tiga opsi untuk halaman pilih jadwal. Semuanya bisa diketuk: ganti tanggal, lapangan, lalu pilih jam berurutan. Bagian tanggal dan slot boleh dicampur, misalnya tanggal A dengan slot C.</p>
+<ul class="key" aria-label="Arti status slot">
+<li><b class="s-free">Kosong</b> bisa dibooking</li>
+<li><b class="s-promo">Promo</b> jam sepi, ada diskon</li>
+<li><b class="s-on">Dipilih</b> pilihanmu</li>
+<li><b class="s-hold">Dikunci</b> sedang dibayar orang lain</li>
+<li><b class="s-taken">Terisi</b> sudah dibooking</li>
+</ul>
+<div class="opts" id="opts"></div>
+<section class="after">
+<div><h2>Yang berubah di tanggal</h2><p>Pita ungu dan kartu yang menumpuk di atasnya dihapus. Itu yang membuat halaman terlihat terpotong. Semua tanggal kini muat selebar layar, jadi tidak ada angka yang putus di tepi kanan.</p></div>
+<div><h2>Yang baru di slot</h2><p>Dikunci dipisah dari Terisi. Slot yang dikunci bisa kosong lagi kalau pembayarannya tidak selesai dalam 15 menit, jadi pemain tahu masih ada harapan. Butuh sedikit tambahan kode.</p></div>
+</section>
+<p class="small">Nama venue, harga, dan ketersediaan di sini hanya contoh.</p>
+</main>
+<script>
+{
+const DAY=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],LONG=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const dates=Array.from({length:14},(_,i)=>new Date(2026,11,11+i));
+const COURT=[['Lapangan A','Vinyl'],['Lapangan B','Rumput sintetis']];
+const rp=n=>'Rp'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const hh=h=>String(h).padStart(2,'0')+':00';
+const weekend=d=>[0,6].includes(dates[d].getDay());
+const svg=(p,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="${p}"/></svg>`;
+const L='M15 6l-6 6 6 6',R='M9 6l6 6-6 6',OK='M5 12l5 5 9-10';
+// Ketersediaan contoh, tetap untuk tiap tanggal + lapangan.
+const slots=(d,c)=>Array.from({length:15},(_,i)=>{
+  const h=8+i,k=(h*7+d*5+c*11)%13;
+  let st=[2,6,9].includes(k)?'taken':k===4?'hold':'free';
+  if(d===2&&c===0)st=[9,10,16,19].includes(h)?'taken':[12,20].includes(h)?'hold':'free';
+  const base=weekend(d)?130000:h<16?80000:120000,promo=!weekend(d)&&h>=10&&h<16;
+  return{h,st:st==='free'&&promo?'promo':st,price:promo?base*.8:base};
+});
+const NAME={free:'Kosong',promo:'Promo',hold:'Dikunci',taken:'Terisi',on:'Dipilih'};
+const open=s=>s.st==='free'||s.st==='promo';
+const label=d=>`${DAY[dates[d].getDay()]}, ${dates[d].getDate()} Des`;
+
+const calendar=S=>`<div class="panel cal"><div class="wk" aria-hidden="true">${dates.slice(0,7).map(d=>`<span>${DAY[d.getDay()]}</span>`).join('')}</div>
+<div class="days">${dates.map((d,i)=>`<button class="day${i?'':' now'}${weekend(i)?'':' pr'}" data-d="${i}" aria-pressed="${S.d===i}" aria-label="${LONG[d.getDay()]} ${d.getDate()} Desember${weekend(i)?'':', ada promo'}"><b>${d.getDate()}</b></button>`).join('')}</div>
+<p class="foot"><span>Ada promo jam sepi</span></p></div>`;
+
+const DATE={
+a:S=>`<div class="hd"><h4>Pilih tanggal</h4><span>Desember 2026</span></div>${calendar(S)}`,
+b:S=>{const w=S.w;return`<div class="hd" style="margin-bottom:0"><h4>${dates[w*7].getDate()}–${dates[w*7+6].getDate()} Desember</h4><div class="nav"><button class="ar" data-w="0" aria-label="Minggu ini" ${w?'':'disabled'}>${svg(L,20)}</button><button class="ar" data-w="1" aria-label="Minggu depan" ${w?'disabled':''}>${svg(R,20)}</button></div></div>
+<div class="week">${dates.slice(w*7,w*7+7).map((d,j)=>{const i=w*7+j;return`<button class="wd" data-d="${i}" aria-pressed="${S.d===i}" aria-label="${LONG[d.getDay()]} ${d.getDate()} Desember"><small>${DAY[d.getDay()]}</small><b>${d.getDate()}</b></button>`}).join('')}</div>`},
+c:S=>`<div class="hd"><h4>Pilih tanggal</h4></div><div class="panel one"><button class="ar" data-d="${S.d-1}" aria-label="Hari sebelumnya" ${S.d?'':'disabled'}>${svg(L,20)}</button><button class="mid" data-cal aria-expanded="${S.cal}"><b>${LONG[dates[S.d].getDay()]}, ${dates[S.d].getDate()} Desember</b><small>${S.cal?'Tutup kalender':'Buka kalender'}</small></button><button class="ar" data-d="${S.d+1}" aria-label="Hari berikutnya" ${S.d<13?'':'disabled'}>${svg(R,20)}</button></div>
+${S.cal?`<div style="margin-top:8px">${calendar(S)}</div>`:`<div class="quick">${[[0,'Hari ini'],[1,'Besok'],[2,'Minggu']].map(([i,t])=>`<button data-d="${i}" aria-pressed="${S.d===i}">${t}</button>`).join('')}</div>`}`
+};
+const attr=(S,s)=>{const on=S.p.includes(s.h);return`data-h="${s.h}" ${open(s)?'':'disabled'} aria-pressed="${on}" aria-label="${hh(s.h)} sampai ${hh(s.h+1)}, ${NAME[on?'on':s.st]}${open(s)?', '+rp(s.price):''}"`};
+const off=s=>s.st==='promo'?'<em>-20%</em>':'';
+const PART=[['Pagi',8,12],['Siang',12,17],['Malam',17,23]];
+const SLOT={
+a:(S,x)=>`<div class="panel board">${x.map(s=>{const k=S.p.includes(s.h)?'on':s.st;return`<button class="r" ${attr(S,s)}><span class="t m">${hh(s.h)}–${hh(s.h+1)}</span><span class="c"><span class="pill s-${k}"><span>${NAME[k]}${off(s)}</span>${k==='on'?`<span>${rp(s.price)}${svg(OK,16)}</span>`:open(s)?`<span>${rp(s.price)}</span>`:''}</span></span></button>`}).join('')}</div>`,
+b:(S,x)=>`<div class="tabs">${PART.map(([n,a,b],i)=>`<button data-t="${i}" aria-pressed="${S.t===i}">${n}<small>${x.filter(s=>s.h>=a&&s.h<b&&open(s)).length} kosong</small></button>`).join('')}</div>
+<div class="panel board">${x.filter(s=>s.h>=PART[S.t][1]&&s.h<PART[S.t][2]).map(s=>{const k=S.p.includes(s.h)?'on':s.st;return`<button class="q" ${attr(S,s)}><span class="m">${hh(s.h)}</span><span class="tag s-${k}">${NAME[k]}${off(s)}</span><span class="p">${open(s)?rp(s.price):''}</span>${open(s)?`<span class="box">${k==='on'?svg(OK,14):''}</span>`:'<span></span>'}</button>`}).join('')}</div>`,
+c:(S,x)=>`<div class="duo" style="grid-template-rows:repeat(8,44px)">${x.map(s=>{const k=S.p.includes(s.h)?'on':s.st;return`<button class="g s-${k}" ${attr(S,s)}><span class="m">${hh(s.h)}</span><span>${open(s)?rp(s.price):NAME[k]}</span></button>`}).join('')}</div>`
+};
+const OPT=[
+['a','A. Kalender + papan status','Paling dekat dengan referensimu, dan ini saranku. Semua 14 hari terlihat tanpa digeser. Jam di kiri, status dan harga di kanan.'],
+['b','B. Strip minggu + tab waktu','Tanggal satu baris, pindah minggu pakai panah. Slot dibagi Pagi, Siang, Malam supaya halaman pendek. Jam lain perlu pindah tab.'],
+['c','C. Satu tanggal + slot dua kolom','Paling ringkas. Tanggal pakai panah atau tombol cepat, kalender dibuka kalau perlu. Status dibaca dari warna, jadi labelnya lebih sedikit.']];
+const hero=`<div class="hero"><svg viewBox="0 0 390 84" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" aria-hidden="true"><rect x="24" y="-60" width="342" height="124" rx="3"/><path d="M195-60V64"/><circle cx="195" cy="2" r="28"/></svg></div>`;
+
+OPT.forEach(([id,t,desc])=>{
+  const S={d:2,w:0,c:0,p:[17,18],t:2,cal:false,msg:''};
+  const el=document.createElement('article');el.className='opt';
+  el.innerHTML=`<h2>${t}</h2><p>${desc}</p><div class="phone"></div>`;
+  const ph=el.lastElementChild;
+  const draw=()=>{
+    const x=slots(S.d,S.c),n=x.filter(open).length,sum=x.filter(s=>S.p.includes(s.h)).reduce((a,s)=>a+s.price,0);
+    ph.innerHTML=`${hero}<div class="info"><h3>Arena Futsal Gubeng</h3><p>Jl. Contoh Gubeng No. 81, Surabaya</p></div>
+<section class="blk">${DATE[id](S)}</section>
+<section class="blk"><div class="hd"><h4>Pilih lapangan</h4></div><div class="courts">${COURT.map(([a,b],i)=>`<button class="court" data-c="${i}" aria-pressed="${S.c===i}"><i></i><span><b>${a}</b><small>${slots(S.d,i).filter(open).length} jam kosong</small></span></button>`).join('')}</div></section>
+<section class="blk"><div class="hd"><h4>Jadwal ${COURT[S.c][0]}</h4><span>${label(S.d)}</span></div>${SLOT[id](S,x)}<p class="msg" role="status">${S.msg}</p></section>
+<div class="pay"><div>${S.p.length?`<p>${S.p.length} jam, ${hh(S.p[0])}–${hh(S.p.at(-1)+1)}</p><p class="d">${rp(sum)}</p>`:`<p>Pilih jam dulu, ${n} jam masih kosong</p>`}</div><button class="go" ${S.p.length?'':'disabled'}>Lanjut</button></div>`;
+  };
+  ph.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||b.disabled)return;
+    const v=b.dataset,key=Object.keys(v)[0];if(!key)return;
+    S.msg='';
+    if(key==='d'){S.d=+v.d;S.w=S.d>6?1:0;S.p=[]}
+    if(key==='w')S.w=+v.w;
+    if(key==='c'){S.c=+v.c;S.p=[]}
+    if(key==='t')S.t=+v.t;
+    if(key==='cal')S.cal=!S.cal;
+    if(key==='h'){
+      const h=+v.h,a=S.p[0],z=S.p.at(-1);
+      if(S.p.includes(h))S.p=h===a||h===z?S.p.filter(i=>i!==h):[h];
+      else if(S.p.length&&(h===a-1||h===z+1)){if(S.p.length>=4)S.msg='Maksimal 4 jam per booking.';else S.p=[...S.p,h].sort((i,j)=>i-j)}
+      else S.p=[h];
+    }
+    const q=`[data-${key}="${v[key]}"]`;draw();ph.querySelector(q)?.focus({preventScroll:true});
+  });
+  draw();document.getElementById('opts').append(el);
+});
+}
+</script>
+</body>
+</html>

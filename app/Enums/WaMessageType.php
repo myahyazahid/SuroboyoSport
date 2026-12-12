@@ -13,6 +13,12 @@ enum WaMessageType: string
     case LatePayment = 'late_payment';
     case AdminRefundDue = 'admin_refund_due';
     case PhoneOtp = 'phone_otp';
+    case TournamentRegistered = 'tournament_registered';
+    case TournamentPaymentRejected = 'tournament_payment_rejected';
+    case TournamentDeclined = 'tournament_declined';
+    case TournamentUpdate = 'tournament_update';
+    case TournamentRefunded = 'tournament_refunded';
+    case TournamentPayout = 'tournament_payout';
 
     public function label(): string
     {
@@ -26,6 +32,12 @@ enum WaMessageType: string
             self::LatePayment => 'Pemain · bayar telat, refund',
             self::AdminRefundDue => 'Admin · pembayaran perlu dikembalikan',
             self::PhoneOtp => 'Pemain · kode verifikasi nomor',
+            self::TournamentRegistered => 'Pemain · terdaftar turnamen',
+            self::TournamentPaymentRejected => 'Pemain · bayar turnamen ditolak',
+            self::TournamentDeclined => 'Pemain · ditolak panitia turnamen',
+            self::TournamentUpdate => 'Pemain · kabar turnamen',
+            self::TournamentRefunded => 'Pemain · refund turnamen',
+            self::TournamentPayout => 'Penyelenggara/venue · pencairan turnamen',
         };
     }
 }

@@ -137,7 +137,9 @@ class QrisPaymentService
         }
 
         if ($n->isPaid()) {
-            return $this->markPaid($payment, $n);
+            return $payment->isForRegistration()
+                ? app(TournamentRegistrationService::class)->handleGatewayPaid($payment, $n)
+                : $this->markPaid($payment, $n);
         }
 
         if (in_array($n->status, [GatewayNotification::EXPIRED, GatewayNotification::FAILED], true)) {

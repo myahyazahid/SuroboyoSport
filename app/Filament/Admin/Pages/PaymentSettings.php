@@ -4,7 +4,9 @@ namespace App\Filament\Admin\Pages;
 
 use App\Models\Setting;
 use App\Support\PaymentMethods;
+use App\Support\Phone;
 use App\Support\PlatformPayment;
+use App\Support\SupportContact;
 use BackedEnum;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
@@ -23,7 +25,7 @@ class PaymentSettings extends Page
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCreditCard;
 
-    protected static ?string $navigationLabel = 'Pengaturan pembayaran';
+    protected static ?string $navigationLabel = 'Pembayaran';
 
     protected static ?string $title = 'Pengaturan pembayaran';
 
@@ -42,6 +44,9 @@ class PaymentSettings extends Page
             'note' => Setting::get('payment.note'),
             'gateway_enabled' => Setting::get('payment.gateway_enabled', '1') === '1',
             'manual_enabled' => Setting::get('payment.manual_enabled', '1') === '1',
+            'support_whatsapp' => Setting::get('support.whatsapp'),
+            'support_hours' => Setting::get('support.hours'),
+            'tournament_service_fee' => (int) Setting::get('tournament.service_fee', (string) config('tournament.service_fee')),
         ]);
     }
 
@@ -81,6 +86,24 @@ class PaymentSettings extends Page
                         Textarea::make('note')->hiddenLabel()->rows(2)
                             ->placeholder('Contoh: Verifikasi jam 08.00–23.00. Di luar jam itu dicek pagi berikutnya.'),
                     ]),
+                Section::make('Kontak bantuan pemain')
+                    ->description('Muncul sebagai "Chat admin di WhatsApp" di tab Saya dan halaman panduan. Kosongkan nomor untuk menyembunyikan.')
+                    ->columns(2)
+                    ->schema([
+                        TextInput::make('support_whatsapp')->label('Nomor WhatsApp admin')->tel()->placeholder('0812 3456 7890')
+                            ->rule(fn () => function (string $attribute, $value, \Closure $fail) {
+                                if (filled($value) && ! Phone::normalize($value)) {
+                                    $fail('Nomor WhatsApp belum benar.');
+                                }
+                            }),
+                        TextInput::make('support_hours')->label('Jam balas')->placeholder(SupportContact::DEFAULT_HOURS)->maxLength(40),
+                    ]),
+                Section::make('Turnamen')
+                    ->description('Biaya layanan dibayar pemain per pendaftaran berbayar. Turnamen gratis tidak dikenai biaya layanan. Komisi platform '.config('tournament.commission_percent').'% dipotong dari biaya pendaftaran saat pencairan.')
+                    ->schema([
+                        TextInput::make('tournament_service_fee')->label('Biaya layanan per pendaftaran')->prefix('Rp')
+                            ->numeric()->integer()->minValue(0)->maxValue(100000)->required(),
+                    ]),
             ]);
     }
 
@@ -105,6 +128,12 @@ class PaymentSettings extends Page
         Setting::putMany(collect(PlatformPayment::KEYS)
             ->mapWithKeys(fn (string $key) => [$key => $state[str($key)->after('payment.')->toString()] ?? null])
             ->all());
+
+        Setting::putMany([
+            'support.whatsapp' => Phone::normalize($state['support_whatsapp'] ?? null),
+            'support.hours' => filled($state['support_hours'] ?? null) ? trim($state['support_hours']) : null,
+            'tournament.service_fee' => (string) (int) ($state['tournament_service_fee'] ?? config('tournament.service_fee')),
+        ]);
 
         Notification::make()->title('Pengaturan pembayaran disimpan')->success()->send();
     }

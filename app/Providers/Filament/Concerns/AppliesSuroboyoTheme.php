@@ -21,7 +21,7 @@ trait AppliesSuroboyoTheme
     {
         return $panel
             ->colors([
-                'primary' => Color::hex('#7C3AED'),
+                'primary' => Color::hex('#836EF9'),
                 'gray' => self::violetGray(),
                 'warning' => Color::hex('#FFB347'),
                 'success' => Color::hex('#137A43'),
@@ -32,7 +32,7 @@ trait AppliesSuroboyoTheme
             ->brandName('Suroboyo Sport '.$label)
             ->brandLogo(fn (): View => view('filament.partials.brand'))
             ->brandLogoHeight('2.25rem')
-            ->favicon(asset('icons/icon.svg'))
+            ->favicon(asset('icons/favicon.svg').'?v=3')
             ->defaultAvatarProvider(InitialsAvatarProvider::class)
             ->sidebarWidth('16rem')
             ->darkMode(true)

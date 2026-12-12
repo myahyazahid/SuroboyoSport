@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alur booking — 3 opsi desain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9E5F7;font-family:Inter,sans-serif;color:#140E2E}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+a{color:#4C3BB0}
+.wrap{max-width:1320px;margin:0 auto;padding:40px 24px 80px}
+.wrap>h1{font-family:'Space Grotesk',sans-serif;font-size:32px;margin:0 0 6px;letter-spacing:-0.02em}
+.wrap>p{margin:0 0 8px;color:#5E5682;font-size:14px;max-width:760px;line-height:1.5}
+.row{margin-top:48px}
+.row h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin:0}
+.note{margin:6px 0 20px;color:#5E5682;font-size:14px;line-height:1.5;max-width:820px}
+.screens{display:flex;flex-wrap:wrap;gap:32px}
+figure{margin:0;scroll-margin-top:24px}
+figcaption{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5E5682;margin-bottom:10px}
+.phone{width:390px;height:844px;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px #D3CCEB,0 12px 32px rgba(20,14,46,.12);background:#fff}
+figure:target .phone{box-shadow:0 0 0 3px #6A55E8,0 12px 32px rgba(20,14,46,.18)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Alur booking — 3 opsi desain</h1>
+<p>Tiap opsi berisi 3 layar: Pilih jadwal → Data &amp; cek → Bayar. Tombol Lanjut/Kembali di tiap layar melompat ke layar berikutnya di halaman ini. Data (nama venue, harga, kode booking) hanya contoh. Warna dan font mengikuti docs/token.md; tombol utama memakai #6A55E8 supaya teks putih lolos kontras 4.5:1.</p>
+<section class="row"><h2>Opsi A — Rapi & tenang</h2><p class="note">Perbaikan paling aman dari desain sekarang. Slot dikelompokkan Pagi/Siang/Malam (4 kolom) dan rentang terpilih tersambung jadi satu blok. Checkout jadi halaman penuh dengan stepper 1-2-3. Halaman bayar fokus ke timer + QRIS.</p><div class="screens"><figure id="Main"><figcaption>A1 · Pilih jadwal</figcaption><div class="phone"><div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F5FF; font-family: Inter, sans-serif; color: #140E2E; box-sizing: border-box">
+  <header style="display: flex; align-items: center; gap: 12px; padding: 16px 20px 12px; background: #FFFFFF; border-bottom: 1px solid #E4DFF5">
+    <button type="button" aria-label="Kembali" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #E4DFF5; background: #FFFFFF; color: #140E2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <div style="flex: 1; min-width: 0">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6A55E8">Futsal · Gubeng</p>
+      <h1 style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Arena Futsal Gubeng</h1>
+    </div>
+  </header>
+
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <div role="tablist" aria-label="Pilih lapangan" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #ECE8FF; border-radius: 14px">
+      <button type="button" role="tab" aria-selected="true" style="height: 40px; border: 0; border-radius: 10px; background: #FFFFFF; color: #140E2E; font-size: 14px; font-weight: 600; box-shadow: 0 1px 2px rgba(20,14,46,0.08)">Lapangan A · Vinyl</button>
+      <button type="button" role="tab" aria-selected="false" style="height: 40px; border: 0; border-radius: 10px; background: transparent; color: #5E5682; font-size: 14px; font-weight: 600">Lapangan B · Rumput</button>
+    </div>
+
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600">Desember 2026</h2>
+        <a href="#" style="font-size: 13px; font-weight: 600; text-decoration: none">Kalender</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 10px">
+        <button type="button" aria-pressed="false" style="height: 58px; border-radius: 12px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #4C3BB0"><span style="display: block; font-size: 11px">Hari ini</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">11</span></button>
+        <button type="button" aria-pressed="false" style="height: 58px; border-radius: 12px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #4C3BB0"><span style="display: block; font-size: 11px">Sab</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">12</span></button>
+        <button type="button" aria-pressed="true" style="height: 58px; border-radius: 12px; border: 1px solid #140E2E; background: #140E2E; color: #F7F5FF"><span style="display: block; font-size: 11px">Min</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">13</span></button>
+        <button type="button" aria-pressed="false" style="height: 58px; border-radius: 12px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #4C3BB0"><span style="display: block; font-size: 11px">Sen</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">14</span></button>
+        <button type="button" aria-pressed="false" style="height: 58px; border-radius: 12px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #4C3BB0"><span style="display: block; font-size: 11px">Sel</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">15</span></button>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 14px; font-size: 12px; color: #5E5682">
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E6F7FC; border: 1px solid #6CC3DB"></span>Kosong</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #FFF1DD; border: 1px solid #F2C48A"></span>Promo jam sepi</span>
+      <span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #EEEBF6"></span>Terisi</span>
+    </div>
+
+    <section aria-label="Siang">
+      <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5682">Siang · 12–17</p>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <button type="button" style="height: 50px; border-radius: 10px; border: 1px solid #F2C48A; background: #FFF1DD; color: #8A4B00; position: relative"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px">13:00</span><span style="display: block; font-size: 11px">-30%</span></button>
+        <button type="button" style="height: 50px; border-radius: 10px; border: 1px solid #F2C48A; background: #FFF1DD; color: #8A4B00"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px">14:00</span><span style="display: block; font-size: 11px">-30%</span></button>
+        <button type="button" disabled style="height: 50px; border-radius: 10px; border: 0; background: #EEEBF6; color: #8A82AD; text-decoration: line-through"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px">15:00</span><span style="display: block; font-size: 11px">Terisi</span></button>
+        <button type="button" style="height: 50px; border-radius: 10px; border: 1px solid #6CC3DB; background: #E6F7FC; color: #0B5C73"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px">16:00</span><span style="display: block; font-size: 11px">150rb</span></button>
+      </div>
+    </section>
+
+    <section aria-label="Malam">
+      <p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #5E5682">Malam · 17–23</p>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <button type="button" disabled style="height: 50px; border-radius: 10px; border: 0; background: #EEEBF6; color: #8A82AD; text-decoration: line-through"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px">17:00</span><span style="display: block; font-size: 11px">Terisi</span></button>
+        <button type="button" style="height: 50px; border-radius: 10px; border: 1px solid #6CC3DB; background: #E6F7FC; color: #0B5C73"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px">18:00</span><span style="display: block; font-size: 11px">200rb</span></button>
+        <div style="grid-column: span 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #6A55E8; border-radius: 10px; border: 1px solid #B4A6FC">
+          <button type="button" aria-pressed="true" style="height: 50px; border: 0; background: transparent; color: #FFFFFF"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px">19:00</span><span style="display: block; font-size: 11px">Mulai</span></button>
+          <button type="button" aria-pressed="true" style="height: 50px; border: 0; border-left: 1px dashed rgba(255,255,255,0.5); background: transparent; color: #FFFFFF"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px">20:00</span><span style="display: block; font-size: 11px">s/d 21:00</span></button>
+        </div>
+        <button type="button" style="height: 50px; border-radius: 10px; border: 1px solid #6CC3DB; background: #E6F7FC; color: #0B5C73"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px">21:00</span><span style="display: block; font-size: 11px">200rb</span></button>
+        <button type="button" disabled style="height: 50px; border-radius: 10px; border: 0; background: #EEEBF6; color: #8A82AD; text-decoration: line-through"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 13px">22:00</span><span style="display: block; font-size: 11px">Terisi</span></button>
+      </div>
+    </section>
+
+    <p style="margin: 0; padding: 10px 12px; border-radius: 12px; background: #ECE8FF; font-size: 12px; line-height: 1.45; color: #4C3BB0">Ketuk jam mulai, lalu jam terakhir. Maksimal 3 jam berurutan. Slot dikunci 15 menit saat kamu bayar.</p>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-top: 1px solid #E4DFF5; padding: 14px 20px 20px; display: flex; align-items: center; gap: 14px">
+    <div style="flex: 1; min-width: 0">
+      <p style="margin: 0; font-size: 12px; color: #5E5682">Min, 13 Des · 19:00–21:00 · 2 jam</p>
+      <p style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Rp400.000</p>
+    </div>
+    <a href="#A2" style="height: 52px; padding: 0 22px; border-radius: 14px; background: #6A55E8; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; text-decoration: none">Lanjut<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div>
+</div></div></figure><figure id="A2"><figcaption>A2 · Data & cek</figcaption><div class="phone"><div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F5FF; font-family: Inter, sans-serif; color: #140E2E; box-sizing: border-box">
+  <header style="padding: 16px 20px 14px; background: #FFFFFF; border-bottom: 1px solid #E4DFF5">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <a href="#Main" aria-label="Kembali" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #E4DFF5; color: #140E2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Cek booking</h1>
+    </div>
+    <ol aria-label="Langkah" style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 12px; font-weight: 600">
+      <li style="display: flex; flex-direction: column; gap: 6px; color: #137A43"><span style="height: 4px; border-radius: 4px; background: #137A43"></span>1 Jadwal</li>
+      <li aria-current="step" style="display: flex; flex-direction: column; gap: 6px; color: #6A55E8"><span style="height: 4px; border-radius: 4px; background: #6A55E8"></span>2 Data</li>
+      <li style="display: flex; flex-direction: column; gap: 6px; color: #5E5682"><span style="height: 4px; border-radius: 4px; background: #E4DFF5"></span>3 Bayar</li>
+    </ol>
+  </header>
+
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="background: #FFFFFF; border: 1px solid #E4DFF5; border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: center">
+      <div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 10px; background: #1F7A5A; position: relative; flex-shrink: 0">
+        <div style="position: absolute; inset: 8px; border: 2px solid rgba(255,255,255,0.5); border-radius: 3px"></div>
+        <div style="position: absolute; left: 50%; top: 8px; bottom: 8px; border-left: 2px solid rgba(255,255,255,0.5)"></div>
+      </div>
+      <div style="flex: 1; min-width: 0">
+        <p style="margin: 0; font-weight: 600; font-size: 15px">Arena Futsal Gubeng</p>
+        <p style="margin: 2px 0 0; font-size: 13px; color: #5E5682">Lapangan A · Min, 13 Des</p>
+        <p style="margin: 4px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6A55E8">19:00 – 21:00 · 2 jam</p>
+      </div>
+      <a href="#Main" style="font-size: 13px; font-weight: 600; text-decoration: none">Ubah</a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div>
+        <label for="a-name" style="font-size: 13px; font-weight: 600">Nama pemesan</label>
+        <input id="a-name" type="text" value="Rizky Pratama" style="margin-top: 6px; width: 100%; box-sizing: border-box; height: 48px; border-radius: 12px; border: 1px solid #D3CCEB; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #140E2E">
+      </div>
+      <div>
+        <label for="a-wa" style="font-size: 13px; font-weight: 600">Nomor WhatsApp</label>
+        <input id="a-wa" type="tel" value="0812 3456 7890" style="margin-top: 6px; width: 100%; box-sizing: border-box; height: 48px; border-radius: 12px; border: 1px solid #6A55E8; background: #FFFFFF; padding: 0 14px; font-size: 15px; color: #140E2E">
+        <p style="margin: 6px 0 0; font-size: 12px; color: #5E5682">E-tiket dikirim ke nomor ini. Tidak perlu daftar akun.</p>
+      </div>
+    </div>
+
+    <button type="button" style="height: 48px; border-radius: 12px; border: 1px dashed #D3CCEB; background: transparent; color: #4C3BB0; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Punya kode promo komunitas?</button>
+
+    <fieldset style="border: 0; margin: 0; padding: 0">
+      <legend style="font-size: 13px; font-weight: 600; padding: 0; margin-bottom: 8px">Metode bayar</legend>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #6A55E8; background: #ECE8FF; cursor: pointer">
+          <input type="radio" name="a-pay" checked style="accent-color: #6A55E8; width: 18px; height: 18px; margin: 0">
+          <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600">QRIS otomatis</span><span style="display: block; font-size: 12px; color: #5E5682">Lunas dalam hitungan detik</span></span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; background: #6A55E8; color: #FFFFFF; padding: 3px 7px; border-radius: 999px">Disarankan</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid #D3CCEB; background: #FFFFFF; cursor: pointer">
+          <input type="radio" name="a-pay" style="accent-color: #6A55E8; width: 18px; height: 18px; margin: 0">
+          <span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600">Transfer manual</span><span style="display: block; font-size: 12px; color: #5E5682">Upload bukti, dicek admin</span></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <dl style="margin: 0; background: #FFFFFF; border: 1px solid #E4DFF5; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+      <div style="display: flex; justify-content: space-between"><dt style="color: #5E5682">Sewa 2 jam</dt><dd style="margin: 0">Rp400.000</dd></div>
+      <div style="display: flex; justify-content: space-between"><dt style="color: #5E5682">Biaya layanan</dt><dd style="margin: 0">Rp4.000</dd></div>
+    </dl>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFFFF; border-top: 1px solid #E4DFF5; padding: 14px 20px 20px; display: flex; align-items: center; gap: 14px">
+    <div style="flex: 1">
+      <p style="margin: 0; font-size: 12px; color: #5E5682">Total bayar</p>
+      <p style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Rp404.000</p>
+    </div>
+    <a href="#A3" style="height: 52px; padding: 0 20px; border-radius: 14px; background: #6A55E8; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Kunci &amp; bayar</a>
+  </div>
+</div></div></figure><figure id="A3"><figcaption>A3 · Bayar</figcaption><div class="phone"><div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F5FF; font-family: Inter, sans-serif; color: #140E2E; box-sizing: border-box">
+  <header style="padding: 16px 20px 14px; background: #FFFFFF; border-bottom: 1px solid #E4DFF5">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <a href="#A2" aria-label="Kembali" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #E4DFF5; color: #140E2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <h1 style="margin: 0; flex: 1; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Bayar booking</h1>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5682">SS-7K2Q9</span>
+    </div>
+    <ol aria-label="Langkah" style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 12px; font-weight: 600">
+      <li style="display: flex; flex-direction: column; gap: 6px; color: #137A43"><span style="height: 4px; border-radius: 4px; background: #137A43"></span>1 Jadwal</li>
+      <li style="display: flex; flex-direction: column; gap: 6px; color: #137A43"><span style="height: 4px; border-radius: 4px; background: #137A43"></span>2 Data</li>
+      <li aria-current="step" style="display: flex; flex-direction: column; gap: 6px; color: #6A55E8"><span style="height: 4px; border-radius: 4px; background: #6A55E8"></span>3 Bayar</li>
+    </ol>
+  </header>
+
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #FFF1DD; color: #8A4B00">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>
+      <p style="margin: 0; flex: 1; font-size: 13px; line-height: 1.4">Slot dikunci untukmu. Bayar sebelum <b>19:42 WIB</b></p>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500">14:32</span>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #E4DFF5; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6A55E8">Scan QRIS</p>
+      <svg role="img" aria-label="Kode QRIS" width="200" height="200" viewBox="0 0 25 25" style="display: block; background: #FFFFFF" shape-rendering="crispEdges">
+        <g fill="#140E2E">
+          <path d="M0 0h7v7H0zM18 0h7v7h-7zM0 18h7v7H0z"/>
+        </g>
+        <g fill="#FFFFFF"><path d="M1 1h5v5H1zM19 1h5v5h-5zM1 19h5v5H1z"/></g>
+        <g fill="#140E2E">
+          <path d="M2 2h3v3H2zM20 2h3v3h-3zM2 20h3v3H2z"/>
+          <path d="M9 1h1v1H9zM11 0h2v2h-2zM14 2h1v3h-1zM9 4h3v1H9zM10 6h2v2h-2zM13 7h3v1h-3zM8 9h2v2H8zM0 9h3v1H0zM4 9h2v2H4zM11 10h3v1h-3zM16 9h2v2h-2zM19 9h3v1h-3zM23 10h2v2h-2zM1 12h2v2H1zM5 13h3v1H5zM9 12h2v3H9zM13 12h1v2h-1zM15 13h3v2h-3zM20 12h2v2h-2zM0 15h2v1H0zM3 16h3v1H3zM8 16h4v1H8zM13 16h1v3h-1zM18 16h3v1h-3zM22 15h3v2h-3zM9 18h3v2H9zM15 18h2v2h-2zM19 18h2v3h-2zM22 19h3v1h-3zM8 21h2v2H8zM11 22h3v1h-3zM15 21h3v1h-3zM21 22h4v3h-4zM9 24h4v1H9zM15 23h2v2h-2z"/>
+        </g>
+      </svg>
+      <div style="text-align: center">
+        <p style="margin: 0; font-size: 12px; color: #5E5682">Total bayar</p>
+        <p style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700">Rp404.000</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #5E5682">
+        <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #08708C"></span>Menunggu pembayaran, halaman update otomatis
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" style="height: 48px; border-radius: 12px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #140E2E; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Simpan QR</button>
+      <button type="button" style="height: 48px; border-radius: 12px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #140E2E; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Rincian</button>
+    </div>
+
+    <ol style="margin: 0; padding: 14px 16px 14px 34px; background: #FFFFFF; border: 1px solid #E4DFF5; border-radius: 16px; font-size: 13px; line-height: 1.5; color: #5E5682; display: flex; flex-direction: column; gap: 4px">
+      <li>Buka e-wallet atau m-banking apa saja.</li>
+      <li>Scan QR di atas, cek nominal Rp404.000.</li>
+      <li>Selesai. E-tiket langsung dikirim ke WhatsApp.</li>
+    </ol>
+
+    <button type="button" style="height: 44px; border: 0; background: transparent; color: #5E5682; font-size: 13px; text-decoration: underline">Batalkan booking</button>
+  </div>
+</div></div></figure></div></section><section class="row"><h2>Opsi B — Timeline & tiket</h2><p class="note">Lebih berkarakter. Header ungu berisi venue + tanggal, jam berupa timeline vertikal dengan harga per baris dan tombol "+ Tambah 1 jam". Ringkasan dan halaman bayar berbentuk tiket dengan sobekan, nyambung ke e-tiket.</p><div class="screens"><figure id="B1"><figcaption>B1 · Pilih jadwal</figcaption><div class="phone"><div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F5FF; font-family: Inter, sans-serif; color: #140E2E; box-sizing: border-box">
+  <header style="background: #4C3BB0; color: #FFFFFF; padding: 16px 20px 18px; border-radius: 0 0 24px 24px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <button type="button" aria-label="Kembali" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div style="flex: 1">
+        <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #DCD5FF">Booking lapangan</p>
+        <h1 style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Arena Futsal Gubeng</h1>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px; margin-top: 16px">
+      <button type="button" aria-pressed="true" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: #FFFFFF; color: #140E2E; font-size: 13px; font-weight: 600">Lapangan A</button>
+      <button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #FFFFFF; font-size: 13px; font-weight: 600">Lapangan B</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 14px; text-align: center">
+      <button type="button" style="height: 54px; border: 0; border-radius: 12px; background: transparent; color: #DCD5FF"><span style="display: block; font-size: 11px">Kam</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">11</span></button>
+      <button type="button" style="height: 54px; border: 0; border-radius: 12px; background: transparent; color: #DCD5FF"><span style="display: block; font-size: 11px">Jum</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">12</span></button>
+      <button type="button" aria-pressed="true" style="height: 54px; border: 0; border-radius: 12px; background: #FFFFFF; color: #4C3BB0"><span style="display: block; font-size: 11px; font-weight: 600">Min</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700">13</span></button>
+      <button type="button" style="height: 54px; border: 0; border-radius: 12px; background: transparent; color: #DCD5FF"><span style="display: block; font-size: 11px">Sen</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">14</span></button>
+      <button type="button" style="height: 54px; border: 0; border-radius: 12px; background: transparent; color: #DCD5FF"><span style="display: block; font-size: 11px">Sel</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">15</span></button>
+      <button type="button" style="height: 54px; border: 0; border-radius: 12px; background: transparent; color: #DCD5FF"><span style="display: block; font-size: 11px">Rab</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">16</span></button>
+      <button type="button" style="height: 54px; border: 0; border-radius: 12px; background: transparent; color: #DCD5FF"><span style="display: block; font-size: 11px">Kam</span><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">17</span></button>
+    </div>
+  </header>
+
+  <div style="padding: 16px 20px 0">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600">Minggu, 13 Desember</h2>
+      <span style="font-size: 12px; color: #5E5682">6 jam kosong</span>
+    </div>
+
+    <ul aria-label="Jam tersedia" style="list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+      <li style="display: flex; gap: 12px; align-items: stretch">
+        <span style="width: 46px; padding-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5682">15:00</span>
+        <button type="button" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #F2C48A; background: #FFF1DD; color: #8A4B00; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 13px"><span style="font-weight: 600">Promo jam sepi</span><span><s style="opacity: 0.7">150rb</s> <b>105rb</b></span></button>
+      </li>
+      <li style="display: flex; gap: 12px">
+        <span style="width: 46px; padding-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5682">16:00</span>
+        <div style="flex: 1; height: 44px; border-radius: 12px; background: #EEEBF6; color: #8A82AD; display: flex; align-items: center; padding: 0 14px; font-size: 13px">Sudah dibooking</div>
+      </li>
+      <li style="display: flex; gap: 12px">
+        <span style="width: 46px; padding-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5682">17:00</span>
+        <button type="button" style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #6CC3DB; background: #E6F7FC; color: #0B5C73; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 13px"><span style="font-weight: 600">Kosong</span><b>200rb</b></button>
+      </li>
+      <li style="display: flex; gap: 12px">
+        <span style="width: 46px; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6A55E8; font-weight: 500"><span>18:00</span><span>19:00</span></span>
+        <button type="button" aria-pressed="true" style="flex: 1; height: 94px; border-radius: 14px; border: 0; background: #6A55E8; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 12px 14px; text-align: left">
+          <span style="display: flex; width: 100%; justify-content: space-between; font-size: 13px"><b>Pilihanmu · 2 jam</b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+          <span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">18:00 – 20:00</span>
+        </button>
+      </li>
+      <li style="display: flex; gap: 12px">
+        <span style="width: 46px; padding-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5682">20:00</span>
+        <button type="button" style="flex: 1; height: 44px; border-radius: 12px; border: 1px dashed #B4A6FC; background: #FFFFFF; color: #4C3BB0; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 13px"><span style="font-weight: 600">+ Tambah 1 jam</span><b>200rb</b></button>
+      </li>
+      <li style="display: flex; gap: 12px">
+        <span style="width: 46px; padding-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5E5682">21:00</span>
+        <div style="flex: 1; height: 44px; border-radius: 12px; background: #EEEBF6; color: #8A82AD; display: flex; align-items: center; padding: 0 14px; font-size: 13px">Sudah dibooking</div>
+      </li>
+    </ul>
+  </div>
+
+  <div style="position: absolute; left: 12px; right: 12px; bottom: 14px; background: #140E2E; color: #F5F3FF; border-radius: 20px; padding: 12px 12px 12px 18px; display: flex; align-items: center; gap: 12px">
+    <div style="flex: 1">
+      <p style="margin: 0; font-size: 12px; color: #A79FC9">2 jam · Lapangan A</p>
+      <p style="margin: 2px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Rp400.000</p>
+    </div>
+    <a href="#B2" style="height: 48px; padding: 0 20px; border-radius: 14px; background: #836EF9; color: #140E2E; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; display: flex; align-items: center; text-decoration: none">Lanjut</a>
+  </div>
+</div></div></figure><figure id="B2"><figcaption>B2 · Data & cek</figcaption><div class="phone"><div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F5FF; font-family: Inter, sans-serif; color: #140E2E; box-sizing: border-box">
+  <header style="background: #4C3BB0; color: #FFFFFF; padding: 16px 20px 96px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <a href="#B1" aria-label="Kembali" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Tiket kamu hampir jadi</h1>
+    </div>
+  </header>
+
+  <div style="margin: -80px 16px 0; background: #FFFFFF; border-radius: 20px; border: 1px solid #E4DFF5; position: relative">
+    <div style="padding: 16px 18px 14px">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6A55E8">Futsal · Lapangan A</p>
+      <p style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600">Arena Futsal Gubeng</p>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px">
+        <div><p style="margin: 0; font-size: 11px; color: #5E5682">Tanggal</p><p style="margin: 2px 0 0; font-weight: 600; font-size: 14px">Min, 13 Des</p></div>
+        <div><p style="margin: 0; font-size: 11px; color: #5E5682">Jam</p><p style="margin: 2px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 14px">18–20</p></div>
+        <div><p style="margin: 0; font-size: 11px; color: #5E5682">Durasi</p><p style="margin: 2px 0 0; font-weight: 600; font-size: 14px">2 jam</p></div>
+      </div>
+    </div>
+    <div aria-hidden="true" style="position: relative; height: 0; border-top: 2px dashed #D3CCEB; margin: 0 16px">
+      <span style="position: absolute; left: -28px; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #F7F5FF"></span>
+      <span style="position: absolute; right: -28px; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #F7F5FF"></span>
+    </div>
+    <dl style="margin: 0; padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+      <div style="display: flex; justify-content: space-between"><dt style="color: #5E5682">Sewa 2 jam</dt><dd style="margin: 0">Rp400.000</dd></div>
+      <div style="display: flex; justify-content: space-between; color: #B35F00"><dt>Kode FUTSALITS</dt><dd style="margin: 0">-Rp40.000</dd></div>
+      <div style="display: flex; justify-content: space-between"><dt style="color: #5E5682">Biaya layanan</dt><dd style="margin: 0">Rp4.000</dd></div>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px"><dt style="font-weight: 600">Total</dt><dd style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700">Rp364.000</dd></div>
+    </dl>
+  </div>
+
+  <div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="background: #FFFFFF; border: 1px solid #E4DFF5; border-radius: 16px; overflow: hidden">
+      <label style="display: block; padding: 10px 14px 8px; border-bottom: 1px solid #E4DFF5">
+        <span style="display: block; font-size: 11px; color: #5E5682; font-weight: 600">Nama pemesan</span>
+        <input type="text" value="Rizky Pratama" style="width: 100%; border: 0; padding: 4px 0 0; font-size: 15px; color: #140E2E; background: transparent; outline: none">
+      </label>
+      <label style="display: block; padding: 10px 14px 8px">
+        <span style="display: block; font-size: 11px; color: #5E5682; font-weight: 600">WhatsApp, untuk e-tiket</span>
+        <input type="tel" value="0812 3456 7890" style="width: 100%; border: 0; padding: 4px 0 0; font-size: 15px; color: #140E2E; background: transparent; outline: none">
+      </label>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px; border-radius: 14px; background: #FFF1DD; color: #8A4B00">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+      <span style="flex: 1; font-size: 13px">Kode <b style="font-family: 'JetBrains Mono', monospace">FUTSALITS</b> hemat 10%</span>
+      <button type="button" style="height: 36px; padding: 0 10px; border: 0; background: transparent; color: #8A4B00; font-size: 13px; font-weight: 600; text-decoration: underline">Hapus</button>
+    </div>
+
+    <fieldset style="border: 0; margin: 0; padding: 0">
+      <legend style="font-size: 13px; font-weight: 600; padding: 0; margin-bottom: 8px">Bayar pakai</legend>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #ECE8FF; border-radius: 14px">
+        <label style="height: 44px; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 600; cursor: pointer"><input type="radio" name="b-pay" checked style="position: absolute; opacity: 0">QRIS · instan</label>
+        <label style="height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #5E5682; cursor: pointer"><input type="radio" name="b-pay" style="position: absolute; opacity: 0">Transfer</label>
+      </div>
+    </fieldset>
+  </div>
+
+  <div style="position: absolute; left: 12px; right: 12px; bottom: 14px">
+    <a href="#B3" style="height: 56px; border-radius: 18px; background: #140E2E; color: #F5F3FF; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none">Kunci slot &amp; bayar Rp364.000<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p style="margin: 8px 0 0; text-align: center; font-size: 12px; color: #5E5682">Slot dikunci 15 menit selama kamu bayar</p>
+  </div>
+</div></div></figure><figure id="B3"><figcaption>B3 · Bayar</figcaption><div class="phone"><div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #4C3BB0; font-family: Inter, sans-serif; color: #FFFFFF; box-sizing: border-box">
+  <header style="display: flex; align-items: center; gap: 12px; padding: 16px 20px 0">
+    <a href="#B2" aria-label="Kembali" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <h1 style="margin: 0; flex: 1; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">Scan untuk bayar</h1>
+  </header>
+
+  <div style="padding: 18px 20px 0">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: #DCD5FF">
+      <span>Slot dikunci untukmu</span>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #FFFFFF">14:32</span>
+    </div>
+    <div role="progressbar" aria-label="Sisa waktu bayar" aria-valuenow="97" aria-valuemin="0" aria-valuemax="100" style="margin-top: 8px; height: 6px; border-radius: 6px; background: rgba(255,255,255,0.2)">
+      <div style="width: 97%; height: 6px; border-radius: 6px; background: #FFB347"></div>
+    </div>
+  </div>
+
+  <div style="margin: 20px 20px 0; background: #FFFFFF; color: #140E2E; border-radius: 22px">
+    <div style="padding: 22px 20px 18px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+      <svg role="img" aria-label="Kode QRIS" width="210" height="210" viewBox="0 0 25 25" style="display: block" shape-rendering="crispEdges">
+        <g fill="#140E2E"><path d="M0 0h7v7H0zM18 0h7v7h-7zM0 18h7v7H0z"/></g>
+        <g fill="#FFFFFF"><path d="M1 1h5v5H1zM19 1h5v5h-5zM1 19h5v5H1z"/></g>
+        <g fill="#140E2E"><path d="M2 2h3v3H2zM20 2h3v3h-3zM2 20h3v3H2zM9 0h2v2H9zM12 1h1v3h-1zM9 4h2v1H9zM14 0h2v1h-2zM10 7h3v1h-3zM0 9h2v2H0zM3 10h3v1H3zM8 9h1v3H8zM10 10h2v2h-2zM14 9h3v1h-3zM18 9h1v2h-1zM20 10h3v1h-3zM24 9h1v3h-1zM1 13h3v1H1zM5 12h2v2H5zM12 13h3v1h-3zM16 12h1v3h-1zM19 13h3v2h-3zM0 16h2v1H0zM4 15h3v1H4zM9 15h2v3H9zM12 16h3v1h-3zM18 16h1v1h-1zM21 17h3v1h-3zM8 19h1v2H8zM11 19h3v1h-3zM16 19h3v2h-3zM20 20h2v1h-2zM23 20h2v3h-2zM9 22h2v3H9zM12 23h3v1h-3zM17 22h3v1h-3zM20 24h3v1h-3z"/></g>
+      </svg>
+      <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700">Rp364.000</p>
+      <button type="button" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #4C3BB0; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Simpan gambar QR</button>
+    </div>
+    <div aria-hidden="true" style="position: relative; border-top: 2px dashed #D3CCEB; margin: 0 16px">
+      <span style="position: absolute; left: -28px; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #4C3BB0"></span>
+      <span style="position: absolute; right: -28px; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #4C3BB0"></span>
+    </div>
+    <div style="padding: 16px 20px 18px; display: flex; align-items: center; gap: 12px">
+      <div style="flex: 1; min-width: 0">
+        <p style="margin: 0; font-weight: 600; font-size: 14px">Arena Futsal Gubeng · Lap. A</p>
+        <p style="margin: 2px 0 0; font-size: 13px; color: #5E5682">Min, 13 Des · <span style="font-family: 'JetBrains Mono', monospace">18:00–20:00</span></p>
+      </div>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5682">SS-7K2Q9</span>
+    </div>
+  </div>
+
+  <div style="margin: 16px 20px 0; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.12); font-size: 13px; line-height: 1.4">
+    <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #7FE0FF; flex-shrink: 0"></span>
+    <span>Menunggu pembayaran. Begitu masuk, tiket ini berubah jadi e-tiket dan dikirim ke WhatsApp.</span>
+  </div>
+
+  <div style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; justify-content: center">
+    <button type="button" style="height: 44px; padding: 0 16px; border: 0; background: transparent; color: #DCD5FF; font-size: 13px; text-decoration: underline">Batalkan booking</button>
+  </div>
+</div></div></figure></div></section><section class="row"><h2>Opsi C — Durasi dulu (wizard)</h2><p class="note">Pilih durasi dulu (1/2/3 jam), lalu hanya jam mulai yang muat yang ditampilkan, lengkap dengan total harga dan badge "Paling hemat". Tidak ada lagi salah pilih jam tidak berurutan. Wizard 3 langkah, tombol selalu di bawah.</p><div class="screens"><figure id="C1"><figcaption>C1 · Durasi & jam</figcaption><div class="phone"><div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; font-family: Inter, sans-serif; color: #140E2E; box-sizing: border-box">
+  <header style="padding: 16px 20px 0">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <button type="button" aria-label="Tutup" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F7F5FF; color: #140E2E; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <p style="margin: 0; flex: 1; font-size: 13px; color: #5E5682">Arena Futsal Gubeng · <b style="color: #140E2E">Lapangan A</b></p>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5682">1/3</span>
+    </div>
+    <div role="progressbar" aria-label="Langkah 1 dari 3" aria-valuenow="1" aria-valuemin="0" aria-valuemax="3" style="margin-top: 14px; height: 4px; border-radius: 4px; background: #ECE8FF"><div style="width: 33%; height: 4px; border-radius: 4px; background: #6A55E8"></div></div>
+  </header>
+
+  <div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 20px">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Kapan mau main?</h1>
+
+    <div style="display: flex; gap: 8px; overflow: hidden">
+      <button type="button" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #4C3BB0; font-size: 13px; font-weight: 600; white-space: nowrap">Hari ini</button>
+      <button type="button" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #4C3BB0; font-size: 13px; font-weight: 600; white-space: nowrap">Besok</button>
+      <button type="button" aria-pressed="true" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #140E2E; background: #140E2E; color: #FFFFFF; font-size: 13px; font-weight: 600; white-space: nowrap">Min, 13 Des</button>
+      <button type="button" aria-label="Pilih tanggal lain" style="width: 44px; height: 40px; padding: 0; border-radius: 999px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #4C3BB0; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+    </div>
+
+    <fieldset style="border: 0; margin: 0; padding: 0">
+      <legend style="padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 600">Main berapa lama?</legend>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <button type="button" style="height: 64px; border-radius: 14px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #140E2E"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">1 jam</span><span style="display: block; font-size: 11px; color: #5E5682">mulai 105rb</span></button>
+        <button type="button" aria-pressed="true" style="height: 64px; border-radius: 14px; border: 2px solid #6A55E8; background: #ECE8FF; color: #140E2E"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">2 jam</span><span style="display: block; font-size: 11px; color: #4C3BB0">paling sering</span></button>
+        <button type="button" style="height: 64px; border-radius: 14px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #140E2E"><span style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">3 jam</span><span style="display: block; font-size: 11px; color: #5E5682">mulai 405rb</span></button>
+      </div>
+    </fieldset>
+
+    <fieldset style="border: 0; margin: 0; padding: 0">
+      <legend style="padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 600">Jam mulai yang muat 2 jam</legend>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <label style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid #F2C48A; background: #FFF1DD; cursor: pointer">
+          <input type="radio" name="c-start" style="accent-color: #6A55E8; width: 18px; height: 18px; margin: 0">
+          <span style="flex: 1"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #140E2E">13:00 – 15:00</span><span style="display: block; font-size: 12px; color: #8A4B00">Promo jam sepi -30%</span></span>
+          <span style="text-align: right"><span style="display: block; font-size: 11px; font-family: 'JetBrains Mono', monospace; background: #FFB347; color: #1A1206; padding: 2px 6px; border-radius: 999px; margin-bottom: 2px">Paling hemat</span><b style="font-family: 'Space Grotesk', sans-serif; font-size: 16px">Rp210rb</b></span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid #D3CCEB; background: #FFFFFF; cursor: pointer">
+          <input type="radio" name="c-start" style="accent-color: #6A55E8; width: 18px; height: 18px; margin: 0">
+          <span style="flex: 1"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 15px">16:00 – 18:00</span><span style="display: block; font-size: 12px; color: #5E5682">Sore</span></span>
+          <b style="font-family: 'Space Grotesk', sans-serif; font-size: 16px">Rp350rb</b>
+        </label>
+        <label style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 2px solid #6A55E8; background: #ECE8FF; cursor: pointer">
+          <input type="radio" name="c-start" checked style="accent-color: #6A55E8; width: 18px; height: 18px; margin: 0">
+          <span style="flex: 1"><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 15px">19:00 – 21:00</span><span style="display: block; font-size: 12px; color: #4C3BB0">Prime time</span></span>
+          <b style="font-family: 'Space Grotesk', sans-serif; font-size: 16px">Rp400rb</b>
+        </label>
+        <button type="button" style="height: 44px; border: 0; background: transparent; color: #4C3BB0; font-size: 13px; font-weight: 600">Lihat 2 jam lain</button>
+      </div>
+    </fieldset>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 20px; background: #FFFFFF; border-top: 1px solid #E4DFF5">
+    <a href="#C2" style="height: 54px; border-radius: 14px; background: #6A55E8; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; text-decoration: none"><span>Lanjut</span><span>19:00–21:00 · Rp400rb</span></a>
+  </div>
+</div></div></figure><figure id="C2"><figcaption>C2 · Data & cek</figcaption><div class="phone"><div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; font-family: Inter, sans-serif; color: #140E2E; box-sizing: border-box">
+  <header style="padding: 16px 20px 0">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <a href="#C1" aria-label="Kembali" style="width: 44px; height: 44px; border-radius: 50%; background: #F7F5FF; color: #140E2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <p style="margin: 0; flex: 1; font-size: 13px; color: #5E5682">Min, 13 Des · <b style="color: #140E2E; font-family: 'JetBrains Mono', monospace; font-weight: 500">19:00–21:00</b></p>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5682">2/3</span>
+    </div>
+    <div role="progressbar" aria-label="Langkah 2 dari 3" aria-valuenow="2" aria-valuemin="0" aria-valuemax="3" style="margin-top: 14px; height: 4px; border-radius: 4px; background: #ECE8FF"><div style="width: 66%; height: 4px; border-radius: 4px; background: #6A55E8"></div></div>
+  </header>
+
+  <div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 18px">
+    <div>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Atas nama siapa?</h1>
+      <p style="margin: 6px 0 0; font-size: 14px; color: #5E5682">E-tiket dan pengingat H-1 dikirim lewat WhatsApp.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div>
+        <label for="c-name" style="font-size: 13px; font-weight: 600">Nama pemesan</label>
+        <input id="c-name" type="text" value="Rizky Pratama" style="margin-top: 6px; width: 100%; box-sizing: border-box; height: 52px; border-radius: 14px; border: 1px solid #D3CCEB; background: #F7F5FF; padding: 0 16px; font-size: 16px; color: #140E2E">
+      </div>
+      <div>
+        <label for="c-wa" style="font-size: 13px; font-weight: 600">Nomor WhatsApp</label>
+        <div style="margin-top: 6px; display: flex; height: 52px; border-radius: 14px; border: 2px solid #6A55E8; background: #FFFFFF; overflow: hidden">
+          <span style="display: flex; align-items: center; padding: 0 12px; border-right: 1px solid #E4DFF5; font-size: 15px; color: #5E5682">+62</span>
+          <input id="c-wa" type="tel" value="812 3456 7890" style="flex: 1; min-width: 0; border: 0; padding: 0 14px; font-size: 16px; color: #140E2E; outline: none">
+        </div>
+      </div>
+    </div>
+
+    <div style="border-radius: 14px; border: 1px solid #E4DFF5; padding: 14px">
+      <label for="c-promo" style="font-size: 13px; font-weight: 600">Kode promo komunitas <span style="font-weight: 400; color: #5E5682">(opsional)</span></label>
+      <div style="margin-top: 8px; display: flex; gap: 8px">
+        <input id="c-promo" type="text" placeholder="FUTSALITS" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 12px; border: 1px solid #D3CCEB; padding: 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 14px; text-transform: uppercase">
+        <button type="button" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #140E2E; font-size: 14px; font-weight: 600">Pakai</button>
+      </div>
+    </div>
+
+    <details open style="border-radius: 14px; background: #F7F5FF; padding: 14px 16px">
+      <summary style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; list-style: none">Rincian harga<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></summary>
+      <dl style="margin: 10px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+        <div style="display: flex; justify-content: space-between"><dt style="color: #5E5682">Lapangan A · 2 jam</dt><dd style="margin: 0">Rp400.000</dd></div>
+        <div style="display: flex; justify-content: space-between"><dt style="color: #5E5682">Biaya layanan</dt><dd style="margin: 0">Rp4.000</dd></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px dashed #D3CCEB"><dt style="font-weight: 600">Total</dt><dd style="margin: 0; font-weight: 700">Rp404.000</dd></div>
+      </dl>
+    </details>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 20px; background: #FFFFFF; border-top: 1px solid #E4DFF5">
+    <a href="#C3" style="height: 54px; border-radius: 14px; background: #6A55E8; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; text-decoration: none"><span>Pilih cara bayar</span><span>Rp404.000</span></a>
+  </div>
+</div></div></figure><figure id="C3"><figcaption>C3 · Bayar</figcaption><div class="phone"><div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFFFF; font-family: Inter, sans-serif; color: #140E2E; box-sizing: border-box">
+  <header style="padding: 16px 20px 0">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <a href="#C2" aria-label="Kembali" style="width: 44px; height: 44px; border-radius: 50%; background: #F7F5FF; color: #140E2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+      <span style="flex: 1"></span>
+      <span style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; background: #FFF1DD; color: #8A4B00; font-family: 'JetBrains Mono', monospace; font-size: 13px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg>14:32</span>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5E5682">3/3</span>
+    </div>
+    <div role="progressbar" aria-label="Langkah 3 dari 3" aria-valuenow="3" aria-valuemin="0" aria-valuemax="3" style="margin-top: 14px; height: 4px; border-radius: 4px; background: #6A55E8"></div>
+  </header>
+
+  <div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <div>
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">Bayar Rp404.000</h1>
+      <p style="margin: 6px 0 0; font-size: 14px; color: #5E5682">Slot 19:00–21:00 dikunci sampai 19:42 WIB.</p>
+    </div>
+
+    <section aria-label="QRIS" style="border-radius: 18px; border: 2px solid #6A55E8; overflow: hidden">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #ECE8FF">
+        <span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; border: 6px solid #6A55E8; box-sizing: border-box; background: #FFFFFF"></span>
+        <span style="flex: 1; font-size: 15px; font-weight: 600">QRIS · semua e-wallet &amp; bank</span>
+        <span style="font-size: 12px; color: #137A43; font-weight: 600">Instan</span>
+      </div>
+      <div style="padding: 18px 16px; display: flex; gap: 16px; align-items: center">
+        <svg role="img" aria-label="Kode QRIS" width="150" height="150" viewBox="0 0 25 25" style="display: block; flex-shrink: 0" shape-rendering="crispEdges">
+          <g fill="#140E2E"><path d="M0 0h7v7H0zM18 0h7v7h-7zM0 18h7v7H0z"/></g>
+          <g fill="#FFFFFF"><path d="M1 1h5v5H1zM19 1h5v5h-5zM1 19h5v5H1z"/></g>
+          <g fill="#140E2E"><path d="M2 2h3v3H2zM20 2h3v3h-3zM2 20h3v3H2zM9 1h1v1H9zM11 0h2v2h-2zM14 2h1v3h-1zM9 4h3v1H9zM10 6h2v2h-2zM13 7h3v1h-3zM8 9h2v2H8zM0 9h3v1H0zM4 9h2v2H4zM11 10h3v1h-3zM16 9h2v2h-2zM19 9h3v1h-3zM23 10h2v2h-2zM1 12h2v2H1zM5 13h3v1H5zM9 12h2v3H9zM13 12h1v2h-1zM15 13h3v2h-3zM20 12h2v2h-2zM0 15h2v1H0zM3 16h3v1H3zM8 16h4v1H8zM13 16h1v3h-1zM18 16h3v1h-3zM22 15h3v2h-3zM9 18h3v2H9zM15 18h2v2h-2zM19 18h2v3h-2zM22 19h3v1h-3zM8 21h2v2H8zM11 22h3v1h-3zM15 21h3v1h-3zM21 22h4v3h-4zM9 24h4v1H9zM15 23h2v2h-2z"/></g>
+        </svg>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.4; color: #5E5682">
+          <span>Scan pakai GoPay, OVO, DANA, ShopeePay atau m-banking.</span>
+          <button type="button" style="height: 40px; border-radius: 10px; border: 1px solid #D3CCEB; background: #FFFFFF; color: #140E2E; font-size: 13px; font-weight: 600">Simpan QR</button>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid #E4DFF5; font-size: 12px; color: #0B5C73; background: #E6F7FC">
+        <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #08708C"></span>Menunggu pembayaran, cek otomatis tiap 5 detik
+      </div>
+    </section>
+
+    <button type="button" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; border: 1px solid #D3CCEB; background: #FFFFFF; text-align: left">
+      <span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid #8A82AD; box-sizing: border-box"></span>
+      <span style="flex: 1"><span style="display: block; font-size: 15px; font-weight: 600; color: #140E2E">Transfer bank manual</span><span style="display: block; font-size: 12px; color: #5E5682">Upload bukti, dicek admin ±10 menit</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E5682" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px 20px; background: #FFFFFF; border-top: 1px solid #E4DFF5; display: flex; justify-content: space-between; align-items: center">
+    <p style="margin: 0; font-size: 12px; color: #5E5682">Kode booking <b style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #140E2E">SS-7K2Q9</b></p>
+    <button type="button" style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: #5E5682; font-size: 13px; text-decoration: underline">Batalkan</button>
+  </div>
+</div></div></figure></div></section>
+</main>
+</body>
+</html>

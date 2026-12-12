@@ -13,6 +13,8 @@ class IndoDate
 
     private const MONTHS = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
+    private const MONTHS_LONG = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
     public static function dayShort(CarbonInterface $date): string
     {
         return self::DAYS[$date->isoWeekday()];
@@ -26,6 +28,20 @@ class IndoDate
     public static function month(CarbonInterface $date): string
     {
         return self::MONTHS[$date->month];
+    }
+
+    /** 11–17 Desember 2026, 28 Nov – 4 Des 2026, atau 28 Des 2026 – 3 Jan 2027 */
+    public static function range(CarbonInterface $from, CarbonInterface $to): string
+    {
+        if ($from->year !== $to->year) {
+            return sprintf('%d %s %d – %d %s %d', $from->day, self::month($from), $from->year, $to->day, self::month($to), $to->year);
+        }
+
+        if ($from->month !== $to->month) {
+            return sprintf('%d %s – %d %s %d', $from->day, self::month($from), $to->day, self::month($to), $to->year);
+        }
+
+        return ($from->day === $to->day ? $from->day : $from->day.'–'.$to->day).' '.self::MONTHS_LONG[$to->month].' '.$to->year;
     }
 
     /** Sab, 12 Des */

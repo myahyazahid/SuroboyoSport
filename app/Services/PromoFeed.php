@@ -15,7 +15,7 @@ class PromoFeed
     /**
      * Promo jam sepi yang masih bisa dipakai hari ini, beserta jumlah slot promo yang masih kosong.
      *
-     * @return Collection<int, array{promo: Promo, venue: Venue, free: int, from: int, price: int|null}>
+     * @return Collection<int, array{promo: Promo, venue: Venue, free: int, from: int, price: int|null, normal: int|null, sports: list<string>}>
      */
     public function today(?int $limit = null): Collection
     {
@@ -32,6 +32,7 @@ class PromoFeed
                 $free = 0;
                 $from = null;
                 $price = null;
+                $normal = null;
                 $courts = $promo->venue->activeCourts->filter(fn (Court $c) => empty($promo->court_ids) || in_array($c->id, array_map('intval', $promo->court_ids), true));
 
                 foreach ($courts as $court) {
@@ -40,14 +41,20 @@ class PromoFeed
                         if ($promo->appliesTo($court->id, $today, $h) && ! in_array($h, $taken, true) && ! $service->isPast($today, $h)) {
                             $free++;
                             $from = $from === null ? $h : min($from, $h);
-                            $p = $court->priceAt($today, $h);
-                            $p -= $promo->discountFor($p);
-                            $price = $price === null ? $p : min($price, $p);
+                            $base = $court->priceAt($today, $h);
+                            $p = $base - $promo->discountFor($base);
+                            if ($price === null || $p < $price) {
+                                $price = $p;
+                                $normal = $base;
+                            }
                         }
                     }
                 }
 
-                return ['promo' => $promo, 'venue' => $promo->venue, 'free' => $free, 'from' => $from, 'price' => $price];
+                return [
+                    'promo' => $promo, 'venue' => $promo->venue, 'free' => $free, 'from' => $from, 'price' => $price, 'normal' => $normal,
+                    'sports' => $courts->map(fn (Court $c) => $c->sport->value)->unique()->values()->all(),
+                ];
             })
             ->filter(fn (array $row) => $row['free'] > 0)
             ->sortByDesc(fn (array $row) => $row['promo']->discount_percent)
@@ -65,7 +72,7 @@ class PromoFeed
     {
         return Promo::runningOn(CarbonImmutable::today())
             ->whereHas('venue', fn ($q) => $q->where('is_active', true))
-            ->with('venue')
+            ->with('venue.activeCourts')
             ->orderByDesc('discount_percent')
             ->get();
     }

@@ -109,7 +109,30 @@ class PromoNotificationTest extends TestCase
 
     public function test_tanpa_booking_notifikasi_kosong(): void
     {
-        $this->get('/notifikasi')->assertOk()->assertSee('Belum ada notifikasi');
+        $this->get('/notifikasi')->assertOk()->assertSee('Belum ada kabar');
         $this->get('/')->assertOk()->assertDontSee('belum dibaca');
+    }
+
+    public function test_booking_saya_dibagi_tab_aktif_selesai_batal(): void
+    {
+        $admin = User::factory()->create(['role' => UserRole::Admin]);
+        $paid = $this->book([19]);
+        app(PaymentService::class)->submitProof($paid, UploadedFile::fake()->image('a.jpg'));
+        app(PaymentService::class)->approve($paid->fresh(), $admin);
+        $waiting = $this->book([21]);
+        $cancelled = $this->book([15]);
+        app(BookingService::class)->cancel($cancelled);
+        session(['bookings' => [$paid->code, $waiting->code, $cancelled->code]]);
+
+        $this->get('/booking')->assertOk()
+            ->assertSee('Main berikutnya')
+            ->assertSee($paid->code)
+            ->assertSee('biar slot nggak lepas')
+            ->assertDontSee($cancelled->code);
+
+        $this->get('/booking?tab=batal')->assertOk()->assertSee('Batal')->assertDontSee('Main berikutnya');
+
+        $this->travelTo(CarbonImmutable::parse('2026-12-11 08:00'));
+        $this->get('/booking?tab=selesai')->assertOk()->assertSee('Selesai');
     }
 }

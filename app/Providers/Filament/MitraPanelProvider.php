@@ -31,6 +31,8 @@ class MitraPanelProvider extends PanelProvider
             ->path('mitra')
             ->login(Login::class)
             ->profile()
+            ->databaseNotifications()
+            ->databaseNotificationsPolling('60s')
             // Menu samping dibatasi ke pekerjaan harian; profil venue ada di menu akun.
             ->userMenuItems([
                 Action::make('venueSettings')->label('Pengaturan venue')->icon('heroicon-o-cog-6-tooth')

@@ -25,7 +25,7 @@ class BookingResource extends Resource
 
     protected static ?string $pluralModelLabel = 'booking';
 
-    protected static ?string $navigationLabel = 'Booking & verifikasi';
+    protected static ?string $navigationLabel = 'Booking';
 
     protected static ?int $navigationSort = 0;
 

@@ -16,7 +16,7 @@
             <circle cx="24" cy="19" r="5.5" fill="#FFFFFF"/>
             @break
         @case('ulang')
-            <circle cx="24" cy="24" r="18" fill="#7C3AED"/>
+            <circle cx="24" cy="24" r="18" fill="#836EF9"/>
             <path d="M16 22a8.5 8.5 0 0 1 15-4.5M32 26a8.5 8.5 0 0 1-15 4.5" stroke="#FFFFFF" stroke-width="3"/>
             <path d="M32 12v6.5h-6.5M16 36v-6.5h6.5" stroke="#FFFFFF" stroke-width="3"/>
             @break

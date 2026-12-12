@@ -28,6 +28,9 @@ class BookingShow extends Component
 
     public ?string $error = null;
 
+    /** Jawaban tombol "Cek status pembayaran" kalau uangnya belum masuk. */
+    public ?string $statusNotice = null;
+
     public function mount(Booking $booking): void
     {
         $this->booking = $booking;
@@ -46,6 +49,16 @@ class BookingShow extends Component
         $service->releaseExpiredHolds();
         $this->booking->refresh();
         $this->booking->unsetRelation('payment');
+    }
+
+    /** Tombol "Cek status pembayaran". */
+    public function checkStatus(BookingService $service, QrisPaymentService $qris): void
+    {
+        $this->refreshStatus($service, $qris);
+
+        $this->statusNotice = $this->booking->isHoldActive()
+            ? 'Pembayaran belum masuk. Kalau baru saja bayar, tunggu sebentar lalu cek lagi.'
+            : null;
     }
 
     public function payWithQris(QrisPaymentService $qris): void

@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Services\PlayerAccountService;
 use App\Support\Phone;
 use App\Support\PlayerAuth;
+use App\Support\SupportContact;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -24,7 +25,10 @@ class Account extends Component
 
     public ?string $notice = null;
 
-    public bool $editingPhone = false;
+    /** Lembar bawah verifikasi WhatsApp: terbuka/tertutup, dan langkah "berhasil". */
+    public bool $sheet = false;
+
+    public bool $sheetDone = false;
 
     public function mount(PlayerAccountService $accounts): void
     {
@@ -59,6 +63,8 @@ class Account extends Component
         $this->pendingPhone = $phone;
         $this->otp = '';
         $this->notice = null;
+        $this->sheet = true;
+        $this->sheetDone = false;
     }
 
     public function verifyOtp(PlayerAccountService $accounts): void
@@ -84,8 +90,9 @@ class Account extends Component
         $player->refresh();
         session(['customer.name' => $player->name, 'customer.phone_display' => Phone::display($player->phone)]);
         $this->pendingPhone = null;
-        $this->editingPhone = false;
         $this->otp = '';
+        $this->sheet = true;
+        $this->sheetDone = true;
         $this->notice = $linked > 0
             ? "Nomor terverifikasi. {$linked} booking lama dengan nomor ini sudah masuk ke akunmu."
             : 'Nomor WhatsApp terverifikasi.';
@@ -99,9 +106,19 @@ class Account extends Component
         $this->resetErrorBag();
     }
 
-    public function editPhone(): void
+    public function openSheet(): void
     {
-        $this->editingPhone = true;
+        $this->resetErrorBag();
+        $this->sheet = true;
+        $this->sheetDone = false;
+    }
+
+    public function closeSheet(): void
+    {
+        $this->sheet = false;
+        $this->sheetDone = false;
+        $this->notice = null;
+        $this->resetErrorBag();
     }
 
     private function player(): User
@@ -121,6 +138,9 @@ class Account extends Component
             'player' => $player,
             'staff' => $staff,
             'googleEnabled' => PlayerAuth::googleEnabled(),
+            'chatUrl' => SupportContact::chatUrl(),
+            'supportHours' => SupportContact::hours(),
+            'deviceBookings' => count(session('bookings', [])),
             'stats' => $player ? [
                 'total' => $player->bookings()->count(),
                 'paid' => $player->bookings()->whereNotNull('paid_at')->count(),

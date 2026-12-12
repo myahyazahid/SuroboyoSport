@@ -143,6 +143,28 @@ class BookingNotifier
         $this->queueTo(null, WaMessageType::PhoneOtp, $phone, "Kode verifikasi Suroboyo Sport: *{$code}*\n\nBerlaku {$minutes} menit. Jangan berikan kode ini ke siapa pun, termasuk yang mengaku dari Suroboyo Sport.");
     }
 
+    /** Kirim WA bebas (dipakai notifikasi turnamen). */
+    public function send(WaMessageType $type, string $to, string $body, ?int $registrationId = null): WaMessage
+    {
+        $message = WaMessage::create([
+            'tournament_registration_id' => $registrationId,
+            'type' => $type,
+            'recipient' => $to,
+            'body' => $body,
+            'status' => WaMessageStatus::Queued,
+        ]);
+
+        SendWhatsAppMessage::dispatch($message);
+
+        return $message;
+    }
+
+    /** Nomor / grup admin dari WA_ADMIN_TARGET (null kalau tidak diatur). */
+    public function adminRecipient(): ?string
+    {
+        return $this->adminTarget();
+    }
+
     public function retry(WaMessage $message): void
     {
         $message->update(['status' => WaMessageStatus::Queued, 'error' => null]);
